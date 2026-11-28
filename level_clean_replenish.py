@@ -126,6 +126,7 @@ def clean_selection(selection: RoomSelection):
     to_update : set[PathEdge] = set() 
 
     for rp in selection.rooms:
+
         for path in rp.room.paths:
             edge : PathEdge = path.edge
             should_update = edge.remove(path)

@@ -79,8 +79,11 @@ def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
     #new_edges = collapse_edges_repeat(updated_edges)
     node_mapping = get_mapping(old_nodes, new_nodes)
     new_edges = collapse_edges_single_pass(old_edges, node_mapping)
+    update_path_references(new_edges)
 
     new_G = graph_from_nodes_and_edges(new_nodes, new_edges)
+
+    
 
     print(f"G {old_count} nodes and {old_edge_count} edges collapse to {len(new_nodes)} nodes and {len(new_edges)} edges")
 
@@ -285,4 +288,17 @@ def collapse_edges_single_pass(old_edges: list[PathEdge | TransitionEdge], node_
                 existing.NPT.extend(edge.NPT)
 
     return list(edge_groups.values())
-        
+
+def update_path_references(new_edges: list[PathEdge | TransitionEdge]):
+
+    for edge in new_edges:
+
+        if (type(edge) == PathEdge):
+
+            PLs = [edge.TW, edge.OW, edge.NPT, edge.PT]
+
+            for PL in PLs:
+
+                for P in PL:
+
+                    P.edge = edge

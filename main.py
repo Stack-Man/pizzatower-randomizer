@@ -9,5 +9,4 @@
 #TODO: collect data on most commonly failed path connections during generation
 #to get an idea of what type of edges are most valuable and we should avoid using
 
-#TODO: some nodes in Arbitarary No Turnarounds have no destinations even though there should be many
-#no restrictions works (1 edge) as does perfect matching
+#TODO: Path's edge ref gets stale after combining
