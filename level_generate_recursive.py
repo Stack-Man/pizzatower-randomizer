@@ -135,6 +135,15 @@ def generate_level_recursive_start(SD: SourceDestinationHandler, FG: FlowGraphHa
 
             log.debug("%sTRY entrance_segment: %s to %s%s", CONTINUE, entrance_segment.start_room, entrance_segment.end_room, RESET)
 
+            s = entrance_segment.start_room
+            e = entrance_segment.end_room
+
+            if (type(s) == BranchRoomPath and type(e) == BranchRoomPath):
+               
+                log.debug("%sTRY entrance_segment: %s B: %s NPT: %s PT: %s to %s B: %s NPT: %s PT: %s %s", CONTINUE, 
+                                      s, s.branch_door, s.npt, s.pt,
+                                      e, e.branch_door, e.npt, e.pt, RESET)
+
             clean_segment(FG, entrance_segment)
 
             log.debug("Finish Clean of E")
@@ -191,7 +200,7 @@ def generate_level_recursive_start(SD: SourceDestinationHandler, FG: FlowGraphHa
         log.debug("TRY immediate E to J")
         
         segments: list[TwowaySegment|BranchSegment] = []
-        segment = ej_or_ejb_segment(SD, FG)
+        segment = ej_or_ejb_segment(SD, FG, failed_pairs)
         segments.append(segment)
 
         SD.remove_SD_in_segment(segment)
@@ -371,6 +380,8 @@ def generate_level_recursive_between_branch(SD: SourceDestinationHandler, FG: Fl
 
         return [segment], SD #terminate, return this copy of SD
     except RuntimeError as e:
+
+        log.debug("No BE to J")
         pass
 
     log.debug("%sFAILED TW AFTER %s to %s%s", CONTINUE, last_segment.start_room, last_segment.end_room, RESET)

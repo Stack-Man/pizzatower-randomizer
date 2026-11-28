@@ -1,7 +1,7 @@
 from json_parse import parse_json_to_rooms_all, FILENAMES
 from graph_create import rooms_to_graph, FlowGraphHandler
 from graph_flow import flow
-from graph_objects import DoorNode, EdgeTraversal, StartExitType, Edge, Node, PathEdge
+from graph_objects import DoorNode, EdgeTraversal, StartExitType, Edge, Node, PathEdge,CombinedDoorNode
 import networkx as nx
 from colors import WARNING, CAUTION, RESET, CONTINUE
 from enums import DoorType, DoorDir
@@ -10,36 +10,35 @@ from settings import TraversalMode
 from perf_counter import print_perf
 from json_parse import FILENAMES
 
-import cProfile
-import pstats
+from level_generate import get_SD_FG
 
+import logging as log 
 
 def test_flow():
 
-    fn = ["johngutter", "ancientcheese", "bloodsauce", "pizzascape",
-          "fastfoodsaloon", "wasteyard", "funfarm", "oreganodesert", 
-          "crustcove", "deepdish9", "gnomeforest", "golf",
-           "ohshit", "freezer", "peppibotfactory", "thepigcity",
-           "dontmakeasound", "pizzascare", "war", 
-            "crumblingtowerofpizza", "trickytreat", "tutorial", "tutorial_noise"]
-
-    #fn = ["johngutter"]
-    
-    print(f"{WARNING}PERFORMING FLOW WITH {CAUTION}{fn} {RESET}")
-    all_rooms = parse_json_to_rooms_all(fn)
-
-    graph = rooms_to_graph(all_rooms, traversal_mode = TraversalMode.MATCHING_PERFECT) 
-
-    #graph = test_complete_graph()
-    flow(graph)
-
+    SD, FG = get_SD_FG(fn = FILENAMES, traversal_mode= TraversalMode.ARBITRARY_NO_RESTRICTIONS)
     #print_steps(graph, print_traversals=False)
+
+    count_destinations_for_each_node(FG)
+
+def count_destinations_for_each_node(FG: FlowGraphHandler):
+
+    for N in FG.nodes():
+        N : DoorNode | CombinedDoorNode
+
+        log.debug("%s with %s destinations", N, len(N.steps.keys()))
+
+        for D, Ts in N.steps.items():
+
+            log.debug("%s to %s with %s traversals", N, D, len(Ts))
+
+        
 
 def count_all_traversals(FG: FlowGraphHandler):
     all = 0
     
     for N in FG.nodes():
-        N: DoorNode
+        N: DoorNode | CombinedDoorNode
 
         for_N = 0
 

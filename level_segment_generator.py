@@ -110,6 +110,7 @@ def john_segment_with_loop(seg: TwowaySegment, E_or_BE: Room, J: Room, FG: FlowG
         return seg #return the first successful bridge  
     except RuntimeError as e:
         #relpenish seg on failed since we cleaned it earlier
+        log.debug("Could not finish self loop for J %s", J)
         replenish_segment(FG, seg)
         
         pass #failed to bridge with loop path
@@ -125,39 +126,38 @@ def between_branch_segments(SD: SourceDestinationHandler, FG: FlowGraphHandler, 
 
     raise RuntimeError(f"Failed to generate any between branch segment from {BE.room} after segments")
 
-def ej_or_ejb_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler):
+def ej_or_ejb_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, failed_pairs: set[tuple[Room, Room]]):
     #Create TwowaySegemnt between E and J or BranchSegment between EB and JB
     #Pick either E or EB
     try:
         for E_or_EB in SD.entrances():
             try: #inner try catch allows us to try with the next E instead of exiting immediately 
 
+                #if EB, create a Branch Segment with EB and some JB
+                D_generator = SD.john_branches
+                bridge_generator = bridge_branch_room_room
+
                 #if E, create a TwowaySegment with E and some J
                 if (E_or_EB.branch_type == BranchType.NONE):
+                    D_generator = SD.just_johns
+                    bridge_generator = bridge_twoway_room_room
 
-                    for J in SD.just_johns(): 
-                        #make sure we try all Js before terminating
-                        try:
-                            if (J.needs_self_loop):
-                                return john_segment_with_loop_room(FG, E_or_EB, J)
-                            else:
-                                for seg in bridge_twoway_room_room(E_or_EB, J, FG):     
-                                    return seg #return first valid seg
-                        except RuntimeError:
-                            pass
+                for J_or_JB in D_generator():
 
-                    raise RuntimeError(f"No J to match E {E_or_EB}")
-                
-                #if EB, create a Branch Segment with EB and some JB
-                else:
-                    for JB in SD.john_branches():
+                    if ((E_or_EB, J_or_JB) in failed_pairs): #skip pairs that have already failed
+                        continue
 
-                        #make sure we try all JBs before terminating
-                        try:
-                            for seg in bridge_branch_room_room(E_or_EB, JB, FG):
-                                return seg
-                        except RuntimeError:
-                            pass
+                    try:
+                        if (J_or_JB.needs_self_loop):
+                            return john_segment_with_loop_room(FG, E_or_EB, J_or_JB)
+                        else:
+                            for seg in bridge_generator(E_or_EB, J_or_JB, FG):
+                                return seg #return first valid seg
+                    except RuntimeError:
+                        pass
+
+                    #didn't make any seg with this pair, add to failed pairs
+                    failed_pairs.add((E_or_EB, J_or_JB))
 
             except RuntimeError:
                 

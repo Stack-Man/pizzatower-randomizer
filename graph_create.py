@@ -100,8 +100,10 @@ def rooms_to_graph(rooms: list[Room], traversal_mode : TraversalMode = Traversal
 
     graph = graph_from_nodes_and_edges(nodes, edges)
 
+    FG = FlowGraphHandler(graph)
+
     end_perf(PerfType.GRAPH)
-    return FlowGraphHandler(graph)
+    return FG
 
 def get_existing_node(node: DoorNode | CombinedDoorNode, door_nodes: list[DoorNode | CombinedDoorNode]):
     return next((N for N in door_nodes if N == node), node )

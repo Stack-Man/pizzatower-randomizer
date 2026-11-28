@@ -68,8 +68,9 @@ def transition_edges_from_nodes_arbitrary_no_turnarounds(nodes: list[DoorNode]):
                 #match all exits to all starts
                 if (A.se_type == StartExitType.EXIT and B.se_type == StartExitType.START):
 
-                    #but not if the direction is the same and not none
-                    if (A.door_dir == B.door_dir and A.door_dir != DoorDir.NONE):
+                    #dir must be different
+                    #or dir must be none
+                    if (not A.door_dir == B.door_dir or not A.door_dir != DoorDir.NONE):
                         edge = TransitionEdge(A, B)
                         edges.append(edge)
     

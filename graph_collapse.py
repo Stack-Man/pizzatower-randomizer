@@ -49,10 +49,13 @@ from graph_create import graph_from_nodes_and_edges, FlowGraphHandler
 from enums import StartExitType
 from colors import ERROR, RESET
 
+import logging as log
+
 from pairs import pairs
 
 def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
     old_nodes = list(FG.nodes())
+    old_edges = get_edges(FG)
     old_count = len(old_nodes)
     
     #Store list of parents/children in each node for easy access 
@@ -70,10 +73,12 @@ def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
 
     new_nodes = collapse_nodes_repeat(old_nodes, FG)
 
-    old_edges = get_edges_from_graph(FG.G)
+    
     old_edge_count = len(old_edges)
-    updated_edges = update_edge_nodes(old_edges, new_nodes)
-    new_edges = collapse_edges_repeat(updated_edges)
+    #updated_edges = update_edge_nodes(old_edges, new_nodes)
+    #new_edges = collapse_edges_repeat(updated_edges)
+    node_mapping = get_mapping(old_nodes, new_nodes)
+    new_edges = collapse_edges_single_pass(old_edges, node_mapping)
 
     new_G = graph_from_nodes_and_edges(new_nodes, new_edges)
 
@@ -82,6 +87,17 @@ def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
     FG.G = new_G
 
     return FG
+
+def get_mapping(old_nodes: list[DoorNode], new_nodes: list[DoorNode | CombinedDoorNode]):
+
+    node_mapping : dict[DoorNode, DoorNode | CombinedDoorNode] = {}
+
+    for ON in old_nodes:
+
+        NN = node_containing_node(ON, new_nodes)
+        node_mapping[ON] = NN
+
+    return node_mapping
 
 def collapse_nodes_repeat(old_nodes: list[DoorNode|CombinedDoorNode], FG: FlowGraphHandler):
     new_nodes = old_nodes
@@ -180,15 +196,18 @@ def same_lists(list_a: list[DoorNode|CombinedDoorNode], list_b: list[DoorNode|Co
 
     return True
 
-
-
-def get_edges_from_graph(G: nx.DiGraph):
+def get_edges(FG: FlowGraphHandler):
     edges = []
 
-    for _, _, edge in G.edges.data("object"):
-        edges.append(edge)
+    for U, V in FG.edges():
+
+        obj = FG.get_edge_data(U, V)["object"]
+        edges.append(obj)
+
+        #log.debug("Got Edge from %s to %s of type %s", U, V, type(obj))
 
     return edges
+
 
 def update_edge_nodes(old_edges: list[PathEdge|TransitionEdge], new_nodes: list[DoorNode | CombinedDoorNode]):
 
@@ -216,74 +235,54 @@ def node_containing_node(node: DoorNode | CombinedDoorNode, nodes: list[DoorNode
 
     return node
 
-def collapse_edges_repeat(old_edges: list[PathEdge|TransitionEdge]):
-    new_edges = old_edges
+def collapse_edges_single_pass(old_edges: list[PathEdge | TransitionEdge], node_mapping : dict[DoorNode, DoorNode | CombinedDoorNode]):
 
-    #repeat until new_edges stops shrinking
-    while (True):
-        last_edges = new_edges
-        new_edges = collapse_edges(new_edges)
+    edge_groups = {}
 
-        print(f"collapsed {len(last_edges)} edges to {len(new_edges)}", flush = True)
-
-        if (len(new_edges) >= len(last_edges)):
-            break
-
-    return new_edges
-
-def collapse_edges(old_edges: list[PathEdge|TransitionEdge]):
-    new_edges = []
+    #for edge in old_edges:
+    
+        #log.debug("Old edge: %s to %s", edge.start_node, edge.end_node)
 
     for edge in old_edges:
-        edge.combined = False
+        if (type(edge.start_node) != DoorNode or type(edge.end_node) != DoorNode):
+            raise NotImplementedError("Tried to collapse edge that already used CombineDoorNode!")
 
-    for U, V in pairs(old_edges):
-        if not U.combined and not V.combined:
-            if (type(U) == type(V)):
-                if (U.start_node == V.start_node and U.end_node == V.end_node):
-                    UV = create_combined_edge(U, V)
-                    new_edges.append(UV)
-                    U.combined = True
-                    V.combined = True
+        #get combined nodes of edge
+        start = node_mapping[edge.start_node]
+        end = node_mapping[edge.end_node]
 
-    for E in old_edges:
-        if not E.combined:
-            new_edges.append(E)
 
-    return new_edges
+        key = (start, end)
 
-def create_combined_edge(U: PathEdge | TransitionEdge, V: PathEdge | TransitionEdge):
+        if key not in edge_groups:
+            edge_groups[key] = edge
 
-    if (type(U) != type(V)):
-        print(f"{ERROR}ERROR: edge U type {type(U)} does not match edge V type {type(V)} in create_combined_edge in graph_collapse.py{RESET}")
-        return U
+            # Create a new edge with the reassigned endpoints
+            if type(edge) == PathEdge:
+                #log.debug("added PathEdge %s to %s", start, end)
+                new_edge = PathEdge(start, end)
+                new_edge.set_paths(
+                    list(edge.TW),
+                    list(edge.OW),
+                    list(edge.PT),
+                    list(edge.NPT)
+                )
+            else:
+                #log.debug("added TransitionEdge %s to %s", start, end)
+                new_edge = TransitionEdge(start, end)
 
-    if (type(U) == TransitionEdge): #nothing to combine
-        return TransitionEdge(U.start_node, U.end_node)
+            edge_groups[key] = new_edge
 
-    if (type(U) == PathEdge and type(V) == PathEdge): #Check to enforce type
+        else:
+            # Combine the edge data
+            if type(edge) == PathEdge:
+                #log.debug("Combined PathEdge %s to %s", start, end)
+                existing = edge_groups[key]
 
-        TW = []
-        OW = []
-        PT = []
-        NPT = []
+                existing.TW.extend(edge.TW)
+                existing.OW.extend(edge.OW)
+                existing.PT.extend(edge.PT)
+                existing.NPT.extend(edge.NPT)
 
-        TW.extend(U.TW)
-        OW.extend(U.OW)
-        PT.extend(U.PT)
-        NPT.extend(U.NPT)
-        
-        TW.extend(V.TW)
-        OW.extend(V.OW)
-        PT.extend(V.PT)
-        NPT.extend(V.NPT)
-        
-        new_edge = PathEdge(U.start_node, U.end_node)
-        new_edge.set_paths(TW, OW, PT, NPT)
-
-        return new_edge
-
-    print(f"{ERROR}ERROR: edge U type {type(U)} or edge V type {type(V)} is not PathEdge or TransitionEdge in create_combined_edge in graph_collapse.py{RESET}")
-    return U
-                
+    return list(edge_groups.values())
         

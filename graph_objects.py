@@ -137,6 +137,11 @@ class PathList():
 
         return msg
 
+    def extend(self, other):
+
+        self.NDB.extend(other.NDB)
+        self.DB.extend(other.DB)
+
     def __iter__(self):
         for p in self.NDB:
             yield p

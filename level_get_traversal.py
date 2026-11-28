@@ -11,56 +11,72 @@ from level_clean_replenish import update_traversal_type
 from graph_impossible_booking import add_to_bipartite_graph
 
 import logging as log
-from colors import ERROR, RESET
+from colors import ERROR, RESET, CAUTION
+
+failed_pair : dict[tuple[DoorNode, DoorNode], int] = {}
+failed_pair_rooms : dict[tuple[DoorNode, DoorNode], set[tuple[str, str]]] = {}
+failed_pair_rooms_count : dict[tuple[str, str], int] = {}
 
 def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, traversal_type: TraversalType, force_extension: bool = False):
 
     #connect start rp's end to end rp's start
     #convert srp and erp into DoorNodes to search FG with
 
+
+
     source = get_path_end(srp, traversal_type)
     destination = get_path_start(erp, traversal_type)
 
-    traversals = get_traversals_between(FG, source, destination)
+    try:
 
-    for traversal in traversals:
+        traversals = get_traversals_between(FG, source, destination)
 
-        #we deferred updating the traversal type until we actually
-        #tried to access it
-        update_traversal_type(traversal)
-        
-        if (good_traversal_type(traversal.traversal_type, traversal_type) and traversal.has_no_zero_edges()):
+        for traversal in traversals:
 
-            #traversal must be longer than one edge (direct connection) if 
-            #we are forcing extension. used for growth
+            #we deferred updating the traversal type until we actually
+            #tried to access it
+            update_traversal_type(traversal)
+            
+            if (good_traversal_type(traversal.traversal_type, traversal_type) and traversal.has_no_zero_edges()):
 
-            #TODO: if a direct connection, we can add a room by repeating the path type and he dierct connection twice
-            #traversals specifically ignore this, how to handle it?
+                #traversal must be longer than one edge (direct connection) if 
+                #we are forcing extension. used for growth
 
-           
+                #TODO: if a direct connection, we can add a room by repeating the path type and he dierct connection twice
+                #traversals specifically ignore this, how to handle it?
 
-            if  (not force_extension) or (force_extension and len(traversal) > 1):
-                return traversal
-            elif (force_extension and len(traversal) == 1):
-                #if a direct connection, we can add a room by repeating the direct connection twice
-                #example A--B extends to A--B==A--B
-                repeat_traversal = repeat_direct_connection(FG, traversal)
+            
 
-                #log.debug("Trying repeat traversal")
+                if  (not force_extension) or (force_extension and len(traversal) > 1):
+                    return traversal
+                elif (force_extension and len(traversal) == 1):
+                    #if a direct connection, we can add a room by repeating the direct connection twice
+                    #example A--B extends to A--B==A--B
+                    repeat_traversal = repeat_direct_connection(FG, traversal)
 
-                try:
-                    if (good_traversal_type(repeat_traversal.traversal_type, traversal_type) and repeat_traversal.has_no_zero_edges()):
-                        #log.debug(f"Used repeat traversal: {repeat_traversal}")
-                        return repeat_traversal
-                except RuntimeError as e:
-                    pass
-                    #log.debug(e)
+                    #log.debug("Trying repeat traversal")
 
-                #log.debug("Failed repeat traversal")
+                    try:
+                        if (good_traversal_type(repeat_traversal.traversal_type, traversal_type) and repeat_traversal.has_no_zero_edges()):
+                            #log.debug(f"Used repeat traversal: {repeat_traversal}")
+                            return repeat_traversal
+                    except RuntimeError as e:
+                        pass
+                        #log.debug(e)
 
-            #bad traversal and no repeat traversal
-            #try next
+                    #log.debug("Failed repeat traversal")
 
+                #bad traversal and no repeat traversal
+                #try next
+    
+    except RuntimeError as e:
+        #log.debug(e)
+        pass
+
+    sd = (source, destination)
+    failed_pair[sd] = failed_pair.setdefault(sd, 0) + 1
+    failed_pair_rooms.setdefault(sd, set()).add((srp.room.name, erp.room.name))
+    failed_pair_rooms_count[(srp.room.name, erp.room.name)] = failed_pair_rooms_count.setdefault((srp.room.name, erp.room.name), 0) + 1
 
     raise RuntimeError(f"No traversal of {traversal_type} between {source} and {destination}")
 
@@ -111,15 +127,27 @@ def good_traversal_type(given: TraversalType, wanted: TraversalType):
 
 def get_traversals_between(FG: FlowGraphHandler, source: DoorNode, destination: DoorNode ):
 
+    #debug = str(source) == "D N E" and str(destination) == "D N S"
+
     N = FG.get_node_containing(source)
     K = FG.get_node_containing(destination)
+
+    #if (debug):
+
+        #log.debug("%sN is %s : items: %s", CAUTION, N, RESET)
+
+        #for D, Ts in N.steps.items():
+
+            #log.debug("%s%s to %s%s", CAUTION, N, D, RESET)
+    #else:
+        #log.debug("D N E is not: '%s' or D N S is not: '%s'", str(source), str(destination) )
 
     traversals = N.steps.get(K)
 
     if (traversals):
         return traversals
 
-    raise RuntimeError(f"No traversal between {source} and {destination}")
+    raise RuntimeError(f"No traversal between {source} and {destination}, between {N} and {K}")
 
 def get_path_end(rp: BaseRoomPath, traversal_type:TraversalType):
     if (type(rp) == RoomPath):

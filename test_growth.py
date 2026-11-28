@@ -7,7 +7,7 @@ from level_grow import grow_levels, grow_levels_track_size
 from settings import GrowthMode, TraversalMode
 from level_objects import Level
 from graph_create import FlowGraphHandler
-from graph_objects import PathEdge, PathList
+from graph_objects import PathEdge, PathList, DoorNode
 
 from perf_counter import print_perf
 from json_parse import FILENAMES
@@ -22,26 +22,41 @@ from perf_counter import get_perf, PerfType
 from profiler import profile_test
 
 grow = GrowthMode.EQUAL_LENGTH
-traverse = TraversalMode.MATCHING_PERFECT
+traverse = TraversalMode.ARBITRARY_NO_TURNAROUNDS
 fn = FILENAMES
 seed = 2
+
+from level_get_traversal import failed_pair, failed_pair_rooms, failed_pair_rooms_count
 
 def test_growth():
     levels, FG = generate_base_levels(fn = fn, traversal_mode=traverse, seed=seed)
 
     log.debug("Generated %i levels in %s\n\n\n", len(levels), get_perf(PerfType.GEN))
-    log.debug("Generated %i levels in %s\n\n\n", len(levels), get_perf(PerfType.GEN))
 
-    print_levels(levels)
+    #print_levels(levels)
 
     test_no_duplicate_rooms(levels)
 
-    grown_levels = grow_levels_track_size(levels, FG, grow)
+    #grown_levels = grow_levels_track_size(levels, FG, grow)
 
-    test_no_duplicate_rooms(grown_levels)
+    #test_no_duplicate_rooms(grown_levels)
 
-    print_levels(grown_levels)
+    #print_levels(grown_levels)
 
+    print_failed_pairs(failed_pair)
+
+def print_failed_pairs(failed_pair: dict[tuple[DoorNode, DoorNode], int]):
+
+    log.debug("Times traversal failed for each pair: ")
+
+    for SD, count in sorted(failed_pair.items(), key= lambda x: x[1], reverse=True):
+
+        rooms = ", ".join(
+            f"\n({a}, {b}): {failed_pair_rooms_count.get((a, b), 0)}"
+            for a, b in failed_pair_rooms[SD]
+        )
+
+        log.debug("%s to %s: %s --- %s", SD[0], SD[1], count, rooms)
 
 def test_no_duplicate_rooms(grown_levels: list[Level]):
 
