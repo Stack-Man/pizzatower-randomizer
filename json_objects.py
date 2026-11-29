@@ -3,6 +3,8 @@ from colors import ERROR, RESET
 from typing import Any
 #from graph_objects import PathEdge, DoorNode
 
+import logging as log
+
 """A door is an entrance or exit in a room.
     String  letter              : Game letter associated with this door. ROCKET or TAXI for those doors.
     Enum    door_type           : Transition type of this door (VERTICAL, HORIZONTAL, DOOR, BOX, SECRET, ROCKET, TAXI, NONE)
@@ -104,7 +106,7 @@ class Path():
         return f"{self.start_door} to {self.exit_door}"
 
     def print_stats(self):
-        print(f"    {self.start_door.letter} > {self.exit_door.letter}")
+        log.debug(f"    {self.start_door.letter} > {self.exit_door.letter}")
 
     def print_stats_extended(self):
         print(f"    {self.start_door.letter} > {self.exit_door.letter}")
@@ -210,11 +212,11 @@ class Room():
         return f"{self.name}"
         
     def print_stats(self):
-        print(f"Name: {self.name}")
-        print(f"   Room: {self.room_type}")
-        if (self.branch_type is not BranchType.NONE): print(f"   Branch: {self.branch_type}")
-        if (self.has_john): print(f"   John: {self.has_john}")
-        if (self.has_entrance): print(f"   Entr: {self.has_entrance}")
+        log.debug(f"Name: {self.name}")
+        log.debug(f"   Room: {self.room_type}")
+        if (self.branch_type is not BranchType.NONE): log.debug(f"   Branch: {self.branch_type}")
+        if (self.has_john): log.debug(f"   John: {self.has_john}")
+        if (self.has_entrance): log.debug(f"   Entr: {self.has_entrance}")
 
     def print_doors(self):
         if (self.doors is None or len(self.doors) <= 0):
@@ -229,7 +231,7 @@ class Room():
         if (self.paths is None or len(self.paths) <= 0):
             return
 
-        print(f"    Paths:")
+        log.debug(f"    Paths:")
 
         for p in self.paths:
             p.print_stats()

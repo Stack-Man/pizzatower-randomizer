@@ -26,11 +26,27 @@ class FlowGraphHandler():
         #store PathEdge to traversal lookup for fast access during clean/replenish
         self.edge_to_traversals: dict[PathEdge, list[EdgeTraversal]] = {}
 
+
+        log.debug("Initializing node index lookup")
+
+        #store the combined or door node containing each door node in the graph
+        #for fast look up by DoorNode
+        #start with each node referring to itself
+        self.node_index : dict[DoorNode, DoorNode | CombinedDoorNode] = {}
+
+        #init the node index
+        for N in self.nodes():
+            self.node_index[N] = N
+
+        log.debug("Finished node index lookup")
+
+
+    #separate out of init so we can run AFTER flow()
+    def init_edge_traversal_lookup(self):
         #iterate over all traversals and
         #store list of traversals for each path edge
-
         log.debug("Creating edge-traversal lookup")
-
+        
         for N in self.nodes():
 
             for D, traversals in N.steps.items():
@@ -43,20 +59,13 @@ class FlowGraphHandler():
                             self.edge_to_traversals.setdefault(edge, []).append(T)
 
         log.debug("Finished edge-traversal lookup")
-        log.debug("Creating node index lookup")
 
-        #store the combined or door node containing each door node in the graph
-        #for fast look up by DoorNode
-        self.node_index : dict[DoorNode, DoorNode | CombinedDoorNode] = {}
-
-        #init the node index
-        for N in self.nodes():
-            self.node_index[N] = N
-
-        log.debug("Finished node index lookup")
+        for K, V in self.edge_to_traversals.items():
+            log.debug("Edge: %s, Ts: %s", K, len(V))
 
     def get_traversals_with_edge(self, edge: PathEdge):
-        return self.edge_to_traversals.get(edge, []) #return empty if edge not in traversal
+        Ts = self.edge_to_traversals.get(edge, []) #return empty if edge not in traversal
+        return Ts 
 
     def get_node_containing(self, C: DoorNode):
         return self.node_index[C]

@@ -61,9 +61,12 @@ def update_traversal_type(traversal: EdgeTraversal):
     traversal.to_update.clear()
     
     #perform matching check after we've updated all edges
-    new_traversal_type = check_bipartites_for_traversal_type(traversal.bipartiteTW, traversal.bipartitePT, traversal.bipartiteNPT)
+    new_traversal_type = check_bipartites_for_traversal_type(traversal.bipartiteTW, traversal.bipartitePT, traversal.bipartiteNPT, debug = True)
 
     #set the new traversal type
+
+    log.debug("Traversal type from %s to %s", traversal.traversal_type, new_traversal_type)
+
     traversal.traversal_type = new_traversal_type
 
 def get_selections(segment: TwowaySegment | BranchSegment):
@@ -125,14 +128,32 @@ def clean_selection(selection: RoomSelection):
     #set so each edge is only stored once
     to_update : set[PathEdge] = set() 
 
+    i = 0
+
     for rp in selection.rooms:
+
+        i += 1
+
+        debug = rp.room.name == "forest_2"
+
+        if (debug):
+            log.debug("Printing %s room in clean_selection room %s of %s", rp.room.name, i, len(selection.rooms))
+            rp.room.print_stats()
+            rp.room.print_paths()
 
         for path in rp.room.paths:
             edge : PathEdge = path.edge
             should_update = edge.remove(path)
 
+            
             if (should_update):
                 to_update.add(edge)
+
+                if (debug):
+                    log.debug("Queueing edge %s to update after removal of %s because of path %s", edge, rp.room.name, path)
+            else:
+                if (debug):
+                    log.debug("NOT Queuing edge %s to update after removal of %s because of path %s", edge, rp.room.name, path)
 
     return to_update
 

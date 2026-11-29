@@ -26,12 +26,12 @@ def test_parse_all():
         if (room.room_type == RoomType.NORMAL and len(room.doors) >= 3):
             log.debug("Possible Branch Candidate: %s", room)
 
-    to_test = ["entrance_7", "ruin_3", "dungeon_7"]
+    to_test = ["entrance_7", "ruin_3", "dungeon_7", "medieval_5"]
 
     for room in all_rooms:
         room : Room
 
-        if (room.name in to_test and room.branch_type != BranchType.NONE):
+        if (room.branch_type in [BranchType.EXTRA_ANY, BranchType.EXTRA_START, BranchType.EXTRA_END]):
         #if (room.branch_type != BranchType.NONE):
 
             log.debug("Branch %s of type %s", room, room.branch_type)

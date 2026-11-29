@@ -22,8 +22,6 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
     #connect start rp's end to end rp's start
     #convert srp and erp into DoorNodes to search FG with
 
-
-
     source = get_path_end(srp, traversal_type)
     destination = get_path_start(erp, traversal_type)
 
@@ -44,9 +42,6 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
 
                 #TODO: if a direct connection, we can add a room by repeating the path type and he dierct connection twice
                 #traversals specifically ignore this, how to handle it?
-
-            
-
                 if  (not force_extension) or (force_extension and len(traversal) > 1):
                     return traversal
                 elif (force_extension and len(traversal) == 1):
@@ -68,6 +63,8 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
 
                 #bad traversal and no repeat traversal
                 #try next
+            else:
+                log.debug("Drop Traversal...")
     
     except RuntimeError as e:
         #log.debug(e)

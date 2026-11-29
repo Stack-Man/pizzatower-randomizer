@@ -82,6 +82,10 @@ def flow(G: FlowGraphHandler):
                 N.steps.pop(d, None)
 
     end_perf(PerfType.FLOW)
+
+    #Create edge lookup for FG now that traversals have been created
+    G.init_edge_traversal_lookup()
+
     return G
 
 def pass_steps_to_parents(G: FlowGraphHandler, N: DoorNode | CombinedDoorNode, R):
@@ -130,7 +134,7 @@ def pass_steps_to_parents(G: FlowGraphHandler, N: DoorNode | CombinedDoorNode, R
                 
                 new_bipartite_TW = traversal.bipartiteTW.copy()
                 new_bipartite_PT = traversal.bipartitePT.copy()
-                new_bipartite_NPT = traversal.bipartiteTW.copy()
+                new_bipartite_NPT = traversal.bipartiteNPT.copy()
 
                 #if (debug):
                     #log.debug("%sFinish copy BG from %s to %s%s", CAUTION, N, P, RESET)

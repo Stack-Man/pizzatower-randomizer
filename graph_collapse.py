@@ -87,7 +87,13 @@ def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
 
     log.debug("FG %s nodes and %s edges collapse to %s nodes and %s edges", old_count, old_edge_count, len(new_nodes), len(new_edges))
 
+    #repalce G with the collapsed G
     FG.G = new_G
+
+    #update node index with the new mapping
+    #so original nodes refer to new collapsed nodes
+    for ON, NN in node_mapping.items():
+        FG.node_index[ON] = NN
 
     return FG
 

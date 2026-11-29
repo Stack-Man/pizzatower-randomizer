@@ -358,8 +358,12 @@ class TransitionEdge(Edge):
 from perf_counter import start_perf, end_perf, PerfType
 import random
 
+debug_edges = []
+debug_room = ""
+
+
 class BipartiteGraph():
-    def __init__(self):
+    def __init__(self, id: str):
         #Two sets in the bipartite graph
         #Edge Nodes: Represent an edge in a traversal
         #Room Nodes: Represent a room, ID is room name
@@ -372,6 +376,8 @@ class BipartiteGraph():
 
         self.previous : None | BipartiteGraph = None
 
+        self.id = id
+
     def __contains__(self, item):
         return item in self.edge_nodes
 
@@ -380,24 +386,13 @@ class BipartiteGraph():
     #a shallow copy is all that is needed, the insides should
     #reference the same PathEdge objects
     def copy(self):
-        #start_perf(PerfType.BGCOPY)
-        copy = BipartiteGraph()
+        copy = BipartiteGraph(self.id)
 
         copy.edge_nodes = self.edge_nodes.copy()
         copy.room_nodes = self.room_nodes.copy()
         copy.matching = self.matching.copy()
 
-        #self.edge_nodes = self.edge_nodes.copy()
-        #self.room_nodes = self.room_nodes.copy()
-        #self.matching = self.matching.copy()
-
-        #used to defer copy of matching until we are sure the added 
-        #edge is DB in fact we can defer all of these cant we?
-        copy.previous = self
-        #end_perf(PerfType.BGCOPY)
-
         return copy
-
 
     #add edge only if DB, for initial construction of EdgeTraverals
     def add_edge_if_DB(self, edge: PathEdge, path_lists: list[PathList]):
@@ -440,7 +435,6 @@ class BipartiteGraph():
         return True
 
     def add_edge(self, edge: PathEdge, path_lists: list[PathList]):
-        
         if (edge in self.edge_nodes):
             raise LookupError(f"Tried to ADD {edge} already in BG")
 
@@ -452,13 +446,24 @@ class BipartiteGraph():
         #all Rs to E
         #and E to each R
         #set and dict automatically handles duplicates
+
+        debug = str(edge) in debug_edges
+
         for R in Rs:
             self.edge_nodes[edge].add(R)
 
             self.room_nodes.setdefault(R, set())
             self.room_nodes[R].add(edge)
 
+            if (debug) and R == debug_room:
+                log.debug("%s Added forest_2 to %s%s", WARNING, edge, RESET)
+
     def remove_edge(self, edge: PathEdge):
+
+        debug_E = str(edge) in debug_edges
+
+        if (debug_E):
+            log.debug("%s Removing %s%s", WARNING, edge, RESET)
 
         if (edge not in self.edge_nodes):
             raise LookupError(f"Tried to REMOVE {edge} NOT in BG")
@@ -476,9 +481,18 @@ class BipartiteGraph():
             if R in self.room_nodes and edge in self.room_nodes[R]:
                 self.room_nodes[R].remove(edge)
 
+        #for R in self.room_nodes:
+            #if edge in self.room_nodes[R]:
+                #self.room_nodes[R].remove(edge)
+
         self.edge_nodes.pop(edge)
 
     def update_edge(self, edge: PathEdge, path_lists: list[PathList]):
+
+        debug = str(edge) in debug_edges
+
+        if (debug):
+            log.debug("%s Updating %s for BG %s%s", WARNING, edge, self.id, RESET)
 
         if (edge not in self.edge_nodes):
             raise LookupError(f"Tried to UPDATE {edge} not in BG")
@@ -492,23 +506,25 @@ class BipartiteGraph():
         for R in prev_Rs:
             if R not in Rs:
                 to_remove.add(R)
-                
-                try:
-                    self.room_nodes[R].remove(edge)
-                except:
-                    continue
 
         #remove from edge any R not in Rs
         for R in to_remove:
             try:
                 self.edge_nodes[edge].remove(R)
-            except:
+
+                #remove edge from R
+                if R in self.room_nodes:
+                    self.room_nodes[R].remove(edge) #allow each edge to remove R itself, 
+                #else:
+                    #if (debug):
+                        #log.debug("NOT Removing %s from %s", edge, R)
+
+            except Exception as e:
                 continue
                 
         #add Rs to edge and edge to each R
         for R in Rs:
             self.edge_nodes[edge].add(R)
-
             self.room_nodes.setdefault(R, set())
             self.room_nodes[R].add(edge)
 
@@ -539,43 +555,35 @@ class BipartiteGraph():
 
         return names
 
-    def check_for_valid_matching(self):
-        #now that we've confirmed that the added edge is valid, we should
-        #finish copying the rest of the params from previous if it exists
+    def check_for_valid_matching(self, debug: bool = False):
 
-        #one problem with deferred copying is that we've already added the edge and room nodes
-        #to this BG without adding the rest, so we need to combine the lists, not replace them
+        if (debug):
+            log.debug("Performing Matching Check for BG %s:", self.id)
 
-        if (self.previous != None):
-            #self.edge_nodes = self.previous.edge_nodes.copy()
-            #self.room_nodes = self.previous.room_nodes.copy()
+            for E, Rs in self.edge_nodes.items():
 
-            #we don't actually need to copy the E: Rs sets
-            #because the rooms for each E are the same across all BGs
-            #for E, Rs in self.previous.edge_nodes.items():
-                #self.edge_nodes[E] = Rs
+                debug_E = str(E) in debug_edges
 
-            #the edges for each room from a copied BG don't change, they only
-            #might add an edge if taht room is also part of the new edge
-            for R, Es in self.previous.room_nodes.items():
+                if (debug_E):
+                    log.debug("E: %s", E)
 
-                #for each R, might add the 1 edge currently in the BG, so check if it
-                #exists first
-                if (R in self.room_nodes):
-                    old_Es = self.room_nodes[R]
-                    self.room_nodes[R] = Es.copy()
+                    for R in Rs:
+                        log.debug("     R: %s", R)
 
-                    for E in old_Es:
-                        self.room_nodes[R].add(E)
+            for R, Es in self.room_nodes.items():
 
-                #otherwise, we can just have the same set
-                self.room_nodes[R] = Es
+                debug_R = R == debug_room
 
-            #self.matching.update(self.previous.matching)
-            self.matching = self.previous.matching.copy()
+                if (debug_R):
+                    log.debug("R: %s", R)
 
-            #set to None so that during updates that DONT involve copying the BG, we don't copy again
-            self.previous = None 
+                    for E in Es:
+                        log.debug("     E: %s", E)
+
+            log.debug("STARTING MATCH:")
+            for K, V in self.matching.items():
+                log.debug("%s to %s", K, V)
+                
         
         # Matchings in both directions
         # start with the previous matching before edge was added
@@ -709,6 +717,13 @@ class BipartiteGraph():
         # Check whether every edge node was matched
         if len(E_match) != len(self.edge_nodes):
             self.matching = {}
+
+            if (debug):
+                log.debug("MATCH FAILED for BG: E_nodes: %s, Matching: %s", len(self.edge_nodes), len(self.matching.keys()))
+    
+                for K, V in self.matching.items():
+                    log.debug("%s to %s", K, V)
+
             return False
 
         #if (len(self.edge_nodes) == 0):
@@ -718,6 +733,12 @@ class BipartiteGraph():
         #log.debug("E match len: %s, edge nodes len: %s", len(E_match), len(self.edge_nodes))
 
         self.matching = E_match
+
+        if (debug):
+            log.debug("MATCH CREATED for BG: E_nodes: %s, Matching: %s", len(self.edge_nodes), len(self.matching.keys()))
+
+            for K, V in self.matching.items():
+                log.debug("%s to %s", K, V)
 
         
 
@@ -730,9 +751,9 @@ class EdgeTraversal():
         self.traversal_type = traversal_type
 
         #initialize bipartite graphs for use later during impossible-booking exclusion and path selection
-        self.bipartiteTW = BipartiteGraph()
-        self.bipartitePT = BipartiteGraph()
-        self.bipartiteNPT = BipartiteGraph()
+        self.bipartiteTW = BipartiteGraph("TW")
+        self.bipartitePT = BipartiteGraph("PT")
+        self.bipartiteNPT = BipartiteGraph("NPT")
 
         #record updated edges set in traversal
         #and update it before accessing
@@ -741,6 +762,8 @@ class EdgeTraversal():
         #raise NotImplementedError(f"EdgeTraversal does not implement update before access!")
 
     def get_matching(self, traversal_type: TraversalType):
+
+        log.debug("Got Matching of type %s", traversal_type)
 
         if (traversal_type == TraversalType.ANY):
             return self.bipartiteTW.matching

@@ -20,7 +20,7 @@ from perf_counter import get_perf, PerfType
 from profiler import profile_test
 
 grow = GrowthMode.EQUAL_LENGTH
-traverse = TraversalMode.DIRECTIONAL_OR_DOORS
+traverse = TraversalMode.NO_TURNAROUNDS
 fn = FILENAMES
 seed = 3
 
@@ -82,9 +82,7 @@ def test_no_duplicate_rooms(grown_levels: list[Level]):
                     raise NotImplementedError(f"Duplicate room {room.room.name} between {level_name} and {used_rooms[room.room.name]}")
                 else:
                     used_rooms[room.room.name] = level_name
-
-            
-
+        
 def test_growth_forced(A: str, B: str):
     SD, FG = get_SD_FG(fn = fn, traversal_mode=traverse)
 

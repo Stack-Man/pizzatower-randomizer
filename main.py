@@ -8,3 +8,6 @@
 
 #TODO: collect data on most commonly failed path connections during generation
 #to get an idea of what type of edges are most valuable and we should avoid using
+
+
+#TODO: room lists in BGs aren't updating properly compared to actual room lists in the edge

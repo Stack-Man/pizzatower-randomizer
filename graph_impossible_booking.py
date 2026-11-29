@@ -67,10 +67,20 @@ def store_edges_to_update_in_traversal(traversal: EdgeTraversal, edges: set[Path
 
 def update_all_in_bipartite_graph_no_type_check(traversal: EdgeTraversal, edges: set[PathEdge]):
     #update all edges in the bipartites without checking for traversal type
+
+    log.debug("Updating traversal %s", traversal)
+
     for edge in edges:
+        log.debug("Updating edge %s of TW traversal", edge)
+        
         update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteTW, edge, edge.get_path_lists(TraversalType.ANY))
+
+        log.debug("Updating edge %s of PT traversal", edge)
         update_in_bipartite_graph_by_type_no_type_check(traversal.bipartitePT, edge, edge.get_path_lists(TraversalType.PIZZATIME))
+
+        log.debug("Updating edge %s of NPT traversal", edge)
         update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteNPT, edge, edge.get_path_lists(TraversalType.NOTPIZZATIME))
+
 
 def update_in_bipartite_graph_by_type_no_type_check(BG: BipartiteGraph, edge: PathEdge, path_lists : list[PathList]):
     #Four possible states for an edge:
@@ -109,12 +119,15 @@ def update_in_bipartite_graph_by_type_no_type_check(BG: BipartiteGraph, edge: Pa
     elif (not was_DB and is_DB):
         BG.add_edge(edge, path_lists)
 
-def check_bipartites_for_traversal_type(bipartite_TW: BipartiteGraph, bipartite_PT: BipartiteGraph, bipartite_NPT: BipartiteGraph):
-    has_match_TW = bipartite_TW.check_for_valid_matching()
-    has_match_PT = bipartite_PT.check_for_valid_matching()
-    has_match_NPT = bipartite_NPT.check_for_valid_matching()
+def check_bipartites_for_traversal_type(bipartite_TW: BipartiteGraph, bipartite_PT: BipartiteGraph, bipartite_NPT: BipartiteGraph, debug = True):
+    has_match_TW = bipartite_TW.check_for_valid_matching(debug)
+    has_match_PT = bipartite_PT.check_for_valid_matching(False)
+    has_match_NPT = bipartite_NPT.check_for_valid_matching(False)
 
     new_traversal_type : TraversalType = get_traversal_type_from_possible_matchings(has_match_TW, has_match_PT, has_match_NPT)
+
+    if debug:
+        log.debug("Check for TT; TW: %s, PT: %s, NPT: %s", has_match_TW, has_match_PT, has_match_NPT)
     
     return new_traversal_type
 

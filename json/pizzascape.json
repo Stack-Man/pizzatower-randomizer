@@ -87,20 +87,24 @@
                     "title" : "medieval_5",
                     "maxscore" : 0,
                     "loop" : true,
+                    "is_extra_branch": true,
                     "doors": [
                         {
                             "letter" : "A",
-                            "type" : "door"
+                            "type" : "door",
+                            "extrabranch": true
                         },
                         {
                             "letter" : "C",
-                            "type" : "door"
+                            "type" : "door",
+                            "extrabranch": true
                         },
                         {
                             "letter" : "F",
                             "type" : "door",
                             "gerome": true,
-                            "loop" : true
+                            "loop" : true,
+                            "extrabranch": true
                         }
                     ]
                 },
