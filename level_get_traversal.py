@@ -33,6 +33,8 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
 
             #we deferred updating the traversal type until we actually
             #tried to access it
+            log.debug("Update traversal %s", id(traversal))
+
             update_traversal_type(traversal)
             
             if (good_traversal_type(traversal.traversal_type, traversal_type) and traversal.has_no_zero_edges()):
@@ -51,9 +53,10 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
 
                     #log.debug("Trying repeat traversal")
 
+                    #TODO: repeat traversal doesn't maintain BG matching
                     try:
                         if (good_traversal_type(repeat_traversal.traversal_type, traversal_type) and repeat_traversal.has_no_zero_edges()):
-                            #log.debug(f"Used repeat traversal: {repeat_traversal}")
+                            log.debug(f"Used repeat traversal: {repeat_traversal}")
                             return repeat_traversal
                     except RuntimeError as e:
                         pass
@@ -97,10 +100,13 @@ def repeat_direct_connection(FG: FlowGraphHandler, direct_traversal: EdgeTravers
 
         #have to manually add all of the edges to the traversal
         new_traversal = EdgeTraversal([direct_edge, path_edge, direct_edge])
+        new_traversal.bipartiteTW = direct_traversal.bipartiteTW
+        new_traversal.bipartitePT = direct_traversal.bipartitePT
+        new_traversal.bipartiteNPT = direct_traversal.bipartiteNPT
 
         #use ANY as starting point for traversal check
         #only adds to BG not to traversal itself, so we add path-edge to traversal manually
-        add_to_bipartite_graph(new_traversal.bipartiteTW, new_traversal.bipartitePT, new_traversal.bipartiteNPT, TraversalType.ANY, path_edge)
+        #add_to_bipartite_graph(new_traversal, TraversalType.ANY, path_edge)
 
         return new_traversal
     

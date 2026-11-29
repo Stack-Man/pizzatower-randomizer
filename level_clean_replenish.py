@@ -61,7 +61,7 @@ def update_traversal_type(traversal: EdgeTraversal):
     traversal.to_update.clear()
     
     #perform matching check after we've updated all edges
-    new_traversal_type = check_bipartites_for_traversal_type(traversal.bipartiteTW, traversal.bipartitePT, traversal.bipartiteNPT, debug = True)
+    new_traversal_type = check_bipartites_for_traversal_type(traversal, debug = True)
 
     #set the new traversal type
 

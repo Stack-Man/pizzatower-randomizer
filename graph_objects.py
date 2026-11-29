@@ -558,7 +558,7 @@ class BipartiteGraph():
     def check_for_valid_matching(self, debug: bool = False):
 
         if (debug):
-            log.debug("Performing Matching Check for BG %s:", self.id)
+            log.debug("Performing Matching Check for BG %s / %s:", self.id, id(self))
 
             for E, Rs in self.edge_nodes.items():
 
@@ -735,7 +735,7 @@ class BipartiteGraph():
         self.matching = E_match
 
         if (debug):
-            log.debug("MATCH CREATED for BG: E_nodes: %s, Matching: %s", len(self.edge_nodes), len(self.matching.keys()))
+            log.debug("MATCH CREATED for BG %s id: %s: E_nodes: %s, Matching: %s", self.id, id(self), len(self.edge_nodes), len(self.matching.keys()))
 
             for K, V in self.matching.items():
                 log.debug("%s to %s", K, V)
@@ -766,10 +766,17 @@ class EdgeTraversal():
         log.debug("Got Matching of type %s", traversal_type)
 
         if (traversal_type == TraversalType.ANY):
+            log.debug("Returning matching TW, id:%s of T %s ", id(self.bipartiteTW), id(self))
+            
             return self.bipartiteTW.matching
         elif (traversal_type == TraversalType.PIZZATIME):
+            log.debug("Returning matching PT, id:%s of T %s ", id(self.bipartitePT), id(self))
+                        
             return self.bipartitePT.matching
         elif (traversal_type == TraversalType.NOTPIZZATIME):
+
+            log.debug("Returning matching NPT, id:%s of T %s ", id(self.bipartiteNPT), id(self))
+            
             return self.bipartiteNPT.matching
         else:
             raise NotImplementedError(f"EdgeTraversal get_matching not implemented for {traversal_type}")

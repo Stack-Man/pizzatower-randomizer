@@ -28,20 +28,20 @@ from perf_counter import start_perf, end_perf, PerfType
 #bipartite_TW/PT/NPT: A bipartite graph constructed from the edge traversal up to this point
 #traversal_type: priority traversal type accounting for a pathlist in edge being empty
 #edge: An edge which might be DB
-def add_to_bipartite_graph(bipartite_TW: BipartiteGraph, bipartite_PT: BipartiteGraph, bipartite_NPT: BipartiteGraph, traversal_type: TraversalType, edge: PathEdge):
+def add_to_bipartite_graph(traversal: EdgeTraversal, traversal_type: TraversalType, edge: PathEdge):
     #check if type is already impossible or meets impossible booking reqs
     #TW = not OW, PT or NPT
     has_match_TW = (traversal_type != TraversalType.ANY or 
-                    add_and_check_for_matching(bipartite_TW, edge, edge.get_path_lists(TraversalType.ANY)))
+                    add_and_check_for_matching(traversal.bipartiteTW, edge, edge.get_path_lists(TraversalType.ANY)))
 
     #PT = ANY PT or OW, but not NPT
     has_match_PT = (traversal_type == TraversalType.NOTPIZZATIME or 
-                    add_and_check_for_matching(bipartite_PT, edge, edge.get_path_lists(TraversalType.NOTPIZZATIME)))
+                    add_and_check_for_matching(traversal.bipartitePT, edge, edge.get_path_lists(TraversalType.NOTPIZZATIME)))
 
 
     #NPT = AnNY NPT or OW but not PT
     has_match_NPT = (traversal_type == TraversalType.PIZZATIME or 
-                    add_and_check_for_matching(bipartite_NPT, edge, edge.get_path_lists(TraversalType.PIZZATIME)))
+                    add_and_check_for_matching(traversal.bipartiteNPT, edge, edge.get_path_lists(TraversalType.PIZZATIME)))
 
     #no need to make an OW bipartite graph as there is never a timeless OW path needed
     #(CTOP is PT and WAR is NPT) 
@@ -119,10 +119,14 @@ def update_in_bipartite_graph_by_type_no_type_check(BG: BipartiteGraph, edge: Pa
     elif (not was_DB and is_DB):
         BG.add_edge(edge, path_lists)
 
-def check_bipartites_for_traversal_type(bipartite_TW: BipartiteGraph, bipartite_PT: BipartiteGraph, bipartite_NPT: BipartiteGraph, debug = True):
-    has_match_TW = bipartite_TW.check_for_valid_matching(debug)
-    has_match_PT = bipartite_PT.check_for_valid_matching(False)
-    has_match_NPT = bipartite_NPT.check_for_valid_matching(False)
+def check_bipartites_for_traversal_type(traversal: EdgeTraversal, debug = True):
+
+    if(debug):
+        log.debug("Performing Checks of T %s", id(traversal))
+    
+    has_match_TW = traversal.bipartiteTW.check_for_valid_matching(debug)
+    has_match_PT = traversal.bipartitePT.check_for_valid_matching(debug)
+    has_match_NPT = traversal.bipartiteNPT.check_for_valid_matching(debug)
 
     new_traversal_type : TraversalType = get_traversal_type_from_possible_matchings(has_match_TW, has_match_PT, has_match_NPT)
 

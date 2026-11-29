@@ -89,9 +89,6 @@ def flow(G: FlowGraphHandler):
     return G
 
 def pass_steps_to_parents(G: FlowGraphHandler, N: DoorNode | CombinedDoorNode, R):
-
-    debug = N.unique_id == "TNS" and R == 17
-
     Ds = 0
     
     for P in G.predecessors(N):
@@ -136,6 +133,11 @@ def pass_steps_to_parents(G: FlowGraphHandler, N: DoorNode | CombinedDoorNode, R
                 new_bipartite_PT = traversal.bipartitePT.copy()
                 new_bipartite_NPT = traversal.bipartiteNPT.copy()
 
+                temp_traversal = EdgeTraversal([], TraversalType.ANY)
+                temp_traversal.bipartiteTW = new_bipartite_TW
+                temp_traversal.bipartitePT = new_bipartite_PT
+                temp_traversal.bipartiteNPT = new_bipartite_NPT
+
                 #if (debug):
                     #log.debug("%sFinish copy BG from %s to %s%s", CAUTION, N, P, RESET)
 
@@ -161,7 +163,7 @@ def pass_steps_to_parents(G: FlowGraphHandler, N: DoorNode | CombinedDoorNode, R
 
                     #exclude traversals that require double booking rooms
                     #create bipartite graphs to determine connected components where R < E
-                    new_traversal_type = add_to_bipartite_graph(new_bipartite_TW, new_bipartite_PT, new_bipartite_NPT, priority_traversal_type, new_edge)
+                    new_traversal_type = add_to_bipartite_graph(temp_traversal, priority_traversal_type, new_edge)
     
                     #no valid path exists
                     if (new_traversal_type == TraversalType.INVALID):

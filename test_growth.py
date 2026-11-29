@@ -20,7 +20,7 @@ from perf_counter import get_perf, PerfType
 from profiler import profile_test
 
 grow = GrowthMode.EQUAL_LENGTH
-traverse = TraversalMode.NO_TURNAROUNDS
+traverse = TraversalMode.NO_RESTRICTIONS
 fn = FILENAMES
 seed = 3
 
