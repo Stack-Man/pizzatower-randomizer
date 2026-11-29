@@ -85,7 +85,7 @@ def collapse_all_nodes_and_edges(FG: FlowGraphHandler):
 
     
 
-    print(f"G {old_count} nodes and {old_edge_count} edges collapse to {len(new_nodes)} nodes and {len(new_edges)} edges")
+    log.debug("FG %s nodes and %s edges collapse to %s nodes and %s edges", old_count, old_edge_count, len(new_nodes), len(new_edges))
 
     FG.G = new_G
 
@@ -109,7 +109,7 @@ def collapse_nodes_repeat(old_nodes: list[DoorNode|CombinedDoorNode], FG: FlowGr
         last_nodes = new_nodes
         new_nodes = collapse_nodes(new_nodes, FG)
 
-        print(f"collapsed {len(last_nodes)} nodes to {len(new_nodes)}", flush = True)
+        log.debug("collapsed %s nodes to %s", len(last_nodes), len(new_nodes))
 
         #repeat until new_nodes stops shrinking
         if (len(new_nodes) >= len(last_nodes)):
@@ -131,20 +131,15 @@ def collapse_nodes(nodes: list[DoorNode|CombinedDoorNode], FG: FlowGraphHandler)
 
             #must be same type
             if (a.se_type != b.se_type):
-                #print(f"    {a} and {b} are not the same se_type {a.se_type} vs {b.se_type}")
                 continue
 
             #lists of parents or children are the same
             if ((a.se_type == StartExitType.START and same_lists(a.parents, b.parents)) or
                 (a.se_type == StartExitType.EXIT and same_lists(a.children, b.children))):
-                #print(f"    {a} and {b} are collapsed")
                 new_node = create_combined_node(a, b, FG)
                 new_nodes.append(new_node)
                 a.combined = True
                 b.combined = True
-            #else:
-                #print(f"    {a} and {b} do not have the same lists of parents {a.parents} vs {b.parents}")
-                #print(f"    OR {a} and {b} do not have the same lists of children {a.children} vs {b.children}")
 
                 
     #add every node that wasn't combined
@@ -234,7 +229,7 @@ def node_containing_node(node: DoorNode | CombinedDoorNode, nodes: list[DoorNode
         if node in candidate:
             return candidate
 
-    print(f"{ERROR}ERROR: could not find node containing {node} in node_containing_node in graph_collapse.py{RESET}")
+    log.error("%sERROR: could not find node containing %s in node_containing_node in graph_collapse.py%s", ERROR, node, RESET)
 
     return node
 

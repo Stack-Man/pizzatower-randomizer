@@ -5,7 +5,7 @@ from level_generate import generate_base_levels
 from level_segment_generator import ej_or_ejb_segment_forced
 from level_grow import grow_levels, grow_levels_track_size
 from settings import GrowthMode, TraversalMode
-from level_objects import Level
+from level_objects import Level 
 from graph_create import FlowGraphHandler
 from graph_objects import PathEdge, PathList, DoorNode
 
@@ -14,17 +14,15 @@ from json_parse import FILENAMES
 
 from level_generate import get_SD_FG
 
-
-
 import log_config
 import logging as log
 from perf_counter import get_perf, PerfType
 from profiler import profile_test
 
 grow = GrowthMode.EQUAL_LENGTH
-traverse = TraversalMode.ARBITRARY_NO_TURNAROUNDS
+traverse = TraversalMode.DIRECTIONAL_OR_DOORS
 fn = FILENAMES
-seed = 2
+seed = 3
 
 from level_get_traversal import failed_pair, failed_pair_rooms, failed_pair_rooms_count
 
@@ -37,13 +35,13 @@ def test_growth():
 
     test_no_duplicate_rooms(levels)
 
-    #grown_levels = grow_levels_track_size(levels, FG, grow)
+    grown_levels = grow_levels_track_size(levels, FG, grow)
 
-    #test_no_duplicate_rooms(grown_levels)
+    test_no_duplicate_rooms(grown_levels)
 
-    #print_levels(grown_levels)
+    print_levels(grown_levels)
 
-    print_failed_pairs(failed_pair)
+    #print_failed_pairs(failed_pair)
 
 def print_failed_pairs(failed_pair: dict[tuple[DoorNode, DoorNode], int]):
 

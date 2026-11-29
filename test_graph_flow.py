@@ -16,7 +16,7 @@ import logging as log
 
 def test_flow():
 
-    SD, FG = get_SD_FG(fn = FILENAMES, traversal_mode= TraversalMode.ARBITRARY_NO_RESTRICTIONS)
+    SD, FG = get_SD_FG(fn = FILENAMES, traversal_mode= TraversalMode.NO_RESTRICTIONS)
     #print_steps(graph, print_traversals=False)
 
     count_destinations_for_each_node(FG)

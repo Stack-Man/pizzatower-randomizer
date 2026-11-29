@@ -8,13 +8,15 @@ def transition_edges_from_nodes(nodes: list[DoorNode], traversal_mode: Traversal
     print(f"{CAUTION} Using Traversal Mode {RESET}{traversal_mode}{CAUTION} to create the graph!{RESET}")
 
     match traversal_mode:
-        case TraversalMode.MATCHING_PERFECT:
+        case TraversalMode.PERFECT:
             return transition_edges_from_nodes_matching_perfect(nodes)
-        case TraversalMode.MATCHING_DIRECTIONAL:
+        case TraversalMode.DIRECTIONAL_OR_DOORS:
             return transition_edges_from_nodes_matching_directional(nodes)
-        case TraversalMode.ARBITRARY_NO_RESTRICTIONS:
+        case TraversalMode.DIRECTIONAL_OR_DOORS:
+            return transition_edges_from_nodes_matching_directional_and_doors(nodes)
+        case TraversalMode.NO_RESTRICTIONS:
             return transition_edges_from_nodes_arbitrary_no_restrictions(nodes)
-        case TraversalMode.ARBITRARY_NO_TURNAROUNDS:
+        case TraversalMode.NO_TURNAROUNDS:
             return transition_edges_from_nodes_arbitrary_no_turnarounds(nodes)
         case _ :
             print(f"{ERROR} ERROR: Traversal Mode {traversal_mode} not implemented in transition_edges_from_nodes_and_matrix() in rooms_to_graphs.py{RESET}")
@@ -85,10 +87,29 @@ def transition_edges_from_nodes_matching_directional(nodes: list[DoorNode]):
             if (A.se_type == StartExitType.EXIT and B.se_type == StartExitType.START):
 
                 #but not if both have a direction and the direction is not consistent
-                check_for_dir = A.door_dir != DoorDir.NONE and B.door_dir != DoorDir.NONE
+                both_are_none = A.door_dir != DoorDir.NONE and B.door_dir != DoorDir.NONE
 
-                #either at least one is None or
-                if (not check_for_dir or A.door_dir == flip_dir(B.door_dir)):
+                #either at least one is None or they are flips
+                if (A.door_dir == flip_dir(B.door_dir)):
+                    edge = TransitionEdge(A, B)
+                    edges.append(edge)
+
+    
+    return edges
+
+def transition_edges_from_nodes_matching_directional_and_doors(nodes: list[DoorNode]):
+    edges = []
+
+    for A in nodes:
+        for B in nodes:
+            #match all exits to all starts
+            if (A.se_type == StartExitType.EXIT and B.se_type == StartExitType.START):
+
+                #but not if both have a direction and the direction is not consistent
+                both_are_none = A.door_dir != DoorDir.NONE and B.door_dir != DoorDir.NONE
+
+                #either at least one is None or they are flips
+                if (not both_are_none or A.door_dir == flip_dir(B.door_dir)):
                     edge = TransitionEdge(A, B)
                     edges.append(edge)
 

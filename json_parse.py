@@ -9,6 +9,8 @@ from colors import ERROR, RESET, CAUTION, WARNING
 
 from perf_counter import start_perf, end_perf, PerfType
 
+import logging as log
+
 FILENAMES = ["johngutter", "ancientcheese", "bloodsauce", "pizzascape",
             "fastfoodsaloon", "wasteyard", "funfarm", "oreganodesert", 
             "crustcove", "deepdish9", "gnomeforest", "golf",
@@ -18,16 +20,16 @@ FILENAMES = ["johngutter", "ancientcheese", "bloodsauce", "pizzascape",
 
 def parse_json_to_rooms_all(filenames):
     start_perf(PerfType.JSON)
-    if (not JSON_ROOMS_ALLOW_BRANCH_ROOMS):
-        print(f"{WARNING}WARNING: IGNORING BRANCH ROOMS IN PARSE!{RESET}")
-    if (not JSON_DOORS_ALLOW_TAXI_OR_ROCKET_DOORS):
-        print(f"{WARNING}WARNING: IGNORING TAXI AND ROCKET DOORS IN PARSE!{RESET}")
-    if (not JSON_DOORS_ALLOW_LOOP_DOORS):
-        print(f"{WARNING}WARNING: IGNORING LOOP DOORS IN PARSE{RESET}")
-    if (not JSON_ROOMS_ALLOW_NO_TRANSITION_ROOMS):
-        print(f"{CAUTION}CAUTION: IGNORING NO TRANSITION ROOMS IN PARSE{RESET}")
-    if (not JSON_ROOMS_ALLOW_LOOP_ROOMS):
-        print(f"{CAUTION}CAUTION: IGNORING LOOP ROOMS IN PARSE{RESET}")
+    if not JSON_ROOMS_ALLOW_BRANCH_ROOMS:
+        log.debug("%sWARNING: IGNORING BRANCH ROOMS IN PARSE!%s", WARNING, RESET)
+    if not JSON_DOORS_ALLOW_TAXI_OR_ROCKET_DOORS:
+        log.debug("%sWARNING: IGNORING TAXI AND ROCKET DOORS IN PARSE!%s", WARNING, RESET)
+    if not JSON_DOORS_ALLOW_LOOP_DOORS:
+        log.debug("%sWARNING: IGNORING LOOP DOORS IN PARSE%s", WARNING, RESET)
+    if not JSON_ROOMS_ALLOW_NO_TRANSITION_ROOMS:
+        log.debug("%sCAUTION: IGNORING NO TRANSITION ROOMS IN PARSE%s", CAUTION, RESET)
+    if not JSON_ROOMS_ALLOW_LOOP_ROOMS:
+        log.debug("%sCAUTION: IGNORING LOOP ROOMS IN PARSE%s", CAUTION, RESET)
     
     all_rooms = []
     

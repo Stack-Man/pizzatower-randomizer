@@ -12,7 +12,7 @@ from profiler import profile_test
 def test_collapse():
 
     all_rooms = parse_json_to_rooms_all(FILENAMES)
-    graph = rooms_to_graph(all_rooms, traversal_mode=TraversalMode.ARBITRARY_NO_TURNAROUNDS)
+    graph = rooms_to_graph(all_rooms, traversal_mode=TraversalMode.NO_TURNAROUNDS)
     collapsed_graph = collapse_all_nodes_and_edges(graph)
 
     print_graph(collapsed_graph)

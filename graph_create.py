@@ -88,7 +88,7 @@ class FlowGraphHandler():
 
         return i      
 
-def rooms_to_graph(rooms: list[Room], traversal_mode : TraversalMode = TraversalMode.MATCHING_PERFECT ):
+def rooms_to_graph(rooms: list[Room], traversal_mode : TraversalMode = TraversalMode.PERFECT ):
     start_perf(PerfType.GRAPH)
     path_edges, nodes = rooms_to_edges_and_nodes(rooms)
     transition_edges = transition_edges_from_nodes(nodes, traversal_mode)

@@ -8,5 +8,3 @@
 
 #TODO: collect data on most commonly failed path connections during generation
 #to get an idea of what type of edges are most valuable and we should avoid using
-
-#TODO: Path's edge ref gets stale after combining

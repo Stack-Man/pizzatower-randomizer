@@ -24,18 +24,17 @@ JSON_USE_EXTRA_BRANCHES = True
 #Disallow non extra branches while allowing extra ones for testing
 JSON_DISALLOW_NON_EXTRA_BRANCHES = False
 
-
-
 #How transitions between rooms can connect
 class TraversalMode(Enum):
     NONE = 0
-    MATCHING_PERFECT = 1 #Match transitions with the same type and consistent directions
-    MATCHING_DIRECTIONAL = 2 #Match transitions that have consistent directions, but possibly different types
-    ARBITRARY_NO_TURNAROUNDS = 3 #Match transitions in any way, but don't allow left/left, right/right, up/up, or down/down
-    ARBITRARY_NO_RESTRICTIONS = 4 #Match transitions in any way
-    DEBUG = 5
+    PERFECT = 1 #Match transitions with the same type and consistent directions
+    DIRECTIONAL = 2 #Match transitions that have consistent directions, but possibly different types
+    DIRECTIONAL_OR_DOORS = 5 #Match transitions that have consistent directions, but possibly different types, or to a door
+    NO_TURNAROUNDS = 3 #Match transitions in any way, but don't allow left/left, right/right, up/up, or down/down
+    NO_RESTRICTIONS = 4 #Match transitions in any way
 
-GRAPH_TRAVERSAL_MODE = TraversalMode.MATCHING_PERFECT
+
+GRAPH_TRAVERSAL_MODE = TraversalMode.PERFECT
 
 #Priority for how levels are grown
 class GrowthMode(Enum):

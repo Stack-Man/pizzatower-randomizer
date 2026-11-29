@@ -30,7 +30,7 @@ def get_SD_FG_rooms(fn):
     all_rooms = parse_json_to_rooms_all(fn)
     SD = get_source_destination_rooms(all_rooms)
 
-    FG = rooms_to_graph(all_rooms, traversal_mode=TraversalMode.MATCHING_PERFECT)
+    FG = rooms_to_graph(all_rooms, traversal_mode=TraversalMode.PERFECT)
     FG = collapse_all_nodes_and_edges(FG)
     FG = flow(FG)
 

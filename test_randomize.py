@@ -13,7 +13,7 @@ import logging as log
 fn = ["johngutter", "ancientcheese", "bloodsauce", "pizzascape",
         "fastfoodsaloon", "wasteyard", "funfarm", "oreganodesert"]
 
-traverse = TraversalMode.MATCHING_PERFECT
+traverse = TraversalMode.PERFECT
 
 def test_randomize():
 
