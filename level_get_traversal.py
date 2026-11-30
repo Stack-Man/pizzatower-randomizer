@@ -7,8 +7,7 @@ from level_objects import BaseRoomPath, RoomPath, BranchRoomPath
 from enums import TraversalType, StartExitType, DoorType
 from graph_create import FlowGraphHandler
 from graph_objects import DoorNode, CombinedDoorNode, EdgeTraversal, TransitionEdge, PathEdge
-from level_clean_replenish import update_traversal_type
-from graph_impossible_booking import add_to_bipartite_graph
+from graph_impossible_booking import update_traversal_type
 
 import logging as log
 from colors import ERROR, RESET, CAUTION

@@ -55,17 +55,6 @@ def store_traversal_updated_edges_batch(FG: FlowGraphHandler, updated_edges: set
         #set the new traversal type
         #traversal.traversal_type = new_traversal_type
 
-def update_traversal_type(traversal: EdgeTraversal):
-    #Update traversal's BGs with updated edges
-    update_all_in_bipartite_graph_no_type_check(traversal, traversal.to_update)
-    traversal.to_update.clear()
-    
-    #perform matching check after we've updated all edges
-    new_traversal_type = check_bipartites_for_traversal_type(traversal)
-
-    #set the new traversal type
-    traversal.traversal_type = new_traversal_type
-
 def get_selections(segment: TwowaySegment | BranchSegment):
     selections: list[RoomSelection] = []
 
@@ -98,33 +87,32 @@ def clean_segment(FG: FlowGraphHandler, segment: TwowaySegment | BranchSegment):
     selections: list[RoomSelection] = get_selections(segment)
     clean_selections(FG, selections)
     
-def clean_selections(FG: FlowGraphHandler, selections: list[RoomSelection]):
+def clean_selections(FG: FlowGraphHandler, selections: list[RoomSelection], debug : bool = False):
     #any edge whos NDB or DB paths were emptied
     depleted_edges: set[PathEdge] = set()
 
     #clean up all selections of the segment
     #and store unique depleted edges
     for selection in selections:
-        new_depleted_edges = clean_selection(selection)
+        new_depleted_edges = clean_selection(selection, debug)
         for e in new_depleted_edges:
             depleted_edges.add(e)
 
     #remove depleted edges from bipartite graphs of traversals containing them
-    store_traversal_updated_edges_batch(FG, depleted_edges)
+    store_traversal_updated_edges_batch(FG, depleted_edges) 
 
     
-def clean_selection(selection: RoomSelection):
+def clean_selection(selection: RoomSelection, debug: bool):
 
     #store depleted edges so we can clean up traversals
     #set so each edge is only stored once
     to_update : set[PathEdge] = set() 
 
-    i = 0
-
     for rp in selection.rooms:
 
-        i += 1
-
+        if (debug):
+            log.debug("Cleaning up %s", rp.room)
+        
         for path in rp.room.paths:
             edge : PathEdge = path.edge
             

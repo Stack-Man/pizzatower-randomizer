@@ -12,6 +12,8 @@ import logging as log
 
 from colors import CONTINUE, RESET
 
+debug_edge = "(, B N S, D N S, R N S, T N S)--(, B N E, D N E, R N E, T N E)"
+
 #select rooms from path list without removing them from the path list
 #select rooms and track used room names to avoid reusing the same room
 def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalType):
@@ -19,15 +21,11 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
     #can be reconsructed afterwards even
     #if we do it out of order due to DB matching
     matching : dict[PathEdge, RoomPath] = {} 
-    matching_DB = traversal.get_matching(traversal_type)
-    has_DB_matching = len(matching_DB.keys()) != 0
 
-    if (has_DB_matching):
-        matching = select_rooms_from_matching(traversal, traversal_type, matching_DB)
+    matching = select_rooms_from_matching(traversal, traversal_type)
 
     room_paths : list[RoomPath] = []
     used_rooms : list[str] = []
-
 
     for edge in traversal.edges:
 
@@ -36,11 +34,10 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
             continue
 
         elif (type(edge) == PathEdge):
-            #skip DB edges that are already in the matchign
-            if (has_DB_matching):
-                if edge in matching:
-                    used_rooms.append(matching[edge].room.name)
-                    continue
+            #skip DB edges that are already in the matching
+            if edge in matching:
+                used_rooms.append(matching[edge].room.name)
+                continue
 
             found = False
 
@@ -51,15 +48,8 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
                     #we don't clean immediately
                     used_rooms.append(path.room_name)
 
-                    rp = RoomPath(path.room, path)
-
-                    #if matching, store edge, RP in matching
-                    if (has_DB_matching):
-                        matching[edge] = rp
-                    #use list directly if no DB matching
-                    else: 
-                        room_paths.append(rp)
-
+                    matching[edge] = RoomPath(path.room, path)
+  
                     #exit to next edge
                     found = True
                     break
@@ -75,14 +65,15 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
             raise ValueError(f"Edge not of type Transition or Path but {str(type(edge))}")
 
     #reconstruct room paths list from matching dict
-    if (has_DB_matching):
-        for edge in traversal:
-            if (type(edge) == PathEdge):
-                room_paths.append(matching[edge])
+    for edge in traversal:
+        if (type(edge) == PathEdge):
+            room_paths.append(matching[edge])
 
     return RoomSelection(room_paths)
 
-def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: TraversalType, string_matching: dict[PathEdge, str]):
+def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: TraversalType):
+
+    string_matching = traversal.get_matching(traversal_type)
 
     result_matching : dict[PathEdge, RoomPath] = {} 
 
@@ -113,7 +104,26 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
                 break
 
         if (not found): 
-            raise LookupError(f"Edge {edge} was in matching keys but has no match, was looking for {string_matching[edge]}!")
+
+            log.debug("Couldn't find match %s for %s of type %s", target_room_name, edge, traversal_type)
+            log.debug("of Traversal %s", traversal)
+            log.debug("Edge: %s", edge)
+
+            for PL in path_lists:
+                log.debug("     PL %s:", id(PL))
+                for P in PL:
+                    log.debug("         %s %s", P.room_name, P)
+
+
+            log.debug("Edge: %s", edge)
+            all_lists = [edge.PT, edge.NPT, edge.OW, edge.TW]
+            
+            for PL in all_lists:
+                log.debug("     PL %s:", id(PL))
+                for P in PL:
+                    log.debug("         %s %s", P.room_name, P)
+            
+            raise LookupError(f"Couldn't find match {target_room_name} for {edge}")
 
     return result_matching
 

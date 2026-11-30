@@ -45,8 +45,6 @@ class FlowGraphHandler():
     def init_edge_traversal_lookup(self):
         #iterate over all traversals and
         #store list of traversals for each path edge
-        log.debug("Creating edge-traversal lookup")
-        
         for N in self.nodes():
 
             for D, traversals in N.steps.items():
@@ -57,11 +55,6 @@ class FlowGraphHandler():
 
                         if (type(edge) == PathEdge):
                             self.edge_to_traversals.setdefault(edge, []).append(T)
-
-        log.debug("Finished edge-traversal lookup")
-
-        for K, V in self.edge_to_traversals.items():
-            log.debug("Edge: %s, Ts: %s", K, len(V))
 
     def get_traversals_with_edge(self, edge: PathEdge):
         Ts = self.edge_to_traversals.get(edge, []) #return empty if edge not in traversal

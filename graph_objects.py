@@ -150,6 +150,8 @@ class PathList():
             yield p
 
     def remove_path(self, path: Path):
+
+        #DB = has at least one DB path
         was_DB = len(self.DB) != 0
         
         try:
@@ -162,10 +164,8 @@ class PathList():
         except Exception as e:
             pass
 
-        #if was DB, then must be updated
-        #if not, then was already updated before or never in BG
-        #either we were DB and just decreased it
-        #or we still are DB and updated NDB
+        #If was DB, then part of BG and must update
+        #even if that DB path was removed
         return was_DB
 
     def add_path(self, path: Path):
@@ -175,11 +175,8 @@ class PathList():
         elif path not in self.NDB:
             self.NDB.append(path)
 
-        #if has DB then must be updated
-        #either NDB was increased and we were already DB
-        #or we just became or added to DB
+        #Either became DB or was already DB
         return len(self.DB) > 0
-        #return True
 
     def is_double_bookable(self):
         return len(self.DB) > 0 
@@ -189,7 +186,6 @@ class PathList():
 
     def __len__(self):
         return len(self.NDB) + len(self.DB)
-
 
 class PathEdge(Edge):
     def __init__(self, start_node: DoorNode | CombinedDoorNode, end_node:  DoorNode | CombinedDoorNode):
@@ -346,7 +342,6 @@ class TransitionEdge(Edge):
     def __hash__(self):
         return  self._hash
 
-
 #Author: Stack Man
 #Date: 11/23/2026
 
@@ -354,9 +349,8 @@ class TransitionEdge(Edge):
 #overhead costs of networkx graphs when we process impossible bookings
 #(typically 3k - 12k updates per selection, so minor overhead costs are significant)
 
-from perf_counter import start_perf, end_perf, PerfType
+#used to shuffle sorted groups in matching to reduce sorted bias
 import random
-
 
 class BipartiteGraph():
     def __init__(self, id: str):
@@ -531,7 +525,7 @@ class BipartiteGraph():
 
         return names
 
-    def check_for_valid_matching(self):
+    def check_for_valid_matching(self, debug = False):
         # Matchings in both directions
         # start with the previous matching before edge was added
         # algorithm will automatically reassign or assign unassigned edges
@@ -666,6 +660,11 @@ class BipartiteGraph():
             self.matching = {}
 
             return False
+
+        if (debug):
+            log.debug("Matching for %s %s", self.id, id(self))
+            for K, V in E_match.items():
+                log.debug("%s to %s", K, V)
 
         self.matching = E_match
 

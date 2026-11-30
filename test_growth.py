@@ -22,7 +22,7 @@ from profiler import profile_test
 grow = GrowthMode.EQUAL_LENGTH
 traverse = TraversalMode.NO_TURNAROUNDS
 fn = FILENAMES
-seed = 3
+seed = 5
 
 from level_get_traversal import failed_pair, failed_pair_rooms, failed_pair_rooms_count
 
