@@ -33,8 +33,6 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
 
             #we deferred updating the traversal type until we actually
             #tried to access it
-            log.debug("Update traversal %s", id(traversal))
-
             update_traversal_type(traversal)
             
             if (good_traversal_type(traversal.traversal_type, traversal_type) and traversal.has_no_zero_edges()):
@@ -42,8 +40,7 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
                 #traversal must be longer than one edge (direct connection) if 
                 #we are forcing extension. used for growth
 
-                #TODO: if a direct connection, we can add a room by repeating the path type and he dierct connection twice
-                #traversals specifically ignore this, how to handle it?
+                #if a direct connection, we can add a room by repeating the path type and he dierct connection twice
                 if  (not force_extension) or (force_extension and len(traversal) > 1):
                     return traversal
                 elif (force_extension and len(traversal) == 1):
@@ -51,26 +48,17 @@ def get_traversal(srp: BaseRoomPath, erp: BaseRoomPath, FG: FlowGraphHandler, tr
                     #example A--B extends to A--B==A--B
                     repeat_traversal = repeat_direct_connection(FG, traversal)
 
-                    #log.debug("Trying repeat traversal")
-
-                    #TODO: repeat traversal doesn't maintain BG matching
                     try:
                         if (good_traversal_type(repeat_traversal.traversal_type, traversal_type) and repeat_traversal.has_no_zero_edges()):
-                            log.debug(f"Used repeat traversal: {repeat_traversal}")
+
                             return repeat_traversal
                     except RuntimeError as e:
                         pass
-                        #log.debug(e)
-
-                    #log.debug("Failed repeat traversal")
 
                 #bad traversal and no repeat traversal
                 #try next
-            else:
-                log.debug("Drop Traversal...")
     
     except RuntimeError as e:
-        #log.debug(e)
         pass
 
     sd = (source, destination)
@@ -95,8 +83,6 @@ def repeat_direct_connection(FG: FlowGraphHandler, direct_traversal: EdgeTravers
     #edge may not exist
     if (edge is not None):
         path_edge : PathEdge = edge["object"]
-
-        #log.debug("Repeating with %s to %s to %s", direct_edge, path_edge, direct_edge)
 
         #have to manually add all of the edges to the traversal
         new_traversal = EdgeTraversal([direct_edge, path_edge, direct_edge])
@@ -129,21 +115,8 @@ def good_traversal_type(given: TraversalType, wanted: TraversalType):
             raise NotImplementedError(f"good_traversal_type not implemented for {wanted}")
 
 def get_traversals_between(FG: FlowGraphHandler, source: DoorNode, destination: DoorNode ):
-
-    #debug = str(source) == "D N E" and str(destination) == "D N S"
-
     N = FG.get_node_containing(source)
     K = FG.get_node_containing(destination)
-
-    #if (debug):
-
-        #log.debug("%sN is %s : items: %s", CAUTION, N, RESET)
-
-        #for D, Ts in N.steps.items():
-
-            #log.debug("%s%s to %s%s", CAUTION, N, D, RESET)
-    #else:
-        #log.debug("D N E is not: '%s' or D N S is not: '%s'", str(source), str(destination) )
 
     traversals = N.steps.get(K)
 

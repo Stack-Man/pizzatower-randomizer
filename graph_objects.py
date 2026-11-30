@@ -150,9 +150,6 @@ class PathList():
             yield p
 
     def remove_path(self, path: Path):
-        if (path.room_name == "street_3"):
-            log.debug("%sRemoving street_3%s", CONTINUE, RESET)
-        
         was_DB = len(self.DB) == 0
         
         try:
@@ -171,19 +168,21 @@ class PathList():
         #if not, then was already updated before or never in BG
         #either we were DB and just decreased it
         #or we still are DB and updated NDB
-        return was_DB
+        #return was_DB
+        return True
 
     def add_path(self, path: Path):
-        if (path.is_double_bookable):
+        if (path.is_double_bookable and path not in self.DB):
             self.DB.append(path)
             
-        else:
+        elif path not in self.NDB:
             self.NDB.append(path)
 
         #if has DB then must be updated
         #either NDB was increased and we were already DB
         #or we just became or added to DB
-        return len(self.DB) > 0
+        #return len(self.DB) > 0
+        return True
 
     def is_double_bookable(self):
         return len(self.DB) > 0 
@@ -289,7 +288,7 @@ class PathEdge(Edge):
             for path in list:
                 path.edge = self
 
-    def remove(self, path: Path):
+    def remove_path_from_edge(self, path: Path):
         lists = [self.TW, self.OW, self.PT, self.NPT]
 
         depleted = False
@@ -300,7 +299,7 @@ class PathEdge(Edge):
 
         return depleted
 
-    def add(self, path: Path):
+    def add_path_to_edge(self, path: Path):
         replenished = False
         
         if (path.get_path_time() == PathTime.BOTH):
@@ -360,10 +359,6 @@ class TransitionEdge(Edge):
 
 from perf_counter import start_perf, end_perf, PerfType
 import random
-
-# (, B N S, D N S, R N S, T N S)--H R E to street_3 
-debug_edges = ["(, B N S, D N S, R N S, T N S)--H R E"]
-debug_room = "street_3"
 
 
 class BipartiteGraph():
@@ -451,24 +446,13 @@ class BipartiteGraph():
         #and E to each R
         #set and dict automatically handles duplicates
 
-        debug = str(edge) in debug_edges
-
         for R in Rs:
             self.edge_nodes[edge].add(R)
 
             self.room_nodes.setdefault(R, set())
             self.room_nodes[R].add(edge)
 
-            if (debug) and R == debug_room:
-                log.debug("%s Added %s to %s%s", WARNING, debug_room, edge, RESET)
-
     def remove_edge(self, edge: PathEdge):
-
-        debug_E = str(edge) in debug_edges
-
-        if (debug_E):
-            log.debug("%s Removing %s%s", WARNING, edge, RESET)
-
         if (edge not in self.edge_nodes):
             raise LookupError(f"Tried to REMOVE {edge} NOT in BG")
 
@@ -492,15 +476,6 @@ class BipartiteGraph():
         self.edge_nodes.pop(edge)
 
     def update_edge(self, edge: PathEdge, path_lists: list[PathList]):
-
-        debug = str(edge) in debug_edges
-
-        if (debug and edge in self.matching):
-            log.debug("%sMatch for %s %s for %s was %s%s", CONTINUE, self.id, id(self), edge, self.matching[edge], RESET)
-
-        if (debug):
-            log.debug("%s Updating %s for BG %s%s", WARNING, edge, self.id, RESET)
-
         if (edge not in self.edge_nodes):
             raise LookupError(f"Tried to UPDATE {edge} not in BG")
 
@@ -522,9 +497,6 @@ class BipartiteGraph():
                 #remove edge from R
                 if R in self.room_nodes:
                     self.room_nodes[R].remove(edge) #allow each edge to remove R itself, 
-                #else:
-                    #if (debug):
-                        #log.debug("NOT Removing %s from %s", edge, R)
 
             except Exception as e:
                 continue
@@ -562,58 +534,7 @@ class BipartiteGraph():
 
         return names
 
-    def check_for_valid_matching(self, debug: bool = False):
-
-        if (debug):
-            log.debug("Performing Matching Check for BG %s / %s:", self.id, id(self))
-
-            for E, Rs in self.edge_nodes.items():
-
-                debug_E = str(E) in debug_edges
-
-                if (debug_E):
-                    log.debug("E: %s", E)
-
-                    for R in Rs:
-                        log.debug("     R: %s", R)
-
-                    log.debug("E as path: %s", E)
-
-                    log.debug("   TW:")
-                    for P in E.TW:
-                        log.debug("     R from path: %s %s", P.room_name, P)
-                        P.print_stats_extended()
-
-                    log.debug("   PT:")
-                    for P in E.PT:
-                        log.debug("     R from path: %s %s", P.room_name, P)
-                        P.print_stats_extended()
-
-                    log.debug("   NPT:")
-                    for P in E.NPT:
-                        log.debug("     R from path: %s %s", P.room_name, P)
-                        P.print_stats_extended()
-
-                    log.debug("   OW:")
-                    for P in E.OW:
-                        log.debug("     R from path: %s %s", P.room_name, P)          
-                        P.print_stats_extended() 
-
-            for R, Es in self.room_nodes.items():
-
-                debug_R = R == debug_room
-
-                if (debug_R):
-                    log.debug("R: %s", R)
-
-                    for E in Es:
-                        log.debug("     E: %s", E)
-
-            log.debug("STARTING MATCH:")
-            for K, V in self.matching.items():
-                log.debug("%s to %s", K, V)
-                
-        
+    def check_for_valid_matching(self):
         # Matchings in both directions
         # start with the previous matching before edge was added
         # algorithm will automatically reassign or assign unassigned edges
@@ -747,29 +668,9 @@ class BipartiteGraph():
         if len(E_match) != len(self.edge_nodes):
             self.matching = {}
 
-            if (debug):
-                log.debug("MATCH FAILED for BG: E_nodes: %s, Matching: %s", len(self.edge_nodes), len(self.matching.keys()))
-    
-                for K, V in self.matching.items():
-                    log.debug("%s to %s", K, V)
-
             return False
 
-        #if (len(self.edge_nodes) == 0):
-           #log.debug("len is 0 after matching")
-           #raise NotImplementedError(f"len of edge nodes of BG is 0 after matching???")
-
-        #log.debug("E match len: %s, edge nodes len: %s", len(E_match), len(self.edge_nodes))
-
         self.matching = E_match
-
-        if (debug):
-            log.debug("MATCH CREATED for BG %s id: %s: E_nodes: %s, Matching: %s", self.id, id(self), len(self.edge_nodes), len(self.matching.keys()))
-
-            for K, V in self.matching.items():
-                log.debug("%s to %s", K, V)
-
-        
 
         return True
 
@@ -791,21 +692,11 @@ class EdgeTraversal():
         #raise NotImplementedError(f"EdgeTraversal does not implement update before access!")
 
     def get_matching(self, traversal_type: TraversalType):
-
-        log.debug("Got Matching of type %s", traversal_type)
-
         if (traversal_type == TraversalType.ANY):
-            log.debug("Returning matching TW, id:%s of T %s ", id(self.bipartiteTW), id(self))
-            
             return self.bipartiteTW.matching
-        elif (traversal_type == TraversalType.PIZZATIME):
-            log.debug("Returning matching PT, id:%s of T %s ", id(self.bipartitePT), id(self))
-                        
+        elif (traversal_type == TraversalType.PIZZATIME):        
             return self.bipartitePT.matching
         elif (traversal_type == TraversalType.NOTPIZZATIME):
-
-            log.debug("Returning matching NPT, id:%s of T %s ", id(self.bipartiteNPT), id(self))
-            
             return self.bipartiteNPT.matching
         else:
             raise NotImplementedError(f"EdgeTraversal get_matching not implemented for {traversal_type}")
