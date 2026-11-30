@@ -27,6 +27,12 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
     room_paths : list[RoomPath] = []
     used_rooms : list[str] = []
 
+    #edges in matching may be after
+    #edges not in matching, so we need
+    #to fill list first
+    for E, R in matching.items():
+        used_rooms.append(R.room.name)
+
     for edge in traversal.edges:
 
         #no selection for transition edges
@@ -36,7 +42,6 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
         elif (type(edge) == PathEdge):
             #skip DB edges that are already in the matching
             if edge in matching:
-                used_rooms.append(matching[edge].room.name)
                 continue
 
             found = False
@@ -44,11 +49,16 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
             for path in get_path_from_path_lists_non_empty(edge.get_path_lists(traversal_type)):
 
                 if (path.room_name not in used_rooms):
+                    
+                    
                     #track used room names since
                     #we don't clean immediately
                     used_rooms.append(path.room_name)
 
                     matching[edge] = RoomPath(path.room, path)
+
+                    if (path.room_name == "medieval_6"):
+                        log.debug("==============SELECTED MEDIEVAL_6 NOT FROM MATCHING")
   
                     #exit to next edge
                     found = True
@@ -76,6 +86,7 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
     string_matching = traversal.get_matching(traversal_type)
 
     result_matching : dict[PathEdge, RoomPath] = {} 
+    used_rooms : set[str] = set()
 
     for edge in string_matching.keys():
 
@@ -97,6 +108,15 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
                 if P.room_name == target_room_name and matches_traversal_type(P, traversal_type):
                     result_matching[edge] = RoomPath(P.room, P)
                     found = True
+
+                    if (P.room_name in used_rooms):
+                        raise NotImplementedError(f"{P.room_name} was already used in this selection from matching for {traversal} of type {traversal_type}")
+                    
+                    used_rooms.add(P.room_name)
+
+                    if (P.room_name == "medieval_6"):
+                        log.debug("==============SELECTED MEDIEVAL_6 FROM MATCHING")
+
                     break
 
             #path was found, stop

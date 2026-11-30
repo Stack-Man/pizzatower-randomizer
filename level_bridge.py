@@ -58,7 +58,7 @@ def bridge_branch(start_rp: BranchRoomPath, end_rp: BranchRoomPath, FG: FlowGrap
 
         #TODO: clean up FG between bridges and replenish with NPT if PT fails
         #we MUST do it here because we need to know about changed traversal types and impossible bookings if any
-        clean_selections(FG, [NPT], debug = True)
+        clean_selections(FG, [NPT])
 
         try:
             PT = bridge_oneway(end_rp, start_rp, TraversalType.PIZZATIME, FG)

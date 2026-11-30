@@ -525,7 +525,7 @@ class BipartiteGraph():
 
         return names
 
-    def check_for_valid_matching(self, debug = False):
+    def check_for_valid_matching(self):
         # Matchings in both directions
         # start with the previous matching before edge was added
         # algorithm will automatically reassign or assign unassigned edges
@@ -660,11 +660,6 @@ class BipartiteGraph():
             self.matching = {}
 
             return False
-
-        if (debug):
-            log.debug("Matching for %s %s", self.id, id(self))
-            for K, V in E_match.items():
-                log.debug("%s to %s", K, V)
 
         self.matching = E_match
 

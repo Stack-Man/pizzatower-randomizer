@@ -22,7 +22,7 @@ from profiler import profile_test
 grow = GrowthMode.EQUAL_LENGTH
 traverse = TraversalMode.NO_TURNAROUNDS
 fn = FILENAMES
-seed = 5
+seed = 8
 
 from level_get_traversal import failed_pair, failed_pair_rooms, failed_pair_rooms_count
 
@@ -125,6 +125,9 @@ def print_path_list(PL: PathList):
     if (msg != ""):
         log.debug("paths: " + str(PL))
 
+#for i in range(0, 5):
 
+    #seed += 1
 profile_test(test_growth, logging=True)
+
 #profile_test(lambda: test_growth_forced("industrial_1", "freezer_escape1"), logging=True)

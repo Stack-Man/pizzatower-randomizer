@@ -45,17 +45,7 @@ def add_to_bipartite_graph(traversal: EdgeTraversal, traversal_type: TraversalTy
     #no need to make an OW bipartite graph as there is never a timeless OW path needed
     #(CTOP is PT and WAR is NPT) 
     #OW is simply a generic "both PT and NPT can work"
-
-    
-
-
     new_traversal_type : TraversalType = get_traversal_type_from_possible_matchings(has_match_TW, has_match_PT, has_match_NPT)
-
-    if str(traversal) == "(, B U S, V U S)--H L E > (, B N S, D N S, R N S, T N S)--(, B N E, D N E, R N E, T N E) > (, B D S, V D S)--(, B U E, V U E) > H L S--(, B D E, V D E) >":
-        log.debug("Set traversal type of %s", traversal)
-        log.debug("to %s", new_traversal_type)
-
-
 
     return new_traversal_type
 
@@ -76,7 +66,7 @@ def update_traversal_type(traversal: EdgeTraversal):
     traversal.to_update.clear()
     
     #perform matching check after we've updated all edges
-    new_traversal_type = check_bipartites_for_traversal_type(traversal, debug = True)
+    new_traversal_type = check_bipartites_for_traversal_type(traversal)
 
     #set the new traversal type
     traversal.traversal_type = new_traversal_type
@@ -125,10 +115,10 @@ def update_in_bipartite_graph_by_type_no_type_check(BG: BipartiteGraph, edge: Pa
     elif (not was_DB and is_DB):
         BG.add_edge(edge, path_lists)
 
-def check_bipartites_for_traversal_type(traversal: EdgeTraversal, debug = False):
+def check_bipartites_for_traversal_type(traversal: EdgeTraversal):
 
     has_match_TW = traversal.bipartiteTW.check_for_valid_matching()
-    has_match_PT = traversal.bipartitePT.check_for_valid_matching(debug)
+    has_match_PT = traversal.bipartitePT.check_for_valid_matching()
     has_match_NPT = traversal.bipartiteNPT.check_for_valid_matching()
 
     new_traversal_type : TraversalType = get_traversal_type_from_possible_matchings(has_match_TW, has_match_PT, has_match_NPT)
