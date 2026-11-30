@@ -158,7 +158,10 @@ def json_to_door(json_door):
 
     is_loop = DOOR_LOOP in json_door
 
+    exception_type = ExceptionType.NONE
 
+    if (DOOR_BADLANDS_5A_EXCEPTION in json_door):
+        exception_type = ExceptionType.BADLANDS_5A_B
 
     door = Door(letter,
                 door_type,
@@ -171,7 +174,8 @@ def json_to_door(json_door):
                 access_type,
                 path_time_if_start,
                 if_notpizzatime_exit_only,
-                is_loop
+                is_loop,
+                exception_type = exception_type
                 )
     
     return door
@@ -213,6 +217,15 @@ def doors_to_path(start_door, exit_door, is_john_room):
     #add exception for chateau_5's branch door, must be exit only for NPT but start for PT
     chateau_5_exception = (start_door.access_type == AccessType.EXITONLY and start_door.initially_blocked and start_door.branch and exit_door.exit_path_time is not PathTime.NOTPIZZATIME)
 
+    #badland_5a exit is start only but gets used as a PT path for branches
+    badland_5a_exception = exit_door.exception_type == ExceptionType.BADLANDS_5A_B
+
+    if (badland_5a_exception):
+        log.debug("using badland_5a exception")
+        badland_5a_path = Path(start_door, exit_door, False, False)
+        badland_5a_path.exception_type = ExceptionType.BADLANDS_5A_B
+        return badland_5a_path
+
     #start is exitonly or exit is startonly
     if not chateau_5_exception and (start_door.access_type == AccessType.EXITONLY or exit_door.access_type == AccessType.STARTONLY):
         return None
@@ -229,8 +242,6 @@ def doors_to_path(start_door, exit_door, is_john_room):
     #oneway = start or exit only but not initially blocked
     #initially_blocked is processed from the door itself in the objects to graph stage TODO: is it still after refactor?
     is_oneway = (start_door.access_type == AccessType.STARTONLY and not start_door.initially_blocked) or (exit_door.access_type == AccessType.EXITONLY and not exit_door.initially_blocked)
-
-
 
     is_loop = start_door.is_loop or exit_door.is_loop
 

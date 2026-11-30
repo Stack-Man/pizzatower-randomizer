@@ -7,7 +7,7 @@
 #iterate over potential RoomPath candidates for a room type
 
 from json_objects import Room, Path
-from enums import StartExitType, RoomType, PathTime, DoorType, TraversalType
+from enums import StartExitType, RoomType, PathTime, DoorType, TraversalType, ExceptionType
 from pairs import pairs
 from level_objects import BranchRoomPath, RoomPath
 from colors import ERROR, RESET
@@ -40,14 +40,18 @@ def branch_room_path(room: Room, se_type: StartExitType):
     raise NotImplementedError(f"{ERROR}branch_room_path: could not get branch path from {room} This line should never run!{RESET}")
 
 def branch_branch_room_path(room: Room, se_type: StartExitType):   
-    debug = False
-
     for A, B in pairs(room.paths):
         #branch is source
         #we want branch > NPT and PT > branch
 
-        if (A == B):
-            log.debug("A is B in branch branch room path %s and %s", A, B)
+        #debug = room.name == "badland_5a"
+
+        #if (debug):
+            #log.debug(" for %s Try %s and %s", room, A, B)
+            #A.start_door.print_stats()
+            #A.exit_door.print_stats()
+            #B.start_door.print_stats()
+            #B.exit_door.print_stats()
 
         if (se_type == StartExitType.START):
 
@@ -69,7 +73,11 @@ def branch_NPT_and_PT_branch(A: Path, B: Path):
     #dont allow taking reverse of self as branch path, for dual branch door rooms
     if (A.exit_door == B.start_door):
         return False
-    
+
+    #badlands_5a b cannot be used as an exit for NPT
+    if (A.exit_door.exception_type == ExceptionType.BADLANDS_5A_B):
+        return False
+
     if (A.start_door.branch and A.get_path_time() in [PathTime.NOTPIZZATIME, PathTime.BOTH]):
         if (B.exit_door.branch and B.get_path_time() in [PathTime.PIZZATIME, PathTime.BOTH]):
             if (A.start_door.letter == B.exit_door.letter): #also check that the branch doors are the same, in case of multiple branch doors in room
@@ -78,8 +86,13 @@ def branch_NPT_and_PT_branch(A: Path, B: Path):
     return False
 
 def NPT_branch_and_branch_PT(A: Path, B: Path):
+    
     #dont allow taking reverse of self as branch path, for dual branch door roomsm the shared door can only be A.xit and B.start
     if (A.start_door == B.exit_door): 
+        return False
+
+    #badlands_5a exception, can only be used as PT for branch start
+    if (A.exception_type == ExceptionType.BADLANDS_5A_B or B.exception_type == ExceptionType.BADLANDS_5A_B):
         return False
     
     if (A.exit_door.branch and A.get_path_time() in [PathTime.NOTPIZZATIME, PathTime.BOTH]):

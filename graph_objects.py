@@ -279,7 +279,9 @@ class PathEdge(Edge):
         #to quickly flush out DB paths when a DB room is consumed
         for list in lists:
             for path in list:
-                path.edge = self
+                #avoid using path that is only meant as a branch path
+                if (not path.branch_is_PT_override):
+                    path.edge = self
 
     def remove_path_from_edge(self, path: Path):
         lists = [self.TW, self.OW, self.PT, self.NPT]

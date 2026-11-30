@@ -7,7 +7,7 @@
 from json_objects import Room, Path
 from graph_objects import DoorNode, PathEdge, TransitionEdge, CombinedDoorNode, EdgeTraversal
 from settings import TraversalMode
-from enums import PathTime, RoomType, StartExitType, TraversalType, DoorType
+from enums import PathTime, RoomType, StartExitType, TraversalType, DoorType, BranchType
 from graph_transition_edge import transition_edges_from_nodes
 import networkx as nx
 
@@ -132,11 +132,9 @@ def rooms_to_edges_and_nodes(rooms: list[Room]):
 
             #Exclude non normal rooms from the flow graph
             #but do include their nodes for TransitionEdges
-            if (edge not in paths_by_path_edge or room.room_type != RoomType.NORMAL):
+            allow_room_in_flow_graph = room.room_type == RoomType.NORMAL or room.branch_type in [BranchType.EXTRA_ANY, BranchType.EXTRA_END, BranchType.EXTRA_START]
 
-                #only add edges from normal rooms to the graph
-                if (room.room_type == RoomType.NORMAL):
-                    paths_by_path_edge[edge] = []
+            if (edge not in paths_by_path_edge or not allow_room_in_flow_graph):
 
                 #whenever we add a new edge, check if its nodes are already added
                 if (edge.start_node not in door_nodes):
@@ -145,8 +143,9 @@ def rooms_to_edges_and_nodes(rooms: list[Room]):
                 if (edge.end_node not in door_nodes):
                     door_nodes.append(edge.end_node)
 
-            if (room.room_type == RoomType.NORMAL):
-                paths_by_path_edge[edge].append(path)
+            if (allow_room_in_flow_graph):
+                paths_by_path_edge.setdefault(edge, []).append(path)
+
 
     path_edges = []
 

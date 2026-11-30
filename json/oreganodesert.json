@@ -146,23 +146,28 @@
             "title": "badland_5a",
             "maxscore": 0,
             "loop": true,
+            "is_extra_branch": true,
             "doors": [
                 {
                     "letter": "B",
                     "type": "door",
-                    "loop": true
+                    "extrabranch" : true,
+                    "startonly" : true,
+                    "ratblocked" : true,
+                    "badlands_5a_exception" : true
                 },
                 {
                     "letter": "C",
                     "type": "door",
                     "loop": true,
-                    "exitonly": true,
-                    "ratblocked": true
+                    "extrabranch" : true
+                    
                 },
                 {
                     "letter": "E",
                     "type": "door",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch" : true
                 }
             ]
         },
@@ -222,6 +227,7 @@
         {
             "title": "badland_7",
             "maxscore": 0,
+            "is_extra_branch": true,
             "secret": {
                 "secret": true,
                 "notpizzatime": true
@@ -231,7 +237,8 @@
                 {
                     "letter": "C",
                     "type": "horizontal",
-                    "dir": "right"
+                    "dir": "right",
+                    "extrabranch" : true
                 },
                 {
                     "letter": "A",
@@ -242,7 +249,8 @@
                 {
                     "letter": "E",
                     "type": "door",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch" : true
                 }
             ]
         },

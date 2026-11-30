@@ -26,7 +26,7 @@ def test_parse_all():
         if (room.room_type == RoomType.NORMAL and len(room.doors) >= 3):
             log.debug("Possible Branch Candidate: %s", room)
 
-    to_test = ["entrance_7", "ruin_3", "dungeon_7", "medieval_5"]
+    #to_test = ["entrance_7", "ruin_3", "dungeon_7", "medieval_5"]
 
     for room in all_rooms:
         room : Room
@@ -45,6 +45,13 @@ def test_parse_all():
 
             for rp in branch_room_path(room, StartExitType.EXIT):
                 log.debug("         %s Branch: %s NPT: %s PT: %s", rp.room, rp.branch_door, rp.npt, rp.pt)
-        
+
+
+            #if (room.name == "badland_5a"):
+
+                #for P in room.paths:
+
+                    #log.debug("     %s %s", room, P)
+                    #P.print_stats_extended()
 
 profile_test(test_parse_all)

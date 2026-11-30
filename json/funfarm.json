@@ -198,6 +198,7 @@
 				"title" : "farm_8",
 				"maxscore": 0,
 				"loop" : true,
+				"is_extra_branch": true,
 				"oneway": {
 					"pairs": [
 							[ "B", "C" ],
@@ -219,14 +220,16 @@
 					{
 						"letter" : "B",
 						"type": "horizontal",
-						"dir": "left"
+						"dir": "left",
+						"extrabranch" : true
 					},
 					
 					{
 						"letter" : "E",
 						"type": "vertical",
 						"dir": "down",
-						"loop" : true
+						"loop" : true,
+						"extrabranch" : true
 					}
 				]
 			},

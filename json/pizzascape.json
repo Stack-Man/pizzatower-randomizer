@@ -111,6 +111,7 @@
                 {
                     "title" : "medieval_6",
                     "maxscore" : 0,
+                    "is_extra_branch": true,
                     "toppin": {
 						"type": "sausage"
 					},
@@ -122,19 +123,21 @@
                     "doors": [
                         {
                             "letter" : "C",
-                            "type" : "door"
+                            "type" : "door",
+                            "extrabranch": true
                         },
                         {
                             "letter" : "D",
                             "type" : "horizontal",
-                            "dir" : "left"
+                            "dir" : "left",
+                            "extrabranch": true
                         },
                         {
                             "letter" : "A",
                             "type" : "horizontal",
                             "dir" : "right",
                             "loop" : true,
-                            "notpizzatime": true
+                            "extrabranch": true
                         }
                     ]
                 },

@@ -28,11 +28,13 @@ from level_objects import LevelSegment, Level, TwowaySegment, BranchSegment, Bra
 from graph_create import FlowGraphHandler
 
 from level_segment_generator import  entrance_or_entrance_branch_segments, branch_segments, john_segment, john_branch_segment, between_branch_segments, ej_or_ejb_segment, oneway_segment
-from level_clean_replenish import clean_segment, replenish_segment
+from level_clean_replenish import clean_segment, replenish_segment, clean_extra_branches_in_levels_from_SD_then_add_to_SD, clean_extra_branches_from_FG, replenish_extra_branches_to_FG
 
 from perf_counter import PerfType, start_perf, end_perf, print_perf_type
 import logging as log
 from colors import ERROR, RESET, CONTINUE, FAIL, CAUTION
+
+from settings import JSON_USE_EXTRA_BRANCHES
 
 #TODO: min branch count should be a configurable parameter
 #STARTING min branch count, we increase this if we fail to cap with the current amount
@@ -51,6 +53,8 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
 
     #priotizie CTOP since its essential for completing the game
 
+    ctop_made = False
+
     try:
         if (SD.CTOP_EXIT.name != "tower_entrancehall" or SD.CTOP_START.name != "tower_finalhallway"):
             log.warning("CTOP not parsed for generation")
@@ -61,7 +65,7 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         ctop_level = Level(segments=ctop_segments)
         levels.append(ctop_level)
 
-        i += 1
+        ctop_made = True
 
         log.debug("%i: %s", i, ctop_level)
     except RuntimeError:
@@ -75,24 +79,57 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
     #make them possible again
     failed_pairs :  set[tuple[Room, Room]] = set()
 
-    try:
+    def level_loop():
+        nonlocal current_SD, i
+        
+        try:
+            while i < level_count: 
+                start_perf(PerfType.GEN)
+    
+                segments, new_SD = generate_level_recursive_start(current_SD, current_FG, failed_pairs)
+                current_SD = new_SD
+    
+                level = Level(segments=segments)
+                levels.append(level)
+                i += 1
+    
+                time = end_perf(PerfType.GEN)
+                print_perf_type(PerfType.GEN)
+                log.debug(" %i in (%s)\n", i, time)#, level)
+    
+        except RuntimeError as e:
+                end_perf(PerfType.GEN)
+                pass
 
-        while i < level_count:
-            start_perf(PerfType.GEN)
+    level_loop()
 
-            segments, new_SD = generate_level_recursive_start(current_SD, current_FG, failed_pairs)
-            current_SD = new_SD
+    if (JSON_USE_EXTRA_BRANCHES):
+        log.debug("Generating levels using extra branches")
+        
+        #Clean up SD's Extra Branches with rooms consumed by levels
+        extra_SD = clean_extra_branches_in_levels_from_SD_then_add_to_SD(levels, current_SD)
+        current_SD = extra_SD.copy()
 
-            level = Level(segments=segments)
-            levels.append(level)
-            i += 1
+        #remove extra branches from FG so we dont use them during generation
+        extra_rooms = []
+        extra_rooms.extend(extra_SD.EBA)
+        extra_rooms.extend(extra_SD.EBS)
+        extra_rooms.extend(extra_SD.EBE)
 
-            time = end_perf(PerfType.GEN)
-            print_perf_type(PerfType.GEN)
-            log.debug(" %i in (%s)\n", i, time)#, level)
+        #only need rooms because paths hold an edge reference
+        clean_extra_branches_from_FG(extra_rooms)
 
-    except RuntimeError as e:
-            pass
+        #then try generating again to finish failed levels
+        level_loop()
+
+        remaining_rooms = []
+        remaining_rooms.extend(current_SD.EBA)
+        remaining_rooms.extend(current_SD.EBS)
+        remaining_rooms.extend(current_SD.EBE)
+
+        #now replenish non consumed SDs to the FG
+        #need to do this for growth
+        replenish_extra_branches_to_FG(remaining_rooms)
 
     try:
         if (SD.WAR_EXIT.name != "war_13" or SD.WAR_START.name != "war_1"):
@@ -112,7 +149,8 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         log.warning("Failed to generate WAR")
         pass
 
-    
+    if (ctop_made):
+        i += 1
 
     log.debug("Generated %i levels of %i", i, level_count + 2)
 

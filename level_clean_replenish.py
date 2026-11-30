@@ -4,15 +4,85 @@
 #clean up traversals in FG based on FG.depleted_edges
 #update the traversal type based on the OG traversal type and the new state of the edge
 
+from json_objects import Room
 from graph_create import FlowGraphHandler
 from graph_objects import DoorNode, CombinedDoorNode, EdgeTraversal, PathEdge
 from graph_impossible_booking import store_edges_to_update_in_traversal, check_bipartites_for_traversal_type, update_all_in_bipartite_graph_no_type_check
 
-from level_objects import TwowaySegment, BranchSegment, RoomSelection
+from level_objects import TwowaySegment, BranchSegment, RoomSelection, Level
+
+from json_source_destination import SourceDestinationHandler
 
 import logging as log
 
-from colors import CONTINUE, RESET
+from colors import CONTINUE, RESET, CAUTION
+
+def clean_extra_branches_in_levels_from_SD_then_add_to_SD(levels: list[Level], SD: SourceDestinationHandler):
+
+    removed_rooms = []
+
+    #remove cosumed extra branch rooms from SD
+    for L in levels:
+
+        for S in L.segments:
+
+            for R in S.btw_rooms():
+
+                if R.room in SD.EBA:
+                    removed_rooms.append(R.room)
+                    SD.EBA.remove(R.room)
+                elif R.room in SD.EBS:
+                    removed_rooms.append(R.room)
+                    SD.EBS.remove(R.room)
+                elif R.room in SD.EBE:
+                    removed_rooms.append(R.room)
+                    SD.EBE.remove(R.room)
+
+    log.debug("Cleaned %s extra branches from SD", len(removed_rooms))
+
+    for er in removed_rooms:
+        log.debug("Consumed Extra Branch: %s", er)
+
+    #add the non consumed extra rooms directly to the branch lists
+
+    log.debug("%sBSs left: %i, BEs left: %i, BAs left:%i%s", CONTINUE, len(SD.BS), len(SD.BE), len(SD.BA), RESET)
+    log.debug("%sEBSs left: %i, EBEs left: %i, EBAs left:%i%s", CONTINUE, len(SD.EBS), len(SD.EBE), len(SD.EBA), RESET)
+
+    SD.BA.extend(SD.EBA)
+    SD.BS.extend(SD.EBS)
+    SD.BE.extend(SD.EBE)
+
+    log.debug("ADDED TO SD:")
+
+    log.debug("%sBSs left: %i, BEs left: %i, BAs left:%i%s", CONTINUE, len(SD.BS), len(SD.BE), len(SD.BA), RESET)
+    log.debug("%sEBSs left: %i, EBEs left: %i, EBAs left:%i%s", CONTINUE, len(SD.EBS), len(SD.EBE), len(SD.EBA), RESET)
+        
+    return SD
+
+def clean_extra_branches_from_FG(to_remove: list[Room]):
+
+    for R in to_remove:
+
+        for P in R.paths:
+
+            edge = P.edge
+
+            if type(edge) == PathEdge:
+
+                edge.remove_path_from_edge(P)
+
+def replenish_extra_branches_to_FG(to_add: list[Room]):
+
+    for R in to_add:
+
+        for P in R.paths:
+
+            edge = P.edge
+
+            if type(edge) == PathEdge:
+
+                edge.add_path_to_edge(P)
+    
 
 def all_traversals(FG: FlowGraphHandler):
     for N in FG.nodes():

@@ -75,4 +75,8 @@ class TraversalType(Enum):
     ANY = 3
     INVALID = 4
 
+class ExceptionType(Enum):
+    NONE = 0
+    BADLANDS_5A_B = 1
+
     

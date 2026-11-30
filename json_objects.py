@@ -5,6 +5,7 @@ from typing import Any
 
 import logging as log
 
+
 """A door is an entrance or exit in a room.
     String  letter              : Game letter associated with this door. ROCKET or TAXI for those doors.
     Enum    door_type           : Transition type of this door (VERTICAL, HORIZONTAL, DOOR, BOX, SECRET, ROCKET, TAXI, NONE)
@@ -32,7 +33,8 @@ class Door():
         access_type: AccessType,
         path_time_if_start: PathTime,
         if_notpizzatime_exit_only: bool,
-        is_loop: bool):
+        is_loop: bool,
+        exception_type: ExceptionType = ExceptionType.NONE):
 
         self.letter = letter
         self.door_type = door_type
@@ -41,6 +43,7 @@ class Door():
         self.branchstart = is_branch_start
         self.branchend = is_branch_end
         self.initially_blocked = initially_blocked
+        self.exception_type = exception_type
         
         #Convert special parameters into individual path time
         #for start and exit
@@ -58,18 +61,18 @@ class Door():
         return f"{self.letter}"
 
     def print_stats(self):
-        print(f"    {self.letter}:")
-        print(f"        {self.door_type}")
-        print(f"        {self.door_dir}")
-        print(f"        {self.start_path_time}")
-        print(f"        {self.exit_path_time}")
-        print(f"        {self.access_type}")
+        log.debug(f"    {self.letter}:")
+        log.debug(f"        {self.door_type}")
+        log.debug(f"        {self.door_dir}")
+        log.debug(f"        {self.start_path_time}")
+        log.debug(f"        {self.exit_path_time}")
+        log.debug(f"        {self.access_type}")
 
-        if (self.is_loop): print(f"         loop")
-        if (self.initially_blocked): print(f"       rat blocked")
-        if (self.branch): print(f"      branch")
-        if (self.branchstart): print(f"         branch start")
-        if (self.branchend): print(f"       branch end")
+        if (self.is_loop): log.debug(f"         loop")
+        if (self.initially_blocked): log.debug(f"       rat blocked")
+        if (self.branch): log.debug(f"      branch")
+        if (self.branchstart): log.debug(f"         branch start")
+        if (self.branchend): log.debug(f"       branch end")
 
     def get_type_as_tuple(self):
         return (self.door_type, self.door_dir)
@@ -89,6 +92,10 @@ class Path():
         self.is_loop = loop
         self.is_double_bookable = False
         self.room_name = "" #apply room name when adding paths to room
+
+        #used for when there's a special path we only want to use for 
+        #a branch PT
+        self.exception_type = ExceptionType.NONE
 
         #apply room when adding paths to room 
         #deepcopy automatically prevents circular deep copying with this ref
