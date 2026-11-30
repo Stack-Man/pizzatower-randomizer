@@ -10,4 +10,6 @@
 #to get an idea of what type of edges are most valuable and we should avoid using
 
 
-#TODO: room lists in BGs aren't updating properly compared to actual room lists in the edge
+#TODO: BG matching still using stale room
+
+#TODO: taxi rooms dont allow for use in TW spaces due to handling of NPT /PT taxi start/stop

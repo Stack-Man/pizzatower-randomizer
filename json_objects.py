@@ -109,11 +109,11 @@ class Path():
         log.debug(f"    {self.start_door.letter} > {self.exit_door.letter}")
 
     def print_stats_extended(self):
-        print(f"    {self.start_door.letter} > {self.exit_door.letter}")
-        print(f"        {self.get_path_time()}")
-        print(f"        {self.start_door.start_path_time} > {self.exit_door.exit_path_time}")
-        if self.oneway: print(f"        oneway: {self.oneway}")
-        if self.is_loop: print(f"        loop: {self.is_loop}")
+        log.debug(f"    {self.start_door.letter} > {self.exit_door.letter}")
+        log.debug(f"        {self.get_path_time()}")
+        log.debug(f"        {self.start_door.start_path_time} > {self.exit_door.exit_path_time}")
+        if self.oneway: log.debug(f"        oneway: {self.oneway}")
+        if self.is_loop: log.debug(f"        loop: {self.is_loop}")
 
     def get_path_time(self):
         if (self.start_door.start_path_time != PathTime.BOTH):

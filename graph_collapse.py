@@ -283,10 +283,10 @@ def collapse_edges_single_pass(old_edges: list[PathEdge | TransitionEdge], node_
                 #log.debug("Combined PathEdge %s to %s", start, end)
                 existing = edge_groups[key]
 
-                existing.TW.extend(edge.TW)
-                existing.OW.extend(edge.OW)
-                existing.PT.extend(edge.PT)
-                existing.NPT.extend(edge.NPT)
+                existing.TW.extend_path(edge.TW)
+                existing.OW.extend_path(edge.OW)
+                existing.PT.extend_path(edge.PT)
+                existing.NPT.extend_path(edge.NPT)
 
     return list(edge_groups.values())
 

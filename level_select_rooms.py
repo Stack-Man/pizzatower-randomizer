@@ -10,6 +10,8 @@ from enums import TraversalType, PathTime
 
 import logging as log
 
+from colors import CONTINUE, RESET
+
 #select rooms from path list without removing them from the path list
 #select rooms and track used room names to avoid reusing the same room
 def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalType):
@@ -53,13 +55,13 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
 
                     rp = RoomPath(path.room, path)
 
-                    from_match = False
+                    if (path.room.name == "street_3"):
+                        log.debug("%sConsumed street_3 for edge %s%s", CONTINUE, edge, RESET)
 
                     #if matching, store edge, RP in matching
                     if (has_DB_matching):
                         log.debug("used room %s for edge %s", path.room.name, edge)
                         matching[edge] = rp
-                        from_match = True
                     #use list directly if no DB matching
                     else: 
                         room_paths.append(rp)
@@ -136,7 +138,14 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
 
         found = False
 
+        i = 0
+
         for PL in path_lists:
+
+            i += 1
+
+            log.debug("PL %s of %s", i, len(path_lists))
+            
             for P in PL:
 
                 #on target path found, braek out of loop
@@ -145,6 +154,10 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
                     log.debug("Found room %s for edge %s, was looking for %s", P.room, edge, target_room_name)
                     found = True
                     break
+                elif P.room_name == target_room_name:
+                    log.debug("Found room %s for edge %s but didnt match traversal type?", P.room, edge)
+                else:
+                    log.debug("%s of %s was not match %s", P.room, edge, target_room_name)
 
             #path was found, stop
             if (found):
@@ -162,6 +175,7 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
     return result_matching
 
 def matches_traversal_type(path: Path, traversal_type: TraversalType):
+    
 
     match traversal_type:
         case TraversalType.ANY:

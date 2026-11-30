@@ -134,10 +134,10 @@ def clean_selection(selection: RoomSelection):
 
         i += 1
 
-        debug = rp.room.name == "forest_2"
+        debug = rp.room.name == "street_3"
 
         if (debug):
-            log.debug("Printing %s room in clean_selection room %s of %s", rp.room.name, i, len(selection.rooms))
+            log.debug("==========Printing %s room in clean_selection room %s of %s", rp.room.name, i, len(selection.rooms))
             rp.room.print_stats()
             rp.room.print_paths()
 

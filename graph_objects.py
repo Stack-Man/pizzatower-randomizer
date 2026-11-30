@@ -6,7 +6,7 @@
 from enums import DoorType, DoorDir, StartExitType, TraversalType, PathTime
 from json_objects import Path
 
-from colors import ERROR, RESET, WARNING
+from colors import ERROR, RESET, WARNING, CONTINUE
 
 #__eq__ implementations compare cached hashes if possible
 #hashes are already hashes of the otherwise compared attributes
@@ -137,7 +137,7 @@ class PathList():
 
         return msg
 
-    def extend(self, other):
+    def extend_path(self, other):
 
         self.NDB.extend(other.NDB)
         self.DB.extend(other.DB)
@@ -149,7 +149,10 @@ class PathList():
         for p in self.DB:
             yield p
 
-    def remove(self, path: Path):
+    def remove_path(self, path: Path):
+        if (path.room_name == "street_3"):
+            log.debug("%sRemoving street_3%s", CONTINUE, RESET)
+        
         was_DB = len(self.DB) == 0
         
         try:
@@ -170,7 +173,7 @@ class PathList():
         #or we still are DB and updated NDB
         return was_DB
 
-    def add(self, path: Path):
+    def add_path(self, path: Path):
         if (path.is_double_bookable):
             self.DB.append(path)
             
@@ -275,8 +278,8 @@ class PathEdge(Edge):
     def set_paths(self, TW: list[Path], OW: list[Path], PT: list[Path], NPT: list[Path]):
         self.TW = PathList(TW)
         self.OW = PathList(OW)
-        self.NPT = PathList(PT)
-        self.PT = PathList(NPT)
+        self.PT = PathList(PT)
+        self.NPT = PathList(NPT)
 
         lists = [TW, OW, PT, NPT]
 
@@ -292,7 +295,7 @@ class PathEdge(Edge):
         depleted = False
 
         for pl in lists:
-            pl_depleted = pl.remove(path)
+            pl_depleted = pl.remove_path(path)
             depleted = depleted or pl_depleted
 
         return depleted
@@ -302,13 +305,13 @@ class PathEdge(Edge):
         
         if (path.get_path_time() == PathTime.BOTH):
             if (not path.oneway):
-                replenished = self.TW.add(path)
+                replenished = self.TW.add_path(path)
             else:
-                replenished = self.OW.add(path)
+                replenished = self.OW.add_path(path)
         elif (path.get_path_time() == PathTime.NOTPIZZATIME):
-            replenished = self.NPT.add(path)
+            replenished = self.NPT.add_path(path)
         else:
-            replenished = self.PT.add(path)
+            replenished = self.PT.add_path(path)
 
         return replenished
     
@@ -358,8 +361,9 @@ class TransitionEdge(Edge):
 from perf_counter import start_perf, end_perf, PerfType
 import random
 
-debug_edges = []
-debug_room = ""
+# (, B N S, D N S, R N S, T N S)--H R E to street_3 
+debug_edges = ["(, B N S, D N S, R N S, T N S)--H R E"]
+debug_room = "street_3"
 
 
 class BipartiteGraph():
@@ -456,7 +460,7 @@ class BipartiteGraph():
             self.room_nodes[R].add(edge)
 
             if (debug) and R == debug_room:
-                log.debug("%s Added forest_2 to %s%s", WARNING, edge, RESET)
+                log.debug("%s Added %s to %s%s", WARNING, debug_room, edge, RESET)
 
     def remove_edge(self, edge: PathEdge):
 
@@ -490,6 +494,9 @@ class BipartiteGraph():
     def update_edge(self, edge: PathEdge, path_lists: list[PathList]):
 
         debug = str(edge) in debug_edges
+
+        if (debug and edge in self.matching):
+            log.debug("%sMatch for %s %s for %s was %s%s", CONTINUE, self.id, id(self), edge, self.matching[edge], RESET)
 
         if (debug):
             log.debug("%s Updating %s for BG %s%s", WARNING, edge, self.id, RESET)
@@ -569,6 +576,28 @@ class BipartiteGraph():
 
                     for R in Rs:
                         log.debug("     R: %s", R)
+
+                    log.debug("E as path: %s", E)
+
+                    log.debug("   TW:")
+                    for P in E.TW:
+                        log.debug("     R from path: %s %s", P.room_name, P)
+                        P.print_stats_extended()
+
+                    log.debug("   PT:")
+                    for P in E.PT:
+                        log.debug("     R from path: %s %s", P.room_name, P)
+                        P.print_stats_extended()
+
+                    log.debug("   NPT:")
+                    for P in E.NPT:
+                        log.debug("     R from path: %s %s", P.room_name, P)
+                        P.print_stats_extended()
+
+                    log.debug("   OW:")
+                    for P in E.OW:
+                        log.debug("     R from path: %s %s", P.room_name, P)          
+                        P.print_stats_extended() 
 
             for R, Es in self.room_nodes.items():
 
