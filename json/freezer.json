@@ -79,6 +79,7 @@
 			"title" : "freezer_3",
 			"maxscore" : 0,
 			"loop" : true,
+			"is_extra_branch": true,
 			"toppin" :
 			{
 				"type" : "cheese"
@@ -89,6 +90,7 @@
 					"letter" : "A",
 					"type" : "horizontal",
 					"dir" : "left",
+					"extrabranch": true,
 					"powerup" :
 					{
 						"type" : "satan",
@@ -100,6 +102,7 @@
 					"letter" : "B",
 					"type" : "horizontal",
 					"dir" : "right",
+					"extrabranch": true,
 					"powerup" :
 					{
 						"type" : "satan",
@@ -112,6 +115,7 @@
 					"type" : "door",
 					"gerome" : true,
 					"loop" : true,
+					"extrabranch": true,
 					"pizzatimeexit" : true,
 					"powerup" :
 					{
@@ -494,14 +498,13 @@
 		{
 			"title" : "freezer_16",
 			"maxscore" : 0,
-			"loop" : true,
 			"doors" :
 			[
 				{
 					"letter" : "A",
 					"type" : "horizontal",
 					"dir" : "right",
-					"loop" : true,
+					"branch": true,
 					"powerup" :
 					{
 						"type" : "satan"
@@ -524,6 +527,7 @@
 					"type" : "box",
 					"dir" : "down",
 					"exitonly" : true,
+					"pizzatimeexit": true,
 					"ratblocked" : true
 				}
 			]

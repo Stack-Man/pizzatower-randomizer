@@ -3,7 +3,7 @@
 
 #Class structure to use as nodes pr edges in an nx graph to store information about the node or edge
 
-from enums import DoorType, DoorDir, StartExitType, TraversalType, PathTime
+from enums import DoorType, DoorDir, StartExitType, TraversalType, PathTime, ExceptionType
 from json_objects import Path
 
 from colors import ERROR, RESET, WARNING, CONTINUE
@@ -280,7 +280,7 @@ class PathEdge(Edge):
         for list in lists:
             for path in list:
                 #avoid using path that is only meant as a branch path
-                if (not path.branch_is_PT_override):
+                if (not path.exception_type == ExceptionType.BADLANDS_5A_B and not path.exception_type != ExceptionType.TRICKYTREAT_6_A):
                     path.edge = self
 
     def remove_path_from_edge(self, path: Path):

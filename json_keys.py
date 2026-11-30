@@ -17,12 +17,14 @@ DOOR_BRANCH_END = "branchend"
 DOOR_EXTRA_BRANCH = "extrabranch"
 DOOR_INITIALLY_BLOCKED = "ratblocked"
 DOOR_PIZZATIMESTART = "pizzatimestart"
+DOOR_PIZZATIMEEXIT = "pizzatimeexit"
 DOOR_NOTPIZZATIMESTART = "notpizzatimestart"
 DOOR_NOTPIZZATIMEEXITONLY = "notpizzatimeexitonly"
 
 DOOR_LOOP = "loop"
 
 DOOR_BADLANDS_5A_EXCEPTION = "badlands_5a_exception"
+DOOR_TRICKYTREAT_6_EXCEPTION = "trickytreat_6_exception"
 
 DOOR_DIR = "dir"
 

@@ -78,5 +78,6 @@ class TraversalType(Enum):
 class ExceptionType(Enum):
     NONE = 0
     BADLANDS_5A_B = 1
+    TRICKYTREAT_6_A = 2
 
     

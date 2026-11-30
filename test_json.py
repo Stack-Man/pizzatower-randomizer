@@ -31,7 +31,7 @@ def test_parse_all():
     for room in all_rooms:
         room : Room
 
-        if (room.branch_type in [BranchType.EXTRA_ANY, BranchType.EXTRA_START, BranchType.EXTRA_END]):
+        if (room.name == "freezer_16" or room.branch_type in [BranchType.EXTRA_ANY, BranchType.EXTRA_START, BranchType.EXTRA_END]):
         #if (room.branch_type != BranchType.NONE):
 
             log.debug("Branch %s of type %s", room, room.branch_type)

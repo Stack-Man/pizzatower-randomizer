@@ -61,6 +61,7 @@
             "title" : "space_3",
             "maxscore": 0,
             "loop": true,
+            "is_extra_branch": true,
             "toppin": {
                 "type": "mushroom"
             },
@@ -77,7 +78,8 @@
                 {
                     "letter" : "B",
                     "type": "door",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch": true
                 },
                 {
                     "letter" : "ROCKET",

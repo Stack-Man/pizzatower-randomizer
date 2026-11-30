@@ -3,11 +3,13 @@
     "rooms":[
         {
             "title": "trickytreat_1",
+            "is_extra_branch": true,
             "maxscore": 0,
             "doors": [
                 {
                     "letter" : "D",
-                    "type": "door"
+                    "type": "door",
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "E",
@@ -18,29 +20,34 @@
                 {
                     "letter" : "B",
                     "type": "vertical",
-                    "dir": "down"
+                    "dir": "down",
+                    "extrabranch" : true
                 }
             ]
         },
         {
             "title": "trickytreat_2",
+            "is_extra_branch": true,
             "maxscore": 0,
             "loop": true,
             "doors": [
                 {
                     "letter" : "B",
                     "type": "vertical",
-                    "dir": "up"
+                    "dir": "up",
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "A",
                     "type": "horizontal",
-                    "dir": "right"
+                    "dir": "right",
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "C",
                     "type": "door",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch" : true
                 }
             ]
         },
@@ -48,26 +55,27 @@
             "title": "trickytreat_3",
             "maxscore": 0,
             "loop": true,
+            "is_extra_branch": true,
             "doors": [
                 {
                     "letter" : "A",
                     "type": "horizontal",
-                    "dir": "left"
+                    "dir": "left",
+                    "startonly" : true,
+                    "ratblocked" : true
                 },
                 {
                     "letter" : "B",
                     "type": "horizontal",
                     "dir": "right",
-                    "exitonly": true,
-                    "ratblocked": true
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "C",
                     "type": "horizontal",
                     "dir": "left",
                     "loop": true,
-                    "exitonly": true,
-                    "ratblocked": true
+                    "extrabranch" : true
                 }
             ],
             "groups" :
@@ -85,17 +93,20 @@
             "title": "trickytreat_4",
             "maxscore": 0,
             "loop": true,
+            "is_extra_branch": true,
             "doors": [
                 {
                     "letter" : "B",
                     "type": "horizontal",
-                    "dir": "left"
+                    "dir": "left",
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "C",
                     "type": "horizontal",
                     "dir": "right",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch" : true
                 },
                 {
                     "letter" : "A",
@@ -130,6 +141,7 @@
         {
             "title": "trickytreat_6",
             "maxscore": 0,
+            "is_extra_branch": true,
             "loop": true,
             "doors": [
                 {
@@ -143,12 +155,15 @@
                     "type": "door",
 					"loop" : true,
 					"exitonly" : true,
-					"ratblocked" : true
+					"ratblocked" : true,
+                    "extrabranch" : true,
+                    "trickytreat_6_exception": true
                 },
                 {
                     "letter" : "C",
                     "type": "vertical",
-                    "dir": "up"
+                    "dir": "up",
+                    "extrabranch" : true
                 }
             ]
         },

@@ -78,6 +78,10 @@ def branch_NPT_and_PT_branch(A: Path, B: Path):
     if (A.exit_door.exception_type == ExceptionType.BADLANDS_5A_B):
         return False
 
+    #trickytreat_6 paths cannot be used for BNPT PTB
+    if (A.exception_type == ExceptionType.TRICKYTREAT_6_A or B.exception_type == ExceptionType.TRICKYTREAT_6_A):
+        return False
+
     if (A.start_door.branch and A.get_path_time() in [PathTime.NOTPIZZATIME, PathTime.BOTH]):
         if (B.exit_door.branch and B.get_path_time() in [PathTime.PIZZATIME, PathTime.BOTH]):
             if (A.start_door.letter == B.exit_door.letter): #also check that the branch doors are the same, in case of multiple branch doors in room
@@ -93,6 +97,13 @@ def NPT_branch_and_branch_PT(A: Path, B: Path):
 
     #badlands_5a exception, can only be used as PT for branch start
     if (A.exception_type == ExceptionType.BADLANDS_5A_B or B.exception_type == ExceptionType.BADLANDS_5A_B):
+        return False
+
+    #trickytreat_6 A must be exit for NPT Branch and start for branch PT
+    if (A.start_door.exception_type == ExceptionType.TRICKYTREAT_6_A):
+        return False
+
+    if (B.exit_door.exception_type == ExceptionType.TRICKYTREAT_6_A):
         return False
     
     if (A.exit_door.branch and A.get_path_time() in [PathTime.NOTPIZZATIME, PathTime.BOTH]):

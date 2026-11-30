@@ -3,6 +3,16 @@
 
 #Run the program
 
+#TODO:  sections of badland_5 and industrial_2 are separate rooms
+#badland_5 already split into badland_5 badland_5_2 and badland_5_3 
+#industrial 2 split into industrial_2 and industrial_2_2
+
+#handle this during game logic
+
+#TODO: special handling for using taxi rooms as branches
+
+
+#TODO: self loop for freezer_9, forest_G1, need special handling for specifically identifying the one specific TW path that can work
 
 #TODO: Self key loop for ruins_1, crust cove, medieval_6, fast food saloon
 

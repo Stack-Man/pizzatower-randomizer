@@ -34,8 +34,9 @@ class Door():
         path_time_if_start: PathTime,
         if_notpizzatime_exit_only: bool,
         is_loop: bool,
+        path_time_if_exit: PathTime,
         exception_type: ExceptionType = ExceptionType.NONE):
-
+        
         self.letter = letter
         self.door_type = door_type
         self.door_dir = door_dir
@@ -53,6 +54,8 @@ class Door():
         else:
             self.start_path_time = path_time_if_start
             self.exit_path_time = path_time
+
+        self.exit_path_time = path_time_if_exit
             
         self.access_type = access_type
         self.is_loop = is_loop

@@ -23,6 +23,9 @@ def json_to_rooms(json):
         if (room.name == "freezer_9"):
             log.warning("%sfreezer_9 is being skipped! needs self loop handling in select_rooms.py%s", WARNING, RESET)
             continue
+        elif (room.name == "forest_G1"):
+            log.warning("%sforest_G1 is being skipped! needs self loop handling in select_rooms.py%s", WARNING, RESET)
+            continue
         elif (room.name == "minigolf_8"):
             minigolf_8 = modify_room(room, "minigolf_8")
             rooms.append(minigolf_8)
@@ -153,6 +156,11 @@ def json_to_door(json_door):
     elif DOOR_NOTPIZZATIMESTART in json_door:
         path_time_if_start = PathTime.NOTPIZZATIME
 
+    path_time_if_exit = path_time
+
+    if DOOR_PIZZATIMEEXIT in json_door:
+        path_time_if_exit = PathTime.PIZZATIME
+
     #if notpizzatime, must be used as an exit
     if_notpizzatime_exit_only = DOOR_NOTPIZZATIMEEXITONLY in json_door
 
@@ -162,6 +170,8 @@ def json_to_door(json_door):
 
     if (DOOR_BADLANDS_5A_EXCEPTION in json_door):
         exception_type = ExceptionType.BADLANDS_5A_B
+    elif (DOOR_TRICKYTREAT_6_EXCEPTION in json_door):
+        exception_type = ExceptionType.TRICKYTREAT_6_A
 
     door = Door(letter,
                 door_type,
@@ -175,6 +185,7 @@ def json_to_door(json_door):
                 path_time_if_start,
                 if_notpizzatime_exit_only,
                 is_loop,
+                path_time_if_exit = path_time_if_exit,
                 exception_type = exception_type
                 )
     
@@ -217,14 +228,20 @@ def doors_to_path(start_door, exit_door, is_john_room):
     #add exception for chateau_5's branch door, must be exit only for NPT but start for PT
     chateau_5_exception = (start_door.access_type == AccessType.EXITONLY and start_door.initially_blocked and start_door.branch and exit_door.exit_path_time is not PathTime.NOTPIZZATIME)
 
-    #badland_5a exit is start only but gets used as a PT path for branches
+    #badland_5a B exit is start only but gets used as a PT path for branches
     badland_5a_exception = exit_door.exception_type == ExceptionType.BADLANDS_5A_B
 
+    #trickytreat_6 A can be used as start for PT branch after used as exit for NPT branch
+    trickytreat_6_exception = start_door.exception_type == ExceptionType.TRICKYTREAT_6_A
+
     if (badland_5a_exception):
-        log.debug("using badland_5a exception")
         badland_5a_path = Path(start_door, exit_door, False, False)
         badland_5a_path.exception_type = ExceptionType.BADLANDS_5A_B
         return badland_5a_path
+    elif(trickytreat_6_exception):
+        trickytreat_6_path = Path(start_door, exit_door, False, False)
+        trickytreat_6_path.exception_type = ExceptionType.TRICKYTREAT_6_A
+        return trickytreat_6_path
 
     #start is exitonly or exit is startonly
     if not chateau_5_exception and (start_door.access_type == AccessType.EXITONLY or exit_door.access_type == AccessType.STARTONLY):

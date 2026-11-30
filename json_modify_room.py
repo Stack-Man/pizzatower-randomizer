@@ -27,7 +27,8 @@ def minigolf_8(room: Room):
         AccessType.ANY, 
         path_time_if_start=PathTime.NOTPIZZATIME, 
         if_notpizzatime_exit_only=False,
-        is_loop=False)
+        is_loop=False,
+        path_time_if_exit=PathTime.BOTH)
 
     door_A = Door(
         "A", 
@@ -38,7 +39,8 @@ def minigolf_8(room: Room):
         AccessType.EXITONLY,
         path_time_if_start=PathTime.PIZZATIME,
         if_notpizzatime_exit_only=True,
-        is_loop=False)
+        is_loop=False,
+        path_time_if_exit=PathTime.PIZZATIME)
 
     door_B = Door(
         "B", 
@@ -49,7 +51,8 @@ def minigolf_8(room: Room):
         AccessType.ANY,
         path_time_if_start=PathTime.PIZZATIME,
         if_notpizzatime_exit_only=False,
-        is_loop=False)
+        is_loop=False,
+        path_time_if_exit=PathTime.PIZZATIME)
 
     doors = [door_E, door_A, door_B]
 

@@ -343,6 +343,7 @@
         },
         {
             "title": "badland_10",
+            "is_extra_branch": true,
             "maxscore": 0,
             "doors": [
                 {
@@ -354,18 +355,21 @@
                 {
                     "letter": "C",
                     "type": "horizontal",
-                    "dir": "right"
+                    "dir": "right",
+                    "extrabranch": true
                 },
                 {
                     "letter": "E",
                     "type": "door",
-                    "loop": true
+                    "loop": true,
+                    "extrabranch": true
                 },
                 {
                     "letter": "F",
                     "type": "door",
                     "loop": true,
-                    "gerome": true
+                    "gerome": true,
+                    "extrabranch": true
                 }
             ]
         },

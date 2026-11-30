@@ -317,6 +317,7 @@
 			"title" : "war_12b",
 			"maxscore" : 0,
 			"wartimer" : true,
+			"is_extra_branch": true,
 			"loop" : true,
 			"doors" :
 			[
@@ -324,6 +325,7 @@
 					"letter" : "A",
 					"type" : "horizontal",
 					"dir" : "left",
+					"extrabranch": true,
 					"powerup" :
 					{
 						"type" : "shotgun"
@@ -346,6 +348,7 @@
 					"type" : "door",
 					"gerome" : true,
 					"loop" : true,
+					"extrabranch": true,
 					"powerup" :
 					{
 						"type" : "shotgun"
