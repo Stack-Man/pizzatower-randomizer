@@ -9,7 +9,13 @@
 #TODO: collect data on most commonly failed path connections during generation
 #to get an idea of what type of edges are most valuable and we should avoid using
 
+#TODO: for a DB room, only the edge removing the room gets marked as updated
+#other edges using that room have the DB room removed
+#but they aren't marked as updated
 
-#TODO: BG matching still using stale room
+#for now, we always update every edge that was *supposed* to have an edge removed
+#even if its status was not really meant to change
 
-#TODO: taxi rooms dont allow for use in TW spaces due to handling of NPT /PT taxi start/stop
+#what we should do is, upon cleaning all paths of a DB room,
+#we should selectively mark all of those edges containing the room
+#

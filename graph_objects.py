@@ -150,17 +150,15 @@ class PathList():
             yield p
 
     def remove_path(self, path: Path):
-        was_DB = len(self.DB) == 0
+        was_DB = len(self.DB) != 0
         
         try:
             self.NDB.remove(path)
-
         except Exception as e:
             pass
 
         try:
             self.DB.remove(path)
-
         except Exception as e:
             pass
 
@@ -168,8 +166,7 @@ class PathList():
         #if not, then was already updated before or never in BG
         #either we were DB and just decreased it
         #or we still are DB and updated NDB
-        #return was_DB
-        return True
+        return was_DB
 
     def add_path(self, path: Path):
         if (path.is_double_bookable and path not in self.DB):
@@ -181,8 +178,8 @@ class PathList():
         #if has DB then must be updated
         #either NDB was increased and we were already DB
         #or we just became or added to DB
-        #return len(self.DB) > 0
-        return True
+        return len(self.DB) > 0
+        #return True
 
     def is_double_bookable(self):
         return len(self.DB) > 0 
