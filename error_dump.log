@@ -1,0 +1,789 @@
+2026-11-30 22:42:30,448 - INFO - Generating Levels. TraversalMode.NO_RESTRICTIONS, GrowthMode.EQUAL_LENGTH, 252328
+2026-11-30 22:42:30,452 - WARNING - [31mforest_G1 is being skipped! needs self loop handling in select_rooms.py[0m
+2026-11-30 22:42:30,453 - WARNING - [31mfreezer_9 is being skipped! needs self loop handling in select_rooms.py[0m
+2026-11-30 22:42:30,455 - INFO - Parsed JSON
+2026-11-30 22:42:30,460 - INFO - Flowed GRAPH
+2026-11-30 22:42:30,460 - INFO - Generated CTOP
+2026-11-30 22:42:30,460 - INFO - Generated WAR
+2026-11-30 22:42:30,460 - INFO - Generated Level street_intro
+2026-11-30 22:42:30,461 - INFO - Generated Level entrance_1
+2026-11-30 22:42:30,461 - INFO - Generated Level medieval_1
+2026-11-30 22:42:30,461 - INFO - Generated Level sewer_1
+2026-11-30 22:42:30,461 - INFO - Generated Level plage_entrance
+2026-11-30 22:42:30,461 - INFO - Generated Level dungeon_1
+2026-11-30 22:42:30,461 - INFO - Generated Level freezer_1
+2026-11-30 22:42:30,461 - INFO - Generated Level chateau_1
+2026-11-30 22:42:30,462 - INFO - Generated Level kidsparty_1
+2026-11-30 22:42:30,462 - INFO - Generated Level forest_1
+2026-11-30 22:42:30,462 - INFO - Generated Level saloon_1
+2026-11-30 22:42:30,462 - INFO - Generated Level minigolf_1
+2026-11-30 22:42:30,462 - INFO - Generated Level badland_1
+2026-11-30 22:42:30,462 - INFO - Generated Level farm_2
+2026-11-30 22:42:30,462 - INFO - Generated Level space_1
+2026-11-30 22:42:30,462 - INFO - Generated Level industrial_1
+2026-11-30 22:42:30,462 - INFO - Generated Level tower_tutorial1
+2026-11-30 22:42:30,462 - INFO - Generated Level tower_tutorial1N
+2026-11-30 22:42:30,462 - INFO - Generated Level graveyard_1
+2026-11-30 22:42:30,463 - INFO - Generated Level ruin_1
+2026-11-30 22:42:30,463 - INFO - Generated Levels
+2026-11-30 22:42:30,478 - INFO - Grew Levels
+2026-11-30 22:42:30,478 - INFO - Generated 22 levels
+2026-11-30 22:42:30,478 - ERROR - Output Levels is not implemented!
+Traceback (most recent call last):
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\main.py", line 85, in main
+    output_levels(levels)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\json_output.py", line 9, in output_levels
+    raise NotImplementedError("Output Levels is not implemented!")
+NotImplementedError: Output Levels is not implemented!
+2026-11-30 22:42:30,479 - ERROR - An error occurred! Dumping debug logs to file.
+Traceback (most recent call last):
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\main.py", line 85, in main
+    output_levels(levels)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\json_output.py", line 9, in output_levels
+    raise NotImplementedError("Output Levels is not implemented!")
+NotImplementedError: Output Levels is not implemented!
+2026-11-30 22:44:35,201 - INFO - Generating Levels. TraversalMode.NO_RESTRICTIONS, GrowthMode.EQUAL_LENGTH, 614716
+2026-11-30 22:44:35,201 - DEBUG - Set seed as 614716
+2026-11-30 22:44:35,201 - DEBUG - [33mCAUTION: IGNORING NO TRANSITION ROOMS IN PARSE[0m
+2026-11-30 22:44:35,201 - DEBUG - [33mCAUTION: IGNORING LOOP ROOMS IN PARSE[0m
+2026-11-30 22:44:35,205 - WARNING - [31mforest_G1 is being skipped! needs self loop handling in select_rooms.py[0m
+2026-11-30 22:44:35,206 - WARNING - [31mfreezer_9 is being skipped! needs self loop handling in select_rooms.py[0m
+2026-11-30 22:44:35,208 - DEBUG - ADDED WAR_1 as WAR_START
+2026-11-30 22:44:35,208 - DEBUG - ADDED WAR_13 as WAR_EXIT
+2026-11-30 22:44:35,208 - DEBUG - ADDED tower_finalhallway as CTOP_START
+2026-11-30 22:44:35,208 - DEBUG - ADDED tower_entrancehall as CTOP_EXIT
+2026-11-30 22:44:35,209 - INFO - Parsed JSON
+2026-11-30 22:44:35,213 - DEBUG - Initializing node index lookup
+2026-11-30 22:44:35,213 - DEBUG - Finished node index lookup
+2026-11-30 22:44:35,213 - DEBUG - collapsed 20 nodes to 10
+2026-11-30 22:44:35,213 - DEBUG - collapsed 10 nodes to 6
+2026-11-30 22:44:35,213 - DEBUG - collapsed 6 nodes to 4
+2026-11-30 22:44:35,213 - DEBUG - collapsed 4 nodes to 2
+2026-11-30 22:44:35,213 - DEBUG - collapsed 2 nodes to 2
+2026-11-30 22:44:35,213 - DEBUG - FG 20 nodes and 155 edges collapse to 2 nodes and 2 edges
+2026-11-30 22:44:35,214 - INFO - Flowed GRAPH
+2026-11-30 22:44:35,214 - DEBUG - Generated OW level between tower_finalhallway and tower_entrancehall
+2026-11-30 22:44:35,214 - INFO - Generated CTOP
+2026-11-30 22:44:35,214 - DEBUG - Generated OW level between war_1 and war_13
+2026-11-30 22:44:35,214 - INFO - Generated WAR
+2026-11-30 22:44:35,214 - DEBUG - START
+2026-11-30 22:44:35,214 - DEBUG - [33mJs left: 7, JBs left: 13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEs left: 14, EBs left: 6[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mBSs left: 10, BEs left: 5, BAs left:13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,214 - DEBUG - [32mTRY entrance_segment: ruin_1 to freezer_4[0m
+2026-11-30 22:44:35,214 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,214 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,214 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,214 - DEBUG - [32mTRY branch_segment: freezer_4 to farm_1[0m
+2026-11-30 22:44:35,214 - DEBUG - BE/EB srp farm_1 C to J erp dungeon_10 B to B
+2026-11-30 22:44:35,214 - DEBUG - [32mJ from BE: farm_1 to dungeon_10[0m
+2026-11-30 22:44:35,214 - INFO - Generated Level ruin_1
+2026-11-30 22:44:35,214 - DEBUG - PerfType.GEN: 0.00032040011137723923
+2026-11-30 22:44:35,214 - DEBUG -  1 in (0.00032040011137723923)
+
+2026-11-30 22:44:35,214 - DEBUG - START
+2026-11-30 22:44:35,214 - DEBUG - [33mJs left: 6, JBs left: 13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEs left: 13, EBs left: 6[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mBSs left: 9, BEs left: 4, BAs left:13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,214 - DEBUG - [32mTRY entrance_segment: sewer_1 to plage_beach2[0m
+2026-11-30 22:44:35,214 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,214 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,214 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,214 - DEBUG - [32mTRY branch_segment: plage_beach2 to freezer_16[0m
+2026-11-30 22:44:35,214 - DEBUG - BE/EB srp freezer_16 A to J erp chateau_9 A to A
+2026-11-30 22:44:35,214 - DEBUG - [32mJ from BE: freezer_16 to chateau_9[0m
+2026-11-30 22:44:35,214 - INFO - Generated Level sewer_1
+2026-11-30 22:44:35,214 - DEBUG - PerfType.GEN: 0.0005738995969295502
+2026-11-30 22:44:35,214 - DEBUG -  2 in (0.00025349948555231094)
+
+2026-11-30 22:44:35,214 - DEBUG - START
+2026-11-30 22:44:35,214 - DEBUG - [33mJs left: 5, JBs left: 13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEs left: 12, EBs left: 6[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mBSs left: 8, BEs left: 3, BAs left:13[0m
+2026-11-30 22:44:35,214 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,214 - DEBUG - [32mTRY entrance_segment: chateau_1 to chateau_6[0m
+2026-11-30 22:44:35,214 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,214 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,214 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY branch_segment: chateau_6 to graveyard_5c[0m
+2026-11-30 22:44:35,215 - DEBUG - BE/EB srp graveyard_5c B to J erp graveyard_6 B to F
+2026-11-30 22:44:35,215 - DEBUG - [32mJ from BE: graveyard_5c to graveyard_6[0m
+2026-11-30 22:44:35,215 - INFO - Generated Level chateau_1
+2026-11-30 22:44:35,215 - DEBUG - PerfType.GEN: 0.0008171992376446724
+2026-11-30 22:44:35,215 - DEBUG -  3 in (0.00024329964071512222)
+
+2026-11-30 22:44:35,215 - DEBUG - START
+2026-11-30 22:44:35,215 - DEBUG - [33mJs left: 4, JBs left: 13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEs left: 11, EBs left: 6[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mBSs left: 7, BEs left: 2, BAs left:13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY entrance_segment: saloon_1 to sewer_2[0m
+2026-11-30 22:44:35,215 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,215 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,215 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY branch_segment: sewer_2 to chateau_5[0m
+2026-11-30 22:44:35,215 - DEBUG - BE/EB srp chateau_5 C to J erp medieval_10 D to D
+2026-11-30 22:44:35,215 - DEBUG - [32mJ from BE: chateau_5 to medieval_10[0m
+2026-11-30 22:44:35,215 - INFO - Generated Level saloon_1
+2026-11-30 22:44:35,215 - DEBUG - PerfType.GEN: 0.0010444987565279007
+2026-11-30 22:44:35,215 - DEBUG -  4 in (0.0002272995188832283)
+
+2026-11-30 22:44:35,215 - DEBUG - START
+2026-11-30 22:44:35,215 - DEBUG - [33mJs left: 3, JBs left: 13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEs left: 10, EBs left: 6[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mBSs left: 6, BEs left: 1, BAs left:13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY entrance_segment: badland_1 to saloon_2[0m
+2026-11-30 22:44:35,215 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,215 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,215 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY branch_segment: saloon_2 to chateau_7[0m
+2026-11-30 22:44:35,215 - DEBUG - BE/EB srp chateau_7 B to J erp minigolf_8 E to E
+2026-11-30 22:44:35,215 - DEBUG - [32mJ from BE: chateau_7 to minigolf_8[0m
+2026-11-30 22:44:35,215 - INFO - Generated Level badland_1
+2026-11-30 22:44:35,215 - DEBUG - PerfType.GEN: 0.001396198756992817
+2026-11-30 22:44:35,215 - DEBUG -  5 in (0.00035170000046491623)
+
+2026-11-30 22:44:35,215 - DEBUG - START
+2026-11-30 22:44:35,215 - DEBUG - [33mJs left: 2, JBs left: 13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEs left: 9, EBs left: 6[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mBSs left: 5, BEs left: 0, BAs left:13[0m
+2026-11-30 22:44:35,215 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY entrance_segment: entrance_1 to plage_beach1[0m
+2026-11-30 22:44:35,215 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,215 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,215 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,215 - DEBUG - [32mTRY branch_segment: plage_beach1 to chateau_2[0m
+2026-11-30 22:44:35,215 - DEBUG - BE/EB srp chateau_2 B to J erp street_john B to B
+2026-11-30 22:44:35,215 - DEBUG - [32mJ from BE: chateau_2 to street_john[0m
+2026-11-30 22:44:35,215 - INFO - Generated Level entrance_1
+2026-11-30 22:44:35,215 - DEBUG - PerfType.GEN: 0.0016156993806362152
+2026-11-30 22:44:35,215 - DEBUG -  6 in (0.00021950062364339828)
+
+2026-11-30 22:44:35,216 - DEBUG - START
+2026-11-30 22:44:35,216 - DEBUG - [33mJs left: 1, JBs left: 13[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEs left: 8, EBs left: 6[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mBSs left: 4, BEs left: 0, BAs left:12[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY entrance_segment: plage_entrance to freezer_13[0m
+2026-11-30 22:44:35,216 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,216 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,216 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY branch_segment: freezer_13 to entrance_6[0m
+2026-11-30 22:44:35,216 - DEBUG - BE/EB srp entrance_6 B to J erp entrance_10 B to B
+2026-11-30 22:44:35,216 - DEBUG - [32mJ from BE: entrance_6 to entrance_10[0m
+2026-11-30 22:44:35,216 - INFO - Generated Level plage_entrance
+2026-11-30 22:44:35,216 - DEBUG - PerfType.GEN: 0.0018309997394680977
+2026-11-30 22:44:35,216 - DEBUG -  7 in (0.00021530035883188248)
+
+2026-11-30 22:44:35,216 - DEBUG - START
+2026-11-30 22:44:35,216 - DEBUG - [33mJs left: 0, JBs left: 13[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEs left: 7, EBs left: 6[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mBSs left: 3, BEs left: 0, BAs left:11[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY entrance_segment: dungeon_1 to kidsparty_floor1_3[0m
+2026-11-30 22:44:35,216 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,216 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,216 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY branch_segment: kidsparty_floor1_3 to saloon_3[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY TW: saloon_3 to ruin_8[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mSKIP branch gen, go directly to JB[0m
+2026-11-30 22:44:35,216 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,216 - DEBUG - [32mBS to JB: ruin_8 to saloon_6[0m
+2026-11-30 22:44:35,216 - INFO - Generated Level dungeon_1
+2026-11-30 22:44:35,216 - DEBUG - PerfType.GEN: 0.0021265000104904175
+2026-11-30 22:44:35,216 - DEBUG -  8 in (0.0002955002710223198)
+
+2026-11-30 22:44:35,216 - DEBUG - START
+2026-11-30 22:44:35,216 - DEBUG - [33mJs left: 0, JBs left: 12[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEs left: 6, EBs left: 6[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mBSs left: 1, BEs left: 0, BAs left:10[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY entrance_segment: minigolf_1 to saloon_4[0m
+2026-11-30 22:44:35,216 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,216 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,216 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY branch_segment: saloon_4 to freezer_7[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY TW: freezer_7 to kidsparty_floor2_3[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mSKIP branch gen, go directly to JB[0m
+2026-11-30 22:44:35,216 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,216 - DEBUG - [32mBS to JB: kidsparty_floor2_3 to sewer_8[0m
+2026-11-30 22:44:35,216 - INFO - Generated Level minigolf_1
+2026-11-30 22:44:35,216 - DEBUG - PerfType.GEN: 0.0024260999634861946
+2026-11-30 22:44:35,216 - DEBUG -  9 in (0.00029959995299577713)
+
+2026-11-30 22:44:35,216 - DEBUG - START
+2026-11-30 22:44:35,216 - DEBUG - [33mJs left: 0, JBs left: 11[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEs left: 5, EBs left: 6[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:8[0m
+2026-11-30 22:44:35,216 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,216 - DEBUG - [32mTRY entrance_segment: forest_1 to graveyard_3[0m
+2026-11-30 22:44:35,216 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,216 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,216 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY branch_segment: graveyard_3 to plage_shipmain[0m
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY TW: plage_shipmain to farm_4[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mSKIP branch gen, go directly to JB[0m
+2026-11-30 22:44:35,217 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,217 - DEBUG - [32mBS to JB: farm_4 to tower_tutorial3N[0m
+2026-11-30 22:44:35,217 - INFO - Generated Level forest_1
+2026-11-30 22:44:35,217 - DEBUG - PerfType.GEN: 0.0027147000655531883
+2026-11-30 22:44:35,217 - DEBUG -  10 in (0.0002886001020669937)
+
+2026-11-30 22:44:35,217 - DEBUG - START
+2026-11-30 22:44:35,217 - DEBUG - [33mJs left: 0, JBs left: 10[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEs left: 4, EBs left: 6[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:5[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY entrance_segment: street_intro to graveyard_2[0m
+2026-11-30 22:44:35,217 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,217 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,217 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY branch_segment: graveyard_2 to entrance_5[0m
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY TW: entrance_5 to forest_G3[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mSKIP branch gen, go directly to JB[0m
+2026-11-30 22:44:35,217 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,217 - DEBUG - [32mBS to JB: forest_G3 to plage_cavern2[0m
+2026-11-30 22:44:35,217 - INFO - Generated Level street_intro
+2026-11-30 22:44:35,217 - DEBUG - PerfType.GEN: 0.0030041998252272606
+2026-11-30 22:44:35,217 - DEBUG -  11 in (0.00028949975967407227)
+
+2026-11-30 22:44:35,217 - DEBUG - START
+2026-11-30 22:44:35,217 - DEBUG - [33mJs left: 0, JBs left: 9[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEs left: 3, EBs left: 6[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:2[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY entrance_segment: kidsparty_1 to badland_3[0m
+2026-11-30 22:44:35,217 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,217 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,217 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY branch_segment: badland_3 to kidsparty_floor3_1[0m
+2026-11-30 22:44:35,217 - DEBUG - [31mNo J from BE (MAX BRANCH)[0m
+2026-11-30 22:44:35,217 - DEBUG - [31mDUMP branch_segment: badland_3 to kidsparty_floor3_1[0m
+2026-11-30 22:44:35,217 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,217 - DEBUG - [32mBS to JB: badland_3 to badland_9[0m
+2026-11-30 22:44:35,217 - INFO - Generated Level kidsparty_1
+2026-11-30 22:44:35,217 - DEBUG - PerfType.GEN: 0.003276499919593334
+2026-11-30 22:44:35,217 - DEBUG -  12 in (0.0002723000943660736)
+
+2026-11-30 22:44:35,217 - DEBUG - START
+2026-11-30 22:44:35,217 - DEBUG - [33mJs left: 0, JBs left: 8[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEs left: 2, EBs left: 6[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:1[0m
+2026-11-30 22:44:35,217 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,217 - DEBUG - [32mTRY entrance_segment: freezer_1 to kidsparty_floor3_1[0m
+2026-11-30 22:44:35,217 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,217 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,217 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,217 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,217 - DEBUG - [32mBS to JB: kidsparty_floor3_1 to kidsparty_john[0m
+2026-11-30 22:44:35,217 - INFO - Generated Level freezer_1
+2026-11-30 22:44:35,218 - DEBUG - PerfType.GEN: 0.0034685004502534866
+2026-11-30 22:44:35,218 - DEBUG -  13 in (0.00019200053066015244)
+
+2026-11-30 22:44:35,218 - DEBUG - START
+2026-11-30 22:44:35,218 - DEBUG - [33mJs left: 0, JBs left: 7[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEs left: 1, EBs left: 6[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,218 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,218 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,218 - DEBUG - [32mE to J: industrial_1 to ruin_11[0m
+2026-11-30 22:44:35,218 - INFO - Generated Level industrial_1
+2026-11-30 22:44:35,218 - DEBUG - PerfType.GEN: 0.0036444002762436867
+2026-11-30 22:44:35,218 - DEBUG -  14 in (0.00017589982599020004)
+
+2026-11-30 22:44:35,218 - DEBUG - START
+2026-11-30 22:44:35,218 - DEBUG - [33mJs left: 0, JBs left: 6[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEs left: 1, EBs left: 5[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,218 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,218 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,218 - DEBUG - [32mE to J: farm_2 to farm_11[0m
+2026-11-30 22:44:35,218 - INFO - Generated Level farm_2
+2026-11-30 22:44:35,218 - DEBUG - PerfType.GEN: 0.003792600706219673
+2026-11-30 22:44:35,218 - DEBUG -  15 in (0.00014820042997598648)
+
+2026-11-30 22:44:35,218 - DEBUG - START
+2026-11-30 22:44:35,218 - DEBUG - [33mJs left: 0, JBs left: 5[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEs left: 1, EBs left: 4[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,218 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,218 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,218 - DEBUG - [32mE to J: graveyard_1 to space_9[0m
+2026-11-30 22:44:35,218 - INFO - Generated Level graveyard_1
+2026-11-30 22:44:35,218 - DEBUG - PerfType.GEN: 0.00404990091919899
+2026-11-30 22:44:35,218 - DEBUG -  16 in (0.0002573002129793167)
+
+2026-11-30 22:44:35,218 - DEBUG - START
+2026-11-30 22:44:35,218 - DEBUG - [33mJs left: 0, JBs left: 4[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEs left: 1, EBs left: 3[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,218 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,218 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,218 - DEBUG - [32mE to J: space_1 to forest_john[0m
+2026-11-30 22:44:35,218 - INFO - Generated Level space_1
+2026-11-30 22:44:35,218 - DEBUG - PerfType.GEN: 0.004192600958049297
+2026-11-30 22:44:35,218 - DEBUG -  17 in (0.00014270003885030746)
+
+2026-11-30 22:44:35,218 - DEBUG - START
+2026-11-30 22:44:35,218 - DEBUG - [33mJs left: 0, JBs left: 3[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEs left: 1, EBs left: 2[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,218 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,218 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,218 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,218 - DEBUG - [32mE to J: tower_tutorial1N to freezer_escape1[0m
+2026-11-30 22:44:35,218 - INFO - Generated Level tower_tutorial1N
+2026-11-30 22:44:35,219 - DEBUG - PerfType.GEN: 0.0043332017958164215
+2026-11-30 22:44:35,219 - DEBUG -  18 in (0.00014060083776712418)
+
+2026-11-30 22:44:35,219 - DEBUG - START
+2026-11-30 22:44:35,219 - DEBUG - [33mJs left: 0, JBs left: 2[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEs left: 1, EBs left: 1[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,219 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,219 - DEBUG - [32mE to J: tower_tutorial1 to tower_tutorial10[0m
+2026-11-30 22:44:35,219 - INFO - Generated Level tower_tutorial1
+2026-11-30 22:44:35,219 - DEBUG - PerfType.GEN: 0.004475501365959644
+2026-11-30 22:44:35,219 - DEBUG -  19 in (0.0001422995701432228)
+
+2026-11-30 22:44:35,219 - DEBUG - START
+2026-11-30 22:44:35,219 - DEBUG - [33mJs left: 0, JBs left: 1[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEs left: 1, EBs left: 0[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - Failed E Seg beacuse [31mFailed to generate any E or EB segment after entrances[0m
+2026-11-30 22:44:35,219 - DEBUG - TRY immediate E to J
+2026-11-30 22:44:35,219 - DEBUG - Generating levels using extra branches
+2026-11-30 22:44:35,219 - DEBUG - Cleaned 0 extra branches from SD
+2026-11-30 22:44:35,219 - DEBUG - [32mBSs left: 0, BEs left: 0, BAs left:0[0m
+2026-11-30 22:44:35,219 - DEBUG - [32mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - ADDED TO SD:
+2026-11-30 22:44:35,219 - DEBUG - [32mBSs left: 0, BEs left: 1, BAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - [32mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: ruin_3
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: dungeon_7
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: medieval_5
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: medieval_6
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: farm_8
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: badland_5a
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: badland_7
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: badland_10
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: space_3
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: forest_2
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: forest_3
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: sewer_10
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: freezer_3
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: war_12b
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: trickytreat_1
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: trickytreat_2
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: trickytreat_3
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: trickytreat_4
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: trickytreat_6
+2026-11-30 22:44:35,219 - DEBUG - Branches remaining: entrance_7
+2026-11-30 22:44:35,219 - DEBUG - START
+2026-11-30 22:44:35,219 - DEBUG - [33mJs left: 0, JBs left: 1[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEs left: 1, EBs left: 0[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mBSs left: 0, BEs left: 1, BAs left:19[0m
+2026-11-30 22:44:35,219 - DEBUG - [33mEBSs left: 0, EBEs left: 1, EBAs left:19[0m
+2026-11-30 22:44:35,220 - DEBUG - [32mTRY entrance_segment: medieval_1 to ruin_3[0m
+2026-11-30 22:44:35,220 - DEBUG - Finish Clean of E
+2026-11-30 22:44:35,220 - DEBUG - Continue seg as E
+2026-11-30 22:44:35,220 - DEBUG - About to try generate_level_recursive_branch
+2026-11-30 22:44:35,220 - DEBUG - [32mTRY branch_segment: ruin_3 to entrance_7[0m
+2026-11-30 22:44:35,220 - DEBUG - [32mTRY TW: entrance_7 to ruin_3[0m
+2026-11-30 22:44:35,220 - DEBUG - [33mSKIP branch gen, go directly to JB[0m
+2026-11-30 22:44:35,220 - DEBUG - Try BS to JB
+2026-11-30 22:44:35,220 - DEBUG - [32mBS to JB: ruin_3 to industrial_5[0m
+2026-11-30 22:44:35,220 - INFO - Generated Level medieval_1
+2026-11-30 22:44:35,220 - DEBUG - PerfType.GEN: 0.004847601987421513
+2026-11-30 22:44:35,220 - DEBUG -  20 in (0.00030190031975507736)
+
+2026-11-30 22:44:35,220 - DEBUG - Generated 22 levels of 22
+2026-11-30 22:44:35,220 - INFO - Generated Levels
+2026-11-30 22:44:35,220 - DEBUG - Grew tower_finalhallway: tower_finalhallway to tower_entrancehall with kidsparty_floor4_1: B to A > :
+2026-11-30 22:44:35,220 - DEBUG - Grew war_1: war_1 to war_13 with farm_9: D to A > :
+2026-11-30 22:44:35,220 - DEBUG - Grew industrial_1: ruin_11 to industrial_1 with tower_3: D to E > :
+2026-11-30 22:44:35,220 - DEBUG - Grew farm_2: farm_2 to farm_11 with kidsparty_floor4_3: B to A > :
+2026-11-30 22:44:35,220 - DEBUG - Grew graveyard_1: space_9 to graveyard_1 with saloon_5: A to B > :
+2026-11-30 22:44:35,220 - DEBUG - Grew space_1: forest_john to space_1 with tower_5: B to C > :
+2026-11-30 22:44:35,220 - DEBUG - Grew tower_tutorial1N: tower_tutorial1N to freezer_escape1 with graveyard_4: B to C > :
+2026-11-30 22:44:35,220 - DEBUG - Grew tower_tutorial1: tower_tutorial10 to tower_tutorial1 with farm_13: C to D > :
+2026-11-30 22:44:35,220 - DEBUG - Grew tower_finalhallway: tower_finalhallway to kidsparty_floor4_1 with badland_4: B to A > :
+2026-11-30 22:44:35,220 - DEBUG - Grew war_1: war_1 to farm_9 with minigolf_2: B to A > :
+2026-11-30 22:44:35,221 - DEBUG - Grew industrial_1: industrial_1 to ruin_11 with forest_G5: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew farm_2: farm_2 to kidsparty_floor4_3 with saloon_2b: C to D > :
+2026-11-30 22:44:35,221 - DEBUG - Grew graveyard_1: graveyard_1 to space_9 with medieval_3: C to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew space_1: space_1 to forest_john with medieval_9: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_tutorial1N: freezer_escape1 to tower_tutorial1N with street_5: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_tutorial1: farm_13 to tower_tutorial1 with forest_G5_2: D to E > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_finalhallway: badland_4 to kidsparty_floor4_1 with minigolf_3: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew war_1: farm_9 to war_13 with tower_escape11: B to A > :
+2026-11-30 22:44:35,221 - DEBUG - Grew kidsparty_1: kidsparty_1 to badland_3 with minigolf_11: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew freezer_1: freezer_1 to kidsparty_floor3_1 with badland_8: F to A > :
+2026-11-30 22:44:35,221 - DEBUG - Grew industrial_1: ruin_11 to tower_3 with kidsparty_floor4_3_2: C to D > :
+2026-11-30 22:44:35,221 - DEBUG - Grew farm_2: farm_11 to farm_2 with tower_4: C to D > :
+2026-11-30 22:44:35,221 - DEBUG - Grew graveyard_1: saloon_5 to graveyard_1 with tower_2: A to D > :
+2026-11-30 22:44:35,221 - DEBUG - Grew space_1: tower_5 to space_1 with tower_1: B to C > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_tutorial1N: street_5 to tower_tutorial1N with tower_johngutterhall: C to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_tutorial1: tower_tutorial1 to tower_tutorial10 with freezer_5: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew tower_finalhallway: tower_finalhallway to badland_4 with chateau_4: B to A > :
+2026-11-30 22:44:35,221 - DEBUG - Grew war_1: tower_escape11 to war_13 with war_3: A to B > :
+2026-11-30 22:44:35,221 - DEBUG - Grew kidsparty_1: badland_3 to badland_9 with street_house1: taxistart to taxi > :
+2026-11-30 22:44:35,222 - DEBUG - Grew freezer_1: kidsparty_john to kidsparty_floor3_1 with minigolf_4: B to F > :
+2026-11-30 22:44:35,222 - DEBUG - Grew industrial_1: forest_G5 to ruin_11 with street_house2: taxistart to taxi > :
+2026-11-30 22:44:35,222 - DEBUG - Grew farm_2: kidsparty_floor4_3 to farm_11 with street_house4: taxistart to taxi > :
+2026-11-30 22:44:35,222 - DEBUG - Grew graveyard_1: space_9 to saloon_5 with industrial_2: F to E > :
+2026-11-30 22:44:35,222 - DEBUG - Grew space_1: forest_john to tower_5 with street_jail: F to taxi > :
+2026-11-30 22:44:35,222 - DEBUG - Grew tower_tutorial1N: street_5 to tower_johngutterhall with dungeon_4: C to A > :
+2026-11-30 22:44:35,222 - DEBUG - Grew tower_tutorial1: tower_tutorial1 to freezer_5 with street_house5: taxistart to taxi > :
+2026-11-30 22:44:35,222 - DEBUG - Grew tower_finalhallway: chateau_4 to badland_4 with ruin_9: E to B > :
+2026-11-30 22:44:35,222 - DEBUG - Grew war_1: war_1 to minigolf_2 with freezer_15: D to B > :
+2026-11-30 22:44:35,222 - DEBUG - Grew ruin_1: ruin_1 to freezer_4 with ruin_6: B to A > :
+2026-11-30 22:44:35,222 - DEBUG - Grew sewer_1: sewer_1 to plage_beach2 with minigolf_10: B to A > :
+2026-11-30 22:44:35,222 - DEBUG - Grew chateau_1: chateau_1 to chateau_6 with chateau_3: C to B > :
+2026-11-30 22:44:35,222 - DEBUG - Grew saloon_1: saloon_1 to sewer_2 with ruin_7: A to B > :
+2026-11-30 22:44:35,222 - DEBUG - Grew badland_1: badland_1 to saloon_2 with ruin_12: A to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew entrance_1: entrance_1 to plage_beach1 with plage_ship1: A to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew plage_entrance: plage_entrance to freezer_13 with freezer_11: A to C > :
+2026-11-30 22:44:35,223 - DEBUG - Grew kidsparty_1: kidsparty_1 to minigolf_11 with medieval_4: D to A > :
+2026-11-30 22:44:35,223 - DEBUG - Grew freezer_1: freezer_1 to badland_8 with medieval_3b: B to D > :
+2026-11-30 22:44:35,223 - DEBUG - Grew industrial_1: tower_3 to industrial_1 with street_3: taxi to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew farm_2: farm_11 to tower_4 with freezer_3: A to F > :
+2026-11-30 22:44:35,223 - DEBUG - Grew graveyard_1: tower_2 to graveyard_1 with entrance_7: D to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew space_1: tower_1 to space_1 with kidsparty_floor2_2: A to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew tower_tutorial1N: street_5 to dungeon_4 with kidsparty_floor4_2: A to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew tower_tutorial1: forest_G5_2 to tower_tutorial1 with tower_escape1: C to D > :
+2026-11-30 22:44:35,223 - DEBUG - Grew tower_finalhallway: tower_finalhallway to chateau_4 with medieval_9b: D to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew war_1: minigolf_2 to farm_9 with farm_5: D to A > :
+2026-11-30 22:44:35,223 - DEBUG - Grew ruin_1: farm_1 to freezer_4 with tower_escape6: C to D > :
+2026-11-30 22:44:35,223 - DEBUG - Grew sewer_1: freezer_16 to plage_beach2 with tower_escape7: E to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew chateau_1: graveyard_5c to chateau_6 with sewer_5: A to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew saloon_1: chateau_5 to sewer_2 with plage_cavern3: A to D > :
+2026-11-30 22:44:35,223 - DEBUG - Grew badland_1: chateau_7 to saloon_2 with forest_12: D to B > :
+2026-11-30 22:44:35,223 - DEBUG - Grew entrance_1: plage_beach1 to chateau_2 with street_2: C to taxi > :
+2026-11-30 22:44:35,224 - DEBUG - Grew plage_entrance: freezer_13 to entrance_6 with street_1: C to taxi > :
+2026-11-30 22:44:35,224 - DEBUG - Grew kidsparty_1: badland_9 to badland_3 with tower_escape2: D to C > :
+2026-11-30 22:44:35,224 - DEBUG - Grew freezer_1: kidsparty_john to minigolf_4 with tower_escape8: B to E > :
+2026-11-30 22:44:35,224 - DEBUG - Grew industrial_1: forest_G5 to street_house2 with street_4: B to taxi > :
+2026-11-30 22:44:35,224 - DEBUG - Grew farm_2: saloon_2b to kidsparty_floor4_3 with street_house3: E to taxi > :
+2026-11-30 22:44:35,224 - DEBUG - Grew graveyard_1: entrance_7 to graveyard_1 with graveyard_9: B to C > :
+2026-11-30 22:44:35,224 - DEBUG - Grew space_1: space_1 to medieval_9 with graveyard_9b: C to D > :
+2026-11-30 22:44:35,224 - DEBUG - Grew tower_tutorial1N: graveyard_4 to freezer_escape1 with farm_12: A to B > :
+2026-11-30 22:44:35,224 - DEBUG - Grew tower_tutorial1: tower_tutorial1 to street_house5 with forest_8: B to A > :
+2026-11-30 22:44:35,224 - DEBUG - Grew tower_finalhallway: chateau_4 to ruin_9 with badland_5_2: C to D > :
+2026-11-30 22:44:35,224 - DEBUG - Grew war_1: war_1 to freezer_15 with badland_5b: D to E > :
+2026-11-30 22:44:35,224 - DEBUG - Grew ruin_1: farm_1 to dungeon_10 with forest_escape1: D to E > :
+2026-11-30 22:44:35,224 - DEBUG - Grew sewer_1: freezer_16 to chateau_9 with forest_escape2: D to E > :
+2026-11-30 22:44:35,224 - DEBUG - Grew chateau_1: graveyard_5c to graveyard_6 with tower_tutorial2: C to B > :
+2026-11-30 22:44:35,224 - DEBUG - Grew saloon_1: chateau_5 to medieval_10 with tower_tutorial3: B to C > :
+2026-11-30 22:44:35,224 - DEBUG - Grew badland_1: chateau_7 to minigolf_8 with tower_tutorial4: C to B > :
+2026-11-30 22:44:35,224 - DEBUG - Grew entrance_1: chateau_2 to street_john with tower_tutorial5: B to C > :
+2026-11-30 22:44:35,224 - DEBUG - Grew plage_entrance: entrance_6 to entrance_10 with tower_tutorial6: C to B > :
+2026-11-30 22:44:35,225 - DEBUG - Grew dungeon_1: dungeon_1 to kidsparty_floor1_3 with tower_tutorial7: B to C > :
+2026-11-30 22:44:35,225 - DEBUG - Grew minigolf_1: minigolf_1 to saloon_4 with tower_tutorial2N: C to E > :
+2026-11-30 22:44:35,225 - DEBUG - Grew forest_1: forest_1 to graveyard_3 with kidsparty_escape1: D to C > :
+2026-11-30 22:44:35,225 - DEBUG - Grew street_intro: street_intro to graveyard_2 with war_10: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew kidsparty_1: minigolf_11 to badland_3 with plage_ship2: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew freezer_1: freezer_1 to medieval_3b with war_6: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew industrial_1: street_3 to industrial_1 with forest_9: A to B > :
+2026-11-30 22:44:35,225 - DEBUG - Grew farm_2: street_house3 to kidsparty_floor4_3 with forest_16: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew graveyard_1: space_9 to industrial_2 with forest_17: A to B > :
+2026-11-30 22:44:35,225 - DEBUG - Grew space_1: medieval_9 to forest_john with forest_G4: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew tower_tutorial1N: farm_12 to freezer_escape1 with war_2: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew tower_tutorial1: tower_escape1 to tower_tutorial1 with war_12: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew medieval_1: medieval_1 to ruin_3 with medieval_5: A to C > :
+2026-11-30 22:44:35,225 - DEBUG - Grew tower_finalhallway: ruin_9 to badland_4 with badland_5a: B to C > :
+2026-11-30 22:44:35,225 - DEBUG - Grew war_1: war_3 to war_13 with entrance_2: A to B > :
+2026-11-30 22:44:35,225 - DEBUG - Grew ruin_1: ruin_6 to freezer_4 with entrance_3: B to A > :
+2026-11-30 22:44:35,225 - DEBUG - Grew sewer_1: minigolf_10 to plage_beach2 with entrance_9: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew chateau_1: chateau_1 to chateau_3 with ruin_2: C to B > :
+2026-11-30 22:44:35,226 - DEBUG - Grew saloon_1: ruin_7 to sewer_2 with ruin_4: B to C > :
+2026-11-30 22:44:35,226 - DEBUG - Grew badland_1: badland_1 to ruin_12 with graveyard_8: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew entrance_1: entrance_1 to plage_ship1 with farm_10: C to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew plage_entrance: plage_entrance to freezer_11 with badland_2: A to B > :
+2026-11-30 22:44:35,226 - DEBUG - Grew dungeon_1: saloon_3 to kidsparty_floor1_3 with tower_escape9: E to D > :
+2026-11-30 22:44:35,226 - DEBUG - Grew minigolf_1: freezer_7 to saloon_4 with forest_10: B to D > :
+2026-11-30 22:44:35,226 - DEBUG - Grew forest_1: graveyard_3 to plage_shipmain with kidsparty_floor3_3: A to B > :
+2026-11-30 22:44:35,226 - DEBUG - Grew street_intro: entrance_5 to graveyard_2 with tower_escape5: B to C > :
+2026-11-30 22:44:35,226 - DEBUG - Grew kidsparty_1: tower_escape2 to badland_3 with saloon_3b: D to C > :
+2026-11-30 22:44:35,226 - DEBUG - Grew freezer_1: kidsparty_floor3_1 to kidsparty_john with farm_4b: A to D > :
+2026-11-30 22:44:35,226 - DEBUG - Grew industrial_1: kidsparty_floor4_3_2 to tower_3 with farm_9b: C to B > :
+2026-11-30 22:44:35,226 - DEBUG - Grew farm_2: farm_11 to freezer_3 with plage_ship3: A to D > :
+2026-11-30 22:44:35,226 - DEBUG - Grew graveyard_1: graveyard_1 to medieval_3 with space_10: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew space_1: medieval_9 to forest_G4 with sewer_11: A to B > :
+2026-11-30 22:44:35,226 - DEBUG - Grew tower_tutorial1N: freezer_escape1 to street_5 with freezer_9_2: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew tower_tutorial1: forest_8 to street_house5 with badland_6: C to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew medieval_1: entrance_7 to ruin_3 with forest_6: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew tower_finalhallway: tower_finalhallway to medieval_9b with forest_5: B to A > :
+2026-11-30 22:44:35,226 - DEBUG - Grew war_1: farm_9 to tower_escape11 with forest_G2: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew ruin_1: freezer_4 to farm_1 with trickytreat_5: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew sewer_1: plage_beach2 to freezer_16 with freezer_17: D to C > :
+2026-11-30 22:44:35,227 - DEBUG - Grew chateau_1: sewer_5 to chateau_6 with space_8: B to ROCKET > :
+2026-11-30 22:44:35,227 - DEBUG - Grew saloon_1: sewer_2 to chateau_5 with saloon_4b: C to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew badland_1: saloon_2 to chateau_7 with space_2: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew entrance_1: chateau_2 to plage_beach1 with space_6: A to C > :
+2026-11-30 22:44:35,227 - DEBUG - Grew plage_entrance: entrance_6 to freezer_13 with sewer_9: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew dungeon_1: saloon_3 to ruin_8 with freezer_2: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew minigolf_1: freezer_7 to kidsparty_floor2_3 with kidsparty_floor1_1: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew forest_1: plage_shipmain to farm_4 with kidsparty_floor1_2: E to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew street_intro: entrance_5 to forest_G3 with kidsparty_floor3_2: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew kidsparty_1: minigolf_11 to plage_ship2 with tower_escape3: D to C > :
+2026-11-30 22:44:35,227 - DEBUG - Grew freezer_1: badland_8 to kidsparty_floor3_1 with tower_escape4: B to C > :
+2026-11-30 22:44:35,227 - DEBUG - Grew industrial_1: forest_G5 to street_4 with freezer_6: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew farm_2: saloon_2b to street_house3 with industrial_4: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew graveyard_1: graveyard_9 to graveyard_1 with plage_shiptop: E to D > :
+2026-11-30 22:44:35,227 - DEBUG - Grew space_1: space_1 to graveyard_9b with sewer_4: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew tower_tutorial1N: graveyard_4 to farm_12 with sewer_7: A to B > :
+2026-11-30 22:44:35,227 - DEBUG - Grew tower_tutorial1: freezer_5 to tower_tutorial10 with kidsparty_floor2_1: B to A > :
+2026-11-30 22:44:35,227 - DEBUG - Grew medieval_1: entrance_7 to ruin_3 with tower_escape10: B to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew tower_finalhallway: chateau_4 to badland_5_2 with tower_escape12: A to B > :
+2026-11-30 22:44:35,228 - DEBUG - Grew war_1: badland_5b to freezer_15 with medieval_7: D to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew ruin_1: farm_1 to forest_escape1 with saloon_5b: B to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew sewer_1: freezer_16 to forest_escape2 with graveyard_7: A to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew chateau_1: tower_tutorial2 to graveyard_6 with farm_6: D to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew saloon_1: chateau_5 to tower_tutorial3 with farm_7: B to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew badland_1: tower_tutorial4 to minigolf_8 with badland_5_3: F to E > :
+2026-11-30 22:44:35,228 - DEBUG - Grew entrance_1: tower_tutorial5 to street_john with badland_8b: D to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew plage_entrance: tower_tutorial6 to entrance_10 with chateau_8: B to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew dungeon_1: saloon_6 to ruin_8 with graveyard_5b: B to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew minigolf_1: sewer_8 to kidsparty_floor2_3 with space_11: A to B > :
+2026-11-30 22:44:35,228 - DEBUG - Grew forest_1: tower_tutorial3N to farm_4 with space_11b: B to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew street_intro: forest_G3 to plage_cavern2 with forest_G1b: D to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew kidsparty_1: tower_escape2 to saloon_3b with minigolf_9: A to B > :
+2026-11-30 22:44:35,228 - DEBUG - Grew freezer_1: farm_4b to kidsparty_john with sewer_6: B to A > :
+2026-11-30 22:44:35,228 - DEBUG - Grew industrial_1: kidsparty_floor4_3_2 to farm_9b with tower_tutorial8: C to B > :
+2026-11-30 22:44:35,228 - DEBUG - Grew farm_2: tower_4 to farm_2 with tower_tutorial9: B to C > :
+2026-11-30 22:44:35,228 - DEBUG - Grew graveyard_1: industrial_2 to saloon_5 with space_12: C to ROCKET > :
+2026-11-30 22:44:35,228 - DEBUG - Grew space_1: kidsparty_floor2_2 to space_1 with sewer_12: B to D > :
+2026-11-30 22:44:35,229 - DEBUG - Grew tower_tutorial1N: street_5 to kidsparty_floor4_2 with industrial_3: A to B > :
+2026-11-30 22:44:35,229 - DEBUG - Grew tower_tutorial1: tower_tutorial1 to forest_8 with trickytreat_7: C to E > :
+2026-11-30 22:44:35,229 - DEBUG - Grew medieval_1: ruin_3 to industrial_5 with forest_14: B to C > :
+2026-11-30 22:44:35,229 - DEBUG - Grew tower_finalhallway: forest_5 to medieval_9b with war_11: B to A > :
+2026-11-30 22:44:35,229 - DEBUG - Grew war_1: medieval_7 to freezer_15 with entrance_8: A to D > :
+2026-11-30 22:44:35,229 - DEBUG - Grew ruin_1: ruin_6 to entrance_3 with ruin_10: C to D > :
+2026-11-30 22:44:35,229 - DEBUG - Grew sewer_1: sewer_1 to minigolf_10 with dungeon_9: B to A > :
+2026-11-30 22:44:35,229 - DEBUG - Grew chateau_1: chateau_1 to ruin_2 with entrance_4: B to D > :
+2026-11-30 22:44:35,229 - DEBUG - Grew saloon_1: ruin_7 to ruin_4 with ruin_11_2: C to E > :
+2026-11-30 22:44:35,229 - DEBUG - Grew badland_1: badland_1 to graveyard_8 with space_7: C to B > :
+2026-11-30 22:44:35,229 - DEBUG - Grew entrance_1: plage_ship1 to plage_beach1 with medieval_2: B to C > :
+2026-11-30 22:44:35,229 - DEBUG - Grew plage_entrance: plage_entrance to badland_2 with saloon_6b: B to C > :
+2026-11-30 22:44:35,229 - DEBUG - Grew dungeon_1: dungeon_1 to tower_tutorial7 with graveyard_10: D to E > :
+2026-11-30 22:44:35,229 - DEBUG - Grew minigolf_1: tower_tutorial2N to saloon_4 with badland_5: A to B > :
+2026-11-30 22:44:35,229 - DEBUG - Grew forest_1: forest_1 to kidsparty_escape1 with chateau_2b: F to C > :
+2026-11-30 22:44:35,229 - DEBUG - Grew street_intro: war_10 to graveyard_2 with war_7: A to B > :
+2026-11-30 22:44:35,229 - DEBUG - Grew kidsparty_1: tower_escape3 to plage_ship2 with ruin_5: B to D > :
+2026-11-30 22:44:35,229 - DEBUG - Grew freezer_1: tower_escape4 to kidsparty_floor3_1 with entrance_6c: D to E > :
+2026-11-30 22:44:35,230 - DEBUG - Grew industrial_1: industrial_1 to forest_G5 with industrial_2_2: C to D > :
+2026-11-30 22:44:35,230 - DEBUG - Grew farm_2: forest_16 to kidsparty_floor4_3 with industrial_3_2: D to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew graveyard_1: space_10 to medieval_3 with industrial_4_2: C to D > :
+2026-11-30 22:44:35,230 - DEBUG - Grew space_1: street_jail to tower_5 with war_8: B to A > :
+2026-11-30 22:44:35,230 - DEBUG - Grew tower_tutorial1N: sewer_7 to farm_12 with war_9: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew tower_tutorial1: forest_8 to badland_6 with plage_cavern1: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew medieval_1: medieval_1 to medieval_5 with farm_3: C to D > :
+2026-11-30 22:44:35,230 - DEBUG - Grew tower_finalhallway: forest_5 to war_11 with ruin_13: B to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew war_1: badland_5b to medieval_7 with graveyard_5: B to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew ruin_1: tower_escape6 to freezer_4 with sewer_3: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew sewer_1: plage_beach2 to freezer_17 with forest_7: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew chateau_1: sewer_5 to space_8 with forest_15: C to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew saloon_1: plage_cavern3 to sewer_2 with kidsparty_basementsecret: D to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew badland_1: saloon_2 to space_2 with space_5: ROCKET to A > :
+2026-11-30 22:44:35,230 - DEBUG - Grew entrance_1: chateau_2 to space_6 with badland_7: A to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew plage_entrance: entrance_6 to sewer_9 with badland_10: B to C > :
+2026-11-30 22:44:35,230 - DEBUG - Grew dungeon_1: kidsparty_floor1_3 to saloon_3 with space_3: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew minigolf_1: freezer_7 to forest_10 with sewer_10: B to A > :
+2026-11-30 22:44:35,230 - DEBUG - Grew forest_1: plage_shipmain to graveyard_3 with war_12b: A to B > :
+2026-11-30 22:44:35,230 - DEBUG - Grew street_intro: entrance_5 to tower_escape5 with trickytreat_1: E to D > :
+2026-11-30 22:44:35,231 - DEBUG - Grew kidsparty_1: badland_3 to street_house1 with trickytreat_4: B to A > :
+2026-11-30 22:44:35,231 - DEBUG - Grew freezer_1: kidsparty_floor3_1 to farm_4b with trickytreat_6: B to A > :
+2026-11-30 22:44:35,231 - DEBUG - Grew industrial_1: tower_3 to street_3 with freezer_12: D to A > :
+2026-11-30 22:44:35,231 - DEBUG - Grew farm_2: tower_tutorial9 to farm_2 with dungeon_2: C to B > :
+2026-11-30 22:44:35,231 - DEBUG - Grew graveyard_1: medieval_3 to space_9 with dungeon_3: A to C > :
+2026-11-30 22:44:35,231 - DEBUG - Grew space_1: forest_G4 to forest_john with dungeon_5: D to C > :
+2026-11-30 22:44:35,231 - DEBUG - Grew tower_tutorial1N: industrial_3 to kidsparty_floor4_2 with dungeon_6: A to D > :
+2026-11-30 22:44:35,231 - DEBUG - Grew tower_tutorial1: farm_13 to forest_G5_2 with dungeon_8: A to B > :
+2026-11-30 22:44:35,231 - DEBUG - Grew medieval_1: entrance_7 to forest_6 with kidsparty_escape2: D to C > :
+2026-11-30 22:44:35,231 - DEBUG - Grew tower_finalhallway: badland_4 to minigolf_3 with ruin_3: C to A > :
+2026-11-30 22:44:35,231 - DEBUG - Grew war_1: graveyard_5 to medieval_7 with dungeon_7: A to B > :
+2026-11-30 22:44:35,231 - DEBUG - Grew ruin_1: farm_1 to saloon_5b with medieval_6: C to D > :
+2026-11-30 22:44:35,231 - DEBUG - Grew sewer_1: graveyard_7 to forest_escape2 with farm_8: B to C > :
+2026-11-30 22:44:35,231 - DEBUG - Grew chateau_1: tower_tutorial2 to farm_6 with forest_2: A to B > :
+2026-11-30 22:44:35,231 - DEBUG - Grew saloon_1: chateau_5 to farm_7 with forest_3: A to B > :
+2026-11-30 22:44:35,231 - DEBUG - Grew badland_1: badland_5_3 to minigolf_8 with trickytreat_2: B to A > :
+2026-11-30 22:44:35,231 - DEBUG - Grew entrance_1: tower_tutorial5 to badland_8b with trickytreat_3: A to B > :
+2026-11-30 22:44:35,233 - DEBUG - Failed to grow plage_entrance
+2026-11-30 22:44:35,233 - DEBUG - Failed to grow dungeon_1
+2026-11-30 22:44:35,233 - DEBUG - Failed to grow minigolf_1
+2026-11-30 22:44:35,233 - DEBUG - Failed to grow forest_1
+2026-11-30 22:44:35,233 - DEBUG - Failed to grow street_intro
+2026-11-30 22:44:35,234 - DEBUG - Failed to grow kidsparty_1
+2026-11-30 22:44:35,234 - DEBUG - Failed to grow freezer_1
+2026-11-30 22:44:35,234 - DEBUG - Failed to grow industrial_1
+2026-11-30 22:44:35,234 - DEBUG - Failed to grow farm_2
+2026-11-30 22:44:35,235 - DEBUG - Failed to grow graveyard_1
+2026-11-30 22:44:35,235 - DEBUG - Failed to grow space_1
+2026-11-30 22:44:35,235 - DEBUG - Failed to grow tower_tutorial1N
+2026-11-30 22:44:35,235 - DEBUG - Failed to grow tower_tutorial1
+2026-11-30 22:44:35,236 - DEBUG - Failed to grow medieval_1
+2026-11-30 22:44:35,236 - DEBUG - Failed to grow tower_finalhallway
+2026-11-30 22:44:35,236 - DEBUG - Failed to grow war_1
+2026-11-30 22:44:35,236 - DEBUG - Failed to grow ruin_1
+2026-11-30 22:44:35,237 - DEBUG - Failed to grow sewer_1
+2026-11-30 22:44:35,237 - DEBUG - Failed to grow chateau_1
+2026-11-30 22:44:35,237 - DEBUG - Failed to grow saloon_1
+2026-11-30 22:44:35,237 - DEBUG - Failed to grow badland_1
+2026-11-30 22:44:35,238 - DEBUG - Failed to grow entrance_1
+2026-11-30 22:44:35,238 - INFO - Grew Levels
+2026-11-30 22:44:35,238 - INFO - Generated 22 levels
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:tower_finalhallway A to B > forest_5 B to A > ruin_13 B to C > war_11 B to A > medieval_9b D to B > chateau_4 B to A > tower_escape12 A to B > badland_5_2 C to D > ruin_9 E to B > badland_5a B to C > badland_4 B to A > ruin_3 C to A > minigolf_3 A to B > kidsparty_floor4_1 B to A > D: tower_entrancehall B to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:war_1 A to B > badland_5b D to E > graveyard_5 B to C > dungeon_7 A to B > medieval_7 D to A > entrance_8 A to D > freezer_15 D to B > minigolf_2 B to A > farm_5 D to A > farm_9 D to A > forest_G2 B to A > tower_escape11 B to A > war_3 A to B > entrance_2 A to B > D: war_13 B to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:ruin_1 A to B > ruin_6 B to A > ruin_10 C to D > entrance_3 B to A > D: freezer_4 B
+Branch Seg: 
+     NPT Seg = S:freezer_4 B to A > trickytreat_5 A to B > D: farm_1 D to C
+     PT Seg = S:farm_1 C to B > tower_escape6 C to D > sewer_3 A to B > D: freezer_4 E to B
+TW Seg = S:farm_1 C > medieval_6 C to D > saloon_5b B to C > forest_escape1 D to E > D: dungeon_10 B to B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:sewer_1 A to B > dungeon_9 B to A > minigolf_10 B to A > entrance_9 B to A > D: plage_beach2 B
+Branch Seg: 
+     NPT Seg = S:plage_beach2 B to A > forest_7 A to B > freezer_17 D to C > D: freezer_16 B to A
+     PT Seg = S:freezer_16 A to D > tower_escape7 E to B > D: plage_beach2 D to B
+TW Seg = S:freezer_16 A > graveyard_7 A to C > farm_8 B to C > forest_escape2 D to E > D: chateau_9 A to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:chateau_1 A to B > entrance_4 B to D > ruin_2 C to B > chateau_3 C to B > D: chateau_6 C
+Branch Seg: 
+     NPT Seg = S:chateau_6 C to A > D: graveyard_5c A to B
+     PT Seg = S:graveyard_5c B to D > sewer_5 A to B > forest_15 C to B > space_8 B to ROCKET > D: chateau_6 D to C
+TW Seg = S:graveyard_5c B > tower_tutorial2 C to B > forest_2 A to B > farm_6 D to C > D: graveyard_6 B to F
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:saloon_1 A to B > ruin_7 A to B > ruin_11_2 C to E > ruin_4 B to C > D: sewer_2 B
+Branch Seg: 
+     NPT Seg = S:sewer_2 B to A > saloon_4b C to A > D: chateau_5 A to C
+     PT Seg = S:chateau_5 C to D > plage_cavern3 A to D > kidsparty_basementsecret D to C > D: sewer_2 D to B
+TW Seg = S:chateau_5 C > forest_3 A to B > farm_7 B to A > tower_tutorial3 B to C > D: medieval_10 D to D
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:badland_1 A to B > space_7 C to B > graveyard_8 B to A > ruin_12 A to B > D: saloon_2 B
+Branch Seg: 
+     NPT Seg = S:saloon_2 B to C > space_5 ROCKET to A > space_2 B to A > D: chateau_7 A to B
+     PT Seg = S:chateau_7 B to D > forest_12 D to B > D: saloon_2 A to B
+TW Seg = S:chateau_7 B > tower_tutorial4 C to B > badland_5_3 F to E > trickytreat_2 B to A > D: minigolf_8 E to E
+     LOOP PATH: minigolf_8 A > minigolf_8 B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:entrance_1 A to B > farm_10 C to A > plage_ship1 A to B > medieval_2 B to C > D: plage_beach1 B
+Branch Seg: 
+     NPT Seg = S:plage_beach1 B to C > street_2 C to taxi > D: chateau_2 C to B
+     PT Seg = S:chateau_2 B to D > badland_7 A to C > space_6 A to C > D: plage_beach1 D to B
+TW Seg = S:chateau_2 B > tower_tutorial5 B to C > trickytreat_3 A to B > badland_8b D to A > D: street_john B to B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:plage_entrance A to B > saloon_6b B to C > badland_2 A to B > freezer_11 A to C > D: freezer_13 A
+Branch Seg: 
+     NPT Seg = S:freezer_13 A to D > street_1 C to taxi > D: entrance_6 A to B
+     PT Seg = S:entrance_6 B to D > badland_10 B to C > sewer_9 A to B > D: freezer_13 B to A
+TW Seg = S:entrance_6 B > tower_tutorial6 C to B > chateau_8 B to A > D: entrance_10 B to B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:dungeon_1 A to B > graveyard_10 D to E > tower_tutorial7 B to C > D: kidsparty_floor1_3 E
+Branch Seg: 
+     NPT Seg = S:kidsparty_floor1_3 E to B > space_3 A to B > D: saloon_3 C to B
+     PT Seg = S:saloon_3 B to A > tower_escape9 E to D > D: kidsparty_floor1_3 D to E
+TW Seg = S:saloon_3 B > freezer_2 A to B > D: ruin_8 B
+Branch Seg: 
+     NPT Seg = S:ruin_8 B to D > D: saloon_6 C to B
+     PT Seg = S:saloon_6 C to B > graveyard_5b B to A > D: ruin_8 F to B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:minigolf_1 A to B > tower_tutorial2N C to E > badland_5 A to B > D: saloon_4 B
+Branch Seg: 
+     NPT Seg = S:saloon_4 B to C > D: freezer_7 A to B
+     PT Seg = S:freezer_7 B to E > sewer_10 B to A > forest_10 B to D > D: saloon_4 A to B
+TW Seg = S:freezer_7 B > kidsparty_floor1_1 A to B > D: kidsparty_floor2_3 A
+Branch Seg: 
+     NPT Seg = S:kidsparty_floor2_3 A to B > D: sewer_8 B to A
+     PT Seg = S:sewer_8 B to A > space_11 A to B > D: kidsparty_floor2_3 C to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:forest_1 A to B > chateau_2b F to C > kidsparty_escape1 D to C > D: graveyard_3 A
+Branch Seg: 
+     NPT Seg = S:graveyard_3 A to B > kidsparty_floor3_3 A to B > D: plage_shipmain A to B
+     PT Seg = S:plage_shipmain B to E > war_12b A to B > D: graveyard_3 D to A
+TW Seg = S:plage_shipmain B > kidsparty_floor1_2 E to A > D: farm_4 C
+Branch Seg: 
+     NPT Seg = S:farm_4 C to A > D: tower_tutorial3N E to D
+     PT Seg = S:tower_tutorial3N E to D > space_11b B to C > D: farm_4 D to C
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:street_intro A to D > war_10 B to A > war_7 A to B > D: graveyard_2 A
+Branch Seg: 
+     NPT Seg = S:graveyard_2 A to B > D: entrance_5 A to D
+     PT Seg = S:entrance_5 D to E > trickytreat_1 E to D > tower_escape5 B to C > D: graveyard_2 C to A
+TW Seg = S:entrance_5 D > kidsparty_floor3_2 A to B > D: forest_G3 B
+Branch Seg: 
+     NPT Seg = S:forest_G3 B to A > forest_G1b D to C > D: plage_cavern2 B to A
+     PT Seg = S:plage_cavern2 B to A > D: forest_G3 D to B
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:kidsparty_1 A to B > medieval_4 D to A > minigolf_11 A to B > tower_escape3 D to C > ruin_5 B to D > plage_ship2 B to A > D: badland_3 A
+Branch Seg: 
+     NPT Seg = S:badland_3 A to B > trickytreat_4 B to A > street_house1 taxistart to taxi > D: badland_9 D to B
+     PT Seg = S:badland_9 D to B > tower_escape2 D to C > minigolf_9 A to B > saloon_3b D to C > D: badland_3 C to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:freezer_1 A to B > war_6 B to A > medieval_3b B to D > badland_8 F to A > tower_escape4 B to C > entrance_6c D to E > D: kidsparty_floor3_1 A
+Branch Seg: 
+     NPT Seg = S:kidsparty_floor3_1 A to B > trickytreat_6 B to A > farm_4b A to D > sewer_6 B to A > D: kidsparty_john A to C
+     PT Seg = S:kidsparty_john A to C > tower_escape8 B to E > minigolf_4 B to F > D: kidsparty_floor3_1 C to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:industrial_1 A to B > industrial_2_2 C to D > forest_G5 A to B > freezer_6 B to A > street_4 B to taxi > street_house2 taxistart to taxi > D: ruin_11 B to A
+     PT Seg = S:ruin_11 B to A > kidsparty_floor4_3_2 C to D > tower_tutorial8 C to B > farm_9b C to B > tower_3 D to E > freezer_12 D to A > street_3 taxi to B > forest_9 A to B > D: industrial_1 D to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:farm_2 A to C > saloon_2b C to D > industrial_4 B to A > street_house3 E to taxi > forest_16 B to A > industrial_3_2 D to C > kidsparty_floor4_3 B to A > street_house4 taxistart to taxi > D: farm_11 B to A
+     PT Seg = S:farm_11 B to A > plage_ship3 A to D > freezer_3 A to F > tower_4 C to D > tower_tutorial9 B to C > dungeon_2 C to B > D: farm_2 B to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:graveyard_1 A to B > space_10 B to A > industrial_4_2 C to D > medieval_3 C to B > dungeon_3 A to C > D: space_9 ROCKET to B
+     PT Seg = S:space_9 ROCKET to B > forest_17 A to B > industrial_2 F to E > space_12 C to ROCKET > saloon_5 A to B > tower_2 A to D > entrance_7 D to B > graveyard_9 B to C > plage_shiptop E to D > D: graveyard_1 E to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:space_1 A to E > sewer_4 B to A > graveyard_9b C to D > medieval_9 A to B > sewer_11 A to B > forest_G4 B to A > dungeon_5 D to C > D: forest_john B to E
+     PT Seg = S:forest_john B to E > street_jail F to taxi > war_8 B to A > tower_5 B to C > tower_1 B to C > kidsparty_floor2_2 A to B > sewer_12 B to D > D: space_1 E to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:tower_tutorial1N A to C > graveyard_4 B to C > sewer_7 A to B > war_9 A to B > farm_12 A to B > war_2 B to A > D: freezer_escape1 C to B
+     PT Seg = S:freezer_escape1 C to B > freezer_9_2 B to A > street_5 A to B > industrial_3 A to B > dungeon_6 A to D > kidsparty_floor4_2 A to B > dungeon_4 C to A > tower_johngutterhall C to B > D: tower_tutorial1N D to A
+
+2026-11-30 22:44:35,238 - DEBUG - Branch Seg: 
+     NPT Seg = S:tower_tutorial1 A to C > trickytreat_7 C to E > forest_8 B to A > plage_cavern1 A to B > badland_6 C to A > street_house5 taxistart to taxi > freezer_5 A to B > kidsparty_floor2_1 B to A > D: tower_tutorial10 C to D
+     PT Seg = S:tower_tutorial10 C to D > farm_13 C to D > dungeon_8 A to B > forest_G5_2 D to E > tower_escape1 C to D > war_12 B to A > D: tower_tutorial1 D to A
+
+2026-11-30 22:44:35,238 - DEBUG - TW Seg = S:medieval_1 A to B > farm_3 C to D > medieval_5 A to C > D: ruin_3 C
+Branch Seg: 
+     NPT Seg = S:ruin_3 C to A > D: entrance_7 B to D
+     PT Seg = S:entrance_7 D to F > kidsparty_escape2 D to C > forest_6 B to A > D: ruin_3 B to C
+TW Seg = S:entrance_7 D > tower_escape10 B to A > D: ruin_3 C
+Branch Seg: 
+     NPT Seg = S:ruin_3 C to A > forest_14 B to C > D: industrial_5 A to C
+     PT Seg = S:industrial_5 A to C > D: ruin_3 B to C
+
+2026-11-30 22:44:35,238 - ERROR - Output Levels is not implemented!
+Traceback (most recent call last):
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\main.py", line 85, in main
+    output_levels(levels)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\json_output.py", line 9, in output_levels
+    raise NotImplementedError("Output Levels is not implemented!")
+NotImplementedError: Output Levels is not implemented!
+2026-11-30 22:44:35,245 - ERROR - An error occurred! Dumping debug logs to file.
+Traceback (most recent call last):
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\main.py", line 85, in main
+    output_levels(levels)
+    ~~~~~~~~~~~~~^^^^^^^^
+  File "C:\Users\Brandon Christian\Desktop\pt-room-randomizer\json_output.py", line 9, in output_levels
+    raise NotImplementedError("Output Levels is not implemented!")
+NotImplementedError: Output Levels is not implemented!

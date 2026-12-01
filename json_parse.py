@@ -49,6 +49,6 @@ def parse_json_to_rooms(filename):
 
         return rooms
     
-    print(f"{ERROR}ERROR: failed to open file {filename}{RESET}")
+    log.error(f"{ERROR}ERROR: failed to open file {filename}{RESET}")
     
     return []

@@ -33,13 +33,8 @@ class TraversalMode(Enum):
     NO_TURNAROUNDS = 3 #Match transitions in any way, but don't allow left/left, right/right, up/up, or down/down
     NO_RESTRICTIONS = 4 #Match transitions in any way
 
-
-GRAPH_TRAVERSAL_MODE = TraversalMode.PERFECT
-
 #Priority for how levels are grown
 class GrowthMode(Enum):
     EQUAL_GROWTH = 0 #to each level/segment once before repeat
     EQUAL_LENGTH = 1 #to shortest level/segment next
-
-LEVEL_GROWTH_MODE = GrowthMode.EQUAL_LENGTH
-    
+    RANDOM = 2

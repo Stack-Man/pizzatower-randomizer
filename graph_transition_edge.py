@@ -3,14 +3,16 @@ from colors import CAUTION, RESET, ERROR
 from settings import TraversalMode
 from enums import StartExitType, DoorDir
 
+import logging as log
+
 def transition_edges_from_nodes(nodes: list[DoorNode], traversal_mode: TraversalMode):
     #for every EXIT node, look at the transition matrix and create a TransitionEdge to the corresponding START nodes
-    print(f"{CAUTION} Using Traversal Mode {RESET}{traversal_mode}{CAUTION} to create the graph!{RESET}")
+    log.debug(f"{CAUTION} Using Traversal Mode {RESET}{traversal_mode}{CAUTION} to create the graph!{RESET}")
 
     match traversal_mode:
         case TraversalMode.PERFECT:
             return transition_edges_from_nodes_matching_perfect(nodes)
-        case TraversalMode.DIRECTIONAL_OR_DOORS:
+        case TraversalMode.DIRECTIONAL:
             return transition_edges_from_nodes_matching_directional(nodes)
         case TraversalMode.DIRECTIONAL_OR_DOORS:
             return transition_edges_from_nodes_matching_directional_and_doors(nodes)
@@ -19,8 +21,7 @@ def transition_edges_from_nodes(nodes: list[DoorNode], traversal_mode: Traversal
         case TraversalMode.NO_TURNAROUNDS:
             return transition_edges_from_nodes_arbitrary_no_turnarounds(nodes)
         case _ :
-            print(f"{ERROR} ERROR: Traversal Mode {traversal_mode} not implemented in transition_edges_from_nodes_and_matrix() in rooms_to_graphs.py{RESET}")
-            return []
+            raise NotImplementedError(f"{ERROR} ERROR: Traversal Mode {traversal_mode} not implemented in transition_edges_from_nodes_and_matrix() in rooms_to_graphs.py{RESET}")
 
 def get_existing_node(node: DoorNode, door_nodes: list[DoorNode]):
     return next((N for N in door_nodes if N == node), node )

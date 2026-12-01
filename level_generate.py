@@ -12,14 +12,22 @@ from level_randomize import randomize_SD_FG, set_seed
 
 from settings import TraversalMode, GrowthMode
 
+import logging as log
+
 def get_SD_FG(fn: list[str], traversal_mode : TraversalMode):
 
     all_rooms = parse_json_to_rooms_all(fn)
+
+    log.info("Parsed JSON")
+
     SD = get_source_destination_rooms(all_rooms)
 
     FG = rooms_to_graph(all_rooms, traversal_mode=traversal_mode)
     FG = collapse_all_nodes_and_edges(FG)
+
     FG = flow(FG)
+
+    log.info("Flowed GRAPH")
 
     #randomize lists in place
     randomize_SD_FG(SD, FG)
@@ -37,6 +45,8 @@ def generate_base_levels(fn: list[str], traversal_mode : TraversalMode, seed: in
 
 def generate_levels(fn: list[str], traversal_mode : TraversalMode, growth_mode: GrowthMode, seed: int = 0):
     levels, FG = generate_base_levels(fn, traversal_mode, seed)
+    log.info("Generated Levels")
     levels = grow_levels(levels, FG, growth_mode)
+    log.info("Grew Levels")
 
     return levels

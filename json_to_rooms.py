@@ -173,6 +173,8 @@ def json_to_door(json_door):
     elif (DOOR_TRICKYTREAT_6_EXCEPTION in json_door):
         exception_type = ExceptionType.TRICKYTREAT_6_A
 
+    powerup = json_to_powerup(json_door)
+
     door = Door(letter,
                 door_type,
                 door_dir,
@@ -185,11 +187,47 @@ def json_to_door(json_door):
                 path_time_if_start,
                 if_notpizzatime_exit_only,
                 is_loop,
+                powerup = powerup,
                 path_time_if_exit = path_time_if_exit,
                 exception_type = exception_type
                 )
     
     return door
+
+def json_to_powerup(json_door):
+
+    powerup_block = json_door.get(JSON_POWERUP, None)
+
+    if not powerup_block:
+        return Powerup(PowerupType.NONE, PathTime.BOTH)
+    else:
+
+        powerup_name = json_door.get(JSON_POWERUP_TYPE, "")
+        powerup_type = PowerupType.NONE
+
+        if (powerup_name == JSON_SATAN):
+            powerup_type = PowerupType.SATAN
+        elif (powerup_name == JSON_GUSTAVO):
+            powerup_type = PowerupType.GUSTAVO
+        elif (powerup_name == JSON_SHOTGUN):
+                    powerup_type = PowerupType.SHOTGUN
+        elif (powerup_name == JSON_ROCKET):
+                    powerup_type = PowerupType.ROCKET
+        elif (powerup_name == JSON_GHOSTKING):
+                    powerup_type = PowerupType.GHOSTKING
+        elif (powerup_name == JSON_GHOSTKING_BALL):
+                    powerup_type = PowerupType.GHOSTKING_BALL
+        else:
+            raise NotImplementedError(f"Powerup not implemented for type {powerup_type}")
+
+        powerup_time = PathTime.BOTH
+
+        if (DOOR_PIZZATIME in powerup_block):
+            powerup_time = PathTime.PIZZATIME
+        elif (DOOR_NOTPIZZATIME in powerup_block):
+            powerup_time = PathTime.NOTPIZZATIME
+
+        return Powerup(powerup_type, powerup_time)
 
 #--------------------
 #   Object to Object

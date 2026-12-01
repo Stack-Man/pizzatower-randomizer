@@ -120,10 +120,8 @@ class PathList():
 
         for p in P:
             if (p.is_double_bookable):
-                #print(f"add {p} to DB")
                 self.DB.append(p)
             else:
-                #print(f"add {p} to NDB")
                 self.NDB.append(p)
 
     def __str__(self):
@@ -192,7 +190,7 @@ class PathEdge(Edge):
         super().__init__(start_node, end_node)
 
         if (start_node.se_type is not StartExitType.START or end_node.se_type is not StartExitType.EXIT):
-            print(f"{ERROR} ERROR: Path Edge {start_node} to {end_node} is not START to EXIT {RESET}")
+            log.error(f"{ERROR} ERROR: Path Edge {start_node} to {end_node} is not START to EXIT {RESET}")
 
         #four categories ensures no path appears in more than one list
         #while also allowing each traversal type to exclude invalid rooms
@@ -334,7 +332,7 @@ class TransitionEdge(Edge):
         super().__init__(start_node, end_node)
 
         if (start_node.se_type is not StartExitType.EXIT or end_node.se_type is not StartExitType.START):
-            print(f"{ERROR} ERROR: Transition Edge {start_node} to {end_node} is not EXIT to START {RESET}")
+            log.error(f"{ERROR} ERROR: Transition Edge {start_node} to {end_node} is not EXIT to START {RESET}")
 
         self._hash = hash((self.start_node, self.end_node))
 

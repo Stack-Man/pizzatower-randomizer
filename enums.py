@@ -15,9 +15,9 @@ class BranchType(Enum):
     EXTRA_END = 10
  
 class PathTime(Enum):
-    BOTH = 0
-    PIZZATIME = 1
-    NOTPIZZATIME = 2
+    BOTH = "BOTH"
+    PIZZATIME = "PIZZATIME"
+    NOTPIZZATIME = "NOTPIZZATIME"
     
 class DoorType(Enum):
     NONE = "N"
@@ -80,4 +80,11 @@ class ExceptionType(Enum):
     BADLANDS_5A_B = 1
     TRICKYTREAT_6_A = 2
 
-    
+class PowerupType(Enum):
+    NONE = "NONE"
+    SATAN = "SATAN"
+    GUSTAVO = "GUSTAVO"
+    SHOTGUN = "SHOTGUN"
+    ROCKET = "ROCKET"
+    GHOSTKING = "GHOSTKING"
+    GHOSTKING_BALL = "GHOSTKING BALL"

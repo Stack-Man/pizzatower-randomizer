@@ -69,7 +69,9 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
     #and WAR since its harder to generate
 
     ctop_levels = generate_oneway_level(SD.CTOP_START, SD.CTOP_EXIT, TraversalType.PIZZATIME, FG)
+    log.info("Generated CTOP")
     war_levels = generate_oneway_level(SD.WAR_START, SD.WAR_EXIT, TraversalType.NOTPIZZATIME, FG)
+    log.info("Generated WAR")
 
     levels.extend(ctop_levels)
     levels.extend(war_levels)
@@ -145,6 +147,7 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
             SD = new_SD
 
             level = Level(segments=segments)
+            log.info("Generated Level %s", segments[0].start_room.room.name)
             levels.append(level)
             i += 1
             gen += 1

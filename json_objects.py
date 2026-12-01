@@ -5,6 +5,10 @@ from typing import Any
 
 import logging as log
 
+class Powerup():
+    def __init__(self, powerup_type: PowerupType, time: PathTime):
+        self.powerup_type = powerup_type
+        self.time = time
 
 """A door is an entrance or exit in a room.
     String  letter              : Game letter associated with this door. ROCKET or TAXI for those doors.
@@ -35,7 +39,9 @@ class Door():
         if_notpizzatime_exit_only: bool,
         is_loop: bool,
         path_time_if_exit: PathTime,
-        exception_type: ExceptionType = ExceptionType.NONE):
+        powerup: Powerup,
+        exception_type: ExceptionType = ExceptionType.NONE,
+        ):
         
         self.letter = letter
         self.door_type = door_type
@@ -45,6 +51,7 @@ class Door():
         self.branchend = is_branch_end
         self.initially_blocked = initially_blocked
         self.exception_type = exception_type
+        self.powerup = powerup
         
         #Convert special parameters into individual path time
         #for start and exit
@@ -208,7 +215,7 @@ class Room():
             path.room = self
 
             if (path.inconsistent_path_time() and not john and not entrance):
-                print(f"{ERROR} ERROR: Path of {name} from {path.start_door} to {path.exit_door} does not have consistent path times {path.start_door.start_path_time} to {path.exit_door.exit_path_time}{RESET}")
+                log.error(f"{ERROR} ERROR: Path of {name} from {path.start_door} to {path.exit_door} does not have consistent path times {path.start_door.start_path_time} to {path.exit_door.exit_path_time}{RESET}")
 
         self._hash = hash(name)
 
@@ -232,7 +239,7 @@ class Room():
         if (self.doors is None or len(self.doors) <= 0):
             return
 
-        print(f"    Doors:")
+        log.debug(f"    Doors:")
 
         for d in self.doors:
             d.print_stats()
@@ -250,7 +257,7 @@ class Room():
         if (self.paths is None or len(self.paths) <= 0):
             return
 
-        print(f"    Paths:")
+        log.debug(f"    Paths:")
 
         for p in self.paths:
             p.print_stats_extended()

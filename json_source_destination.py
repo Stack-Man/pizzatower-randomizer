@@ -97,7 +97,6 @@ class SourceDestinationHandler():
         return self.iterate_over([self.BS, self.BA])#, self.EBS, self.EBA])
 
     def branch_ends(self):
-        #print(f"Branch Ends: iterating over BE {len(self.BE)} BA {len(self.BA)}")
         return self.iterate_over([self.BE, self.BA])#, self.EBE, self.EBA])
 
     def just_johns(self):

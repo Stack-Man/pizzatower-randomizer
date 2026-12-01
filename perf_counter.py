@@ -6,6 +6,7 @@
 from enum import Enum
 import time 
 
+import logging as log
 
 class PerfType(Enum):
     GEN = 0
@@ -52,7 +53,7 @@ def get_perf(type: PerfType):
 
 def print_perf_type(type: PerfType):
     if type in total_times:
-        print(f"{type}: {total_times[type]}", flush = True)
+        log.debug(f"{type}: {total_times[type]}")
 
 def print_perf():
     for type in PerfType:

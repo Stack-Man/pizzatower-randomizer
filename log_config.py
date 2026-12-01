@@ -3,6 +3,7 @@
 
 import logging
 import time
+from logging.handlers import MemoryHandler
 
 
 class FileStyleFilter(logging.Filter):
@@ -62,3 +63,17 @@ handler.addFilter(FileStyleFilter())
 root_logger = logging.getLogger()
 root_logger.setLevel(logging.DEBUG)
 root_logger.addHandler(handler)
+
+file_handler = logging.FileHandler("error_dump.log")
+file_handler.setLevel(logging.DEBUG)
+formatter = logging.Formatter("%(asctime)s - %(levelname)s - %(message)s")
+file_handler.setFormatter(formatter)
+
+memory_handler = MemoryHandler(
+    capacity=1000,
+    flushLevel=logging.ERROR,
+    target=file_handler,
+    flushOnClose=False,  # Prevents flushing on normal script exit
+)
+
+root_logger.addHandler(memory_handler)
