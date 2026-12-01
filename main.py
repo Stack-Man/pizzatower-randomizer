@@ -3,9 +3,11 @@
 
 #Run the program
 
-#TODO:  sections of badland_5 and industrial_2 are separate rooms
+#TODO:  sections of badland_5 and industrial_2 are separate rooms, forest_G5, kidsparty_floor4_3
 #badland_5 already split into badland_5 badland_5_2 and badland_5_3 
 #industrial 2 split into industrial_2 and industrial_2_2
+#forest_G5 and forest_G5_2
+#kidsparty_floor4_3 and kidsparty_floor4_3_2
 
 #handle this during game logic
 

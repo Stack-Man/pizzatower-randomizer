@@ -679,7 +679,6 @@
 					"type" : "horizontal",
 					"dir" : "left",
 					"startonly" : true,
-					"branchstart" : true,
 					"powerup" :
 					{
 						"type" : "gustavo"
@@ -695,13 +694,19 @@
 					{
 						"type" : "gustavo"
 					}
-				},
+				}
+			]
+		},
+		{
+			"title" : "forest_G5_2",
+			"maxscore" : 0,
+			"doors" :
+			[
 				
 				{
 					"letter" : "D",
 					"type" : "door",
 					"pizzatime" : true,
-					"branchexit" : true,
 					"powerup" :
 					{
 						"type" : "gustavo"
@@ -712,7 +717,6 @@
 					"letter" : "E",
 					"type" : "door",
 					"pizzatime" : true,
-					"branchexit" : true,
 					"powerup" :
 					{
 						"type" : "gustavo"

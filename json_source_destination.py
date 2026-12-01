@@ -200,6 +200,8 @@ def branch_by_type(rooms: list[Room]):
                 extra_start.append(room)
             case BranchType.EXTRA_END:
                 extra_end.append(room)
+            case BranchType.MID:
+                raise NotImplementedError(f"MID is not handled for {room}")
 
     return branch_any, branch_start, branch_end, extra_any, extra_start, extra_end
 

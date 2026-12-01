@@ -332,16 +332,32 @@
                     "type": "horizontal",
                     "dir": "right",
                     "notpizzatime": true,
-					"branchstart": true,
 					"startonly" : true
                 },
+                {
+                    "letter" : "A",
+                    "type": "vertical",
+                    "dir": "up",
+                    "notpizzatime": true,
+                    "exitonly": true
+                }
+            ]
+        },
+        {
+            "title": "kidsparty_floor4_3_2",
+            "maxscore": 0,
+            "doors": [
+
                 {
                     "letter" : "D",
                     "type": "vertical",
                     "dir": "down",
                     "pizzatime": true,
-					"branchexit" : true,
-					"exitonly" : true
+					"exitonly" : true,
+                    "powerup" :
+					{
+						"type": "shotgun"
+					}
                 },
                 {
                     "letter" : "C",
@@ -353,13 +369,6 @@
 						"type": "shotgun"
 					},
 					"startonly" : true
-                },
-                {
-                    "letter" : "A",
-                    "type": "vertical",
-                    "dir": "up",
-                    "notpizzatime": true,
-                    "exitonly": true
                 }
             ]
         },

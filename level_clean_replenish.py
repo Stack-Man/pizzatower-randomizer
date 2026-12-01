@@ -10,6 +10,7 @@ from graph_objects import DoorNode, CombinedDoorNode, EdgeTraversal, PathEdge
 from graph_impossible_booking import store_edges_to_update_in_traversal, check_bipartites_for_traversal_type, update_all_in_bipartite_graph_no_type_check
 
 from level_objects import TwowaySegment, BranchSegment, RoomSelection, Level
+from enums import BranchType
 
 from json_source_destination import SourceDestinationHandler
 
@@ -75,13 +76,14 @@ def replenish_extra_branches_to_FG(to_add: list[Room]):
 
     for R in to_add:
 
-        for P in R.paths:
+        if (R.branch_type in [BranchType.EXTRA_ANY, BranchType.EXTRA_END, BranchType.EXTRA_START]):
+            for P in R.paths:
 
-            edge = P.edge
+                edge = P.edge
 
-            if type(edge) == PathEdge:
+                if type(edge) == PathEdge:
 
-                edge.add_path_to_edge(P)
+                    edge.add_path_to_edge(P)
     
 
 def all_traversals(FG: FlowGraphHandler):
