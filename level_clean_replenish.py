@@ -7,7 +7,7 @@
 from json_objects import Room
 from graph_create import FlowGraphHandler
 from graph_objects import DoorNode, CombinedDoorNode, EdgeTraversal, PathEdge
-from graph_impossible_booking import store_edges_to_update_in_traversal, check_bipartites_for_traversal_type, update_all_in_bipartite_graph_no_type_check
+from graph_impossible_booking import store_edges_to_update_in_traversal
 
 from level_objects import TwowaySegment, BranchSegment, RoomSelection, Level
 from enums import BranchType
@@ -109,9 +109,17 @@ def store_traversal_updated_edges_batch(FG: FlowGraphHandler, updated_edges: set
                 #to_update.setdefault(traversal, set()).add(edge)
     
     for edge in updated_edges:
+        #log.debug("Storing updated edge %s", edge)
+        
         traversal_containing_edge = FG.get_traversals_with_edge(edge)
 
         for traversal in traversal_containing_edge:
+
+            debug = (str(edge) == "(, B U S, V U S)--H L E" or str(edge) == "H L S--(, B U E, V U E)") and  "H L S--(, B U E, V U E) > (, B D S, V D S)--(, B N E, D N E, R N E, T N E) > (, B N S, D N S, R N S, T N S)--(, B D E, V D E) > (, B U S, V U S)--H L E >" in str(traversal)
+
+            if (debug):
+                log.debug("Updating %s in traversal %s", edge, traversal)
+            
             to_update.setdefault(traversal, set()).add(edge)
 
     #for each traversal and its list of effected edges

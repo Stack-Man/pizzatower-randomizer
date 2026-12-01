@@ -62,7 +62,15 @@ def store_edges_to_update_in_traversal(traversal: EdgeTraversal, edges: set[Path
 
 def update_traversal_type(traversal: EdgeTraversal):
     #Update traversal's BGs with updated edges
-    update_all_in_bipartite_graph_no_type_check(traversal, traversal.to_update)
+
+    for edge in traversal.to_update:
+
+        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteTW, edge, edge.get_path_lists(TraversalType.ANY))
+
+        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartitePT, edge, edge.get_path_lists(TraversalType.PIZZATIME))
+
+        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteNPT, edge, edge.get_path_lists(TraversalType.NOTPIZZATIME))
+
     traversal.to_update.clear()
     
     #perform matching check after we've updated all edges
@@ -71,12 +79,6 @@ def update_traversal_type(traversal: EdgeTraversal):
     #set the new traversal type
     traversal.traversal_type = new_traversal_type
 
-def update_all_in_bipartite_graph_no_type_check(traversal: EdgeTraversal, edges: set[PathEdge]):
-    #update all edges in the bipartites without checking for traversal type
-    for edge in edges:
-        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteTW, edge, edge.get_path_lists(TraversalType.ANY))
-        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartitePT, edge, edge.get_path_lists(TraversalType.PIZZATIME))
-        update_in_bipartite_graph_by_type_no_type_check(traversal.bipartiteNPT, edge, edge.get_path_lists(TraversalType.NOTPIZZATIME))
 
 def update_in_bipartite_graph_by_type_no_type_check(BG: BipartiteGraph, edge: PathEdge, path_lists : list[PathList]):
     #Four possible states for an edge:

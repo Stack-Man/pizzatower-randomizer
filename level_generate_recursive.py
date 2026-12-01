@@ -41,6 +41,21 @@ from settings import JSON_USE_EXTRA_BRANCHES
 MIN_BRANCH_COUNT = 1
 MAX_BRANCH_COUNT = 2
 
+def generate_oneway_level(start: Room, stop: Room, traversal_type: TraversalType, FG:FlowGraphHandler):
+
+    if start.name == "" or stop.name == "":
+        log.warning("OW level not parsed for gen")
+        return []
+
+    try:
+        segments = generate_level_oneway(FG, start, stop, traversal_type)
+        log.debug("Generated OW level between %s and %s", start, stop)
+        return [Level(segments)]
+    except RuntimeError:
+        log.warning("Failed to generate OW between %s and %s", start, stop)
+        return []
+    
+    
 
 def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHandler):
     levels = []
@@ -49,56 +64,30 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
     levels_generated = 0
 
     current_SD = SD
-    current_FG = FG
 
     #priotizie CTOP since its essential for completing the game
+    #and WAR since its harder to generate
 
-    try:
-        if (SD.CTOP_EXIT.name != "tower_entrancehall" or SD.CTOP_START.name != "tower_finalhallway"):
-            log.warning("CTOP not parsed for generation")
-            raise RuntimeError("CTOP not parsed for generation")
-        
-        ctop_segments = generate_level_oneway(current_FG, SD.CTOP_START, SD.CTOP_EXIT, TraversalType.PIZZATIME)
+    ctop_levels = generate_oneway_level(SD.CTOP_START, SD.CTOP_EXIT, TraversalType.PIZZATIME, FG)
+    war_levels = generate_oneway_level(SD.WAR_START, SD.WAR_EXIT, TraversalType.NOTPIZZATIME, FG)
 
-        ctop_level = Level(segments=ctop_segments)
-        levels.append(ctop_level)
+    levels.extend(ctop_levels)
+    levels.extend(war_levels)
 
-        levels_generated += 1
-
-        log.debug("%i: %s", levels_generated, ctop_level)
-    except RuntimeError:
-        log.warning("Failed to generate CTOP")
-        pass
-
-    #priotizie WAR since its path requirements are rarer
-    try:
-        if (SD.WAR_EXIT.name != "war_13" or SD.WAR_START.name != "war_1"):
-            log.warning("WAR not parsed for generation")
-            raise RuntimeError("WAR not parsed for generation")
-        
-        war_segments = generate_level_oneway(current_FG, SD.WAR_START, SD.WAR_EXIT, TraversalType.NOTPIZZATIME)
-
-        war_level = Level(segments=war_segments)
-        
-        levels.append(war_level)
-
-        levels_generated += 1
-
-        log.debug("%i: %s", levels_generated, war_level)
-    except RuntimeError:
-        log.warning("Failed to generate WAR")
-        pass
+    levels_generated += len(ctop_levels) + len(war_levels)
 
     #stored failed E to BS or EB to BE room pairs
     #so that we never try them again
     #because they're the first segment of a level,
     #step backs will NEVER resupply with traversals that will
     #make them possible again
-    failed_pairs :  set[tuple[Room, Room]] = set()
+    first_pass_failed_pairs :  set[tuple[Room, Room]] = set()
 
-    first_pass_levels, first_pass_generated, first_pass_SD, failed_pairs = level_loop(level_count, 0, current_SD, current_FG, failed_pairs)
+    first_pass_levels, first_pass_generated, first_pass_SD = level_loop(level_count, 0, current_SD, FG, first_pass_failed_pairs)
     levels.extend(first_pass_levels)
     levels_generated += first_pass_generated
+
+    current_SD = first_pass_SD
 
     if (JSON_USE_EXTRA_BRANCHES and first_pass_generated < level_count):
         log.debug("Generating levels using extra branches")
@@ -120,7 +109,11 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         clean_extra_branches_from_FG(extra_rooms)
 
         #then try generating again to finish failed levels
-        second_pass_levels, second_pass_generated, second_pass_SD, failed_pairs = level_loop(level_count, first_pass_generated, extra_filled_SD, current_FG, failed_pairs)
+        #use new failed pairs because they may succeed now with
+        #the extra branches
+        second_pass_failed_pairs :  set[tuple[Room, Room]] = set()
+
+        second_pass_levels, second_pass_generated, second_pass_SD = level_loop(level_count, first_pass_generated, extra_filled_SD, FG, second_pass_failed_pairs)
         levels.extend(second_pass_levels)
         levels_generated += second_pass_generated
 
@@ -133,12 +126,15 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         #need to do this for growth
         replenish_extra_branches_to_FG(remaining_rooms)
 
+        current_SD = second_pass_SD
+
     log.debug("Generated %i levels of %i", levels_generated, level_count + 2)
 
-    return levels, current_SD, current_FG
+    return levels, current_SD, FG
 
 def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler, FG: FlowGraphHandler, failed_pairs):
     i = start_count
+    gen = 0
     levels = []
 
     try:
@@ -151,6 +147,7 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
             level = Level(segments=segments)
             levels.append(level)
             i += 1
+            gen += 1
 
             time = end_perf(PerfType.GEN)
             print_perf_type(PerfType.GEN)
@@ -160,7 +157,7 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
         end_perf(PerfType.GEN)
         pass
 
-    return levels, i, SD, failed_pairs
+    return levels, gen, SD
 
 def generate_level_recursive_start(SD: SourceDestinationHandler, FG: FlowGraphHandler, failed_pairs: set[tuple[Room, Room]]):
     log.debug("START")

@@ -12,8 +12,6 @@ import logging as log
 
 from colors import CONTINUE, RESET
 
-debug_edge = "(, B N S, D N S, R N S, T N S)--(, B N E, D N E, R N E, T N E)"
-
 #select rooms from path list without removing them from the path list
 #select rooms and track used room names to avoid reusing the same room
 def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalType):
@@ -49,17 +47,12 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
             for path in get_path_from_path_lists_non_empty(edge.get_path_lists(traversal_type)):
 
                 if (path.room_name not in used_rooms):
-                    
-                    
                     #track used room names since
                     #we don't clean immediately
                     used_rooms.append(path.room_name)
 
                     matching[edge] = RoomPath(path.room, path)
 
-                    if (path.room_name == "medieval_6"):
-                        log.debug("==============SELECTED MEDIEVAL_6 NOT FROM MATCHING")
-  
                     #exit to next edge
                     found = True
                     break
@@ -113,10 +106,6 @@ def select_rooms_from_matching(traversal: EdgeTraversal, traversal_type: Travers
                         raise NotImplementedError(f"{P.room_name} was already used in this selection from matching for {traversal} of type {traversal_type}")
                     
                     used_rooms.add(P.room_name)
-
-                    if (P.room_name == "medieval_6"):
-                        log.debug("==============SELECTED MEDIEVAL_6 FROM MATCHING")
-
                     break
 
             #path was found, stop

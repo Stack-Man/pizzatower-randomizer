@@ -527,12 +527,18 @@ class BipartiteGraph():
 
         return names
 
-    def check_for_valid_matching(self):
+    def check_for_valid_matching(self, debug = False):
         # Matchings in both directions
         # start with the previous matching before edge was added
         # algorithm will automatically reassign or assign unassigned edges
         # using prev matching as a start works well
         # in edge remove/update we remove/may remove the matching if it is no longer valid
+        if (debug):
+            log.debug("Initial Matching %s of %s:", self.id, len(self.edge_nodes))
+
+            for E, R in self.matching.items():
+                log.debug("%s to %s", E, R)
+
         E_match : dict[PathEdge, str] = self.matching
         R_match : dict[str, PathEdge] = {}
 
@@ -664,6 +670,13 @@ class BipartiteGraph():
             return False
 
         self.matching = E_match
+
+        if (debug):
+            log.debug("Final Matching %s:", self.id)
+
+            for E, R in self.matching.items():
+                log.debug("%s to %s", E, R)
+        
 
         return True
 

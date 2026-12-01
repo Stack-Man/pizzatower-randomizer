@@ -71,10 +71,10 @@ def json_to_rooms(json):
 
         if (room.room_type == RoomType.NORMAL):
             mark_if_double_bookable(room)
-        
+            
         rooms.append(room)
 
-
+    
         
     return rooms
 
@@ -388,8 +388,9 @@ def get_room_type(room):
     
     if (room.has_entrance):
         return RoomType.ENTRANCE
-    
-    if (room.branch_type is not BranchType.NONE):
+
+    #Any of Extras are used as normal rooms
+    if (not room.branch_type in [BranchType.NONE, BranchType.EXTRA_START, BranchType.EXTRA_END, BranchType.EXTRA_ANY]):
         return RoomType.BRANCH
     
     #has 1 path AND that path is to the same door

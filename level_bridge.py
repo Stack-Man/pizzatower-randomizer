@@ -22,22 +22,9 @@ import logging as log
 #with their selected paths and creates a LevelSegment from it
 
 def bridge_twoway(start_rp: BaseRoomPath, end_rp: BaseRoomPath, FG: FlowGraphHandler):
-
-    debug = end_rp.room.has_john
-    
     try:
-        if (debug):
-            log.debug("Begin bridge TW for BE to J")
-        
         traversal = get_traversal(start_rp, end_rp, FG, TraversalType.ANY)
-
-        if (debug):
-            log.debug("Got traversal TW for BE to J")
-
         room_selection = select_rooms_non_empty(traversal, TraversalType.ANY)
-
-        if (debug):
-            log.debug("Got selection TW for BE to J")
 
         return TwowaySegment(start_rp, end_rp, room_selection)
     

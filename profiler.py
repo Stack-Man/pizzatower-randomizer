@@ -11,7 +11,7 @@ def profile_test(func, logging = True):
     profiler = cProfile.Profile()
 
     profiler.enable()
-    func()
+    result = func()
     profiler.disable()
 
     # Sort results by cumulative time spent in each function
@@ -19,4 +19,6 @@ def profile_test(func, logging = True):
     stats.print_stats(15)  # Print top 10 slowest functions
 
     print_perf()
+
+    return result
 

@@ -125,10 +125,10 @@ def get_source_destination_rooms(rooms: list[Room]):
     john = []
     branch = []
 
-    WS = Room("INVALID_WS", [], [], False, False, False, False, False, False, False)
-    WE = Room("INVALID_WE", [], [], False, False, False, False, False, False, False)
-    CS = Room("INVALID_CS", [], [], False, False, False, False, False, False, False)
-    CE = Room("INVALID_CE", [], [], False, False, False, False, False, False, False)
+    WS = Room("", [], [], False, False, False, False, False, False, False)
+    WE = Room("", [], [], False, False, False, False, False, False, False)
+    CS = Room("", [], [], False, False, False, False, False, False, False)
+    CE = Room("", [], [], False, False, False, False, False, False, False)
 
     for room in rooms:
 
@@ -147,6 +147,9 @@ def get_source_destination_rooms(rooms: list[Room]):
                 CS = room
             case RoomType.CTOP_EXIT:
                 CE = room
+            case RoomType.NORMAL:
+                if (room.branch_type != BranchType.NONE):
+                    branch.append(room)
 
     E, EB = branch_from_EJ(entrance)
     J, JB = branch_from_EJ(john)
@@ -168,6 +171,8 @@ def branch_from_EJ(rooms: list[Room]):
 
     return normal, branch
 
+import logging as log
+
 def branch_by_type(rooms: list[Room]):
     branch_any = []
     branch_start = []
@@ -176,8 +181,6 @@ def branch_by_type(rooms: list[Room]):
     extra_any = []
     extra_start = []
     extra_end = []
-
-    print(f"{WARNING}WARNING: IGNORING BRANCH ROOMS OF TYPE MID{RESET}")
 
     for room in rooms: 
 
@@ -200,8 +203,8 @@ def branch_by_type(rooms: list[Room]):
                 extra_start.append(room)
             case BranchType.EXTRA_END:
                 extra_end.append(room)
-            case BranchType.MID:
-                raise NotImplementedError(f"MID is not handled for {room}")
+            case _:
+                log.debug("%s was not a branch type", room)
 
     return branch_any, branch_start, branch_end, extra_any, extra_start, extra_end
 

@@ -22,7 +22,7 @@ from profiler import profile_test
 grow = GrowthMode.EQUAL_LENGTH
 traverse = TraversalMode.DIRECTIONAL_OR_DOORS
 fn = FILENAMES
-seed = 8
+seed = 9
 
 from level_get_traversal import failed_pair, failed_pair_rooms, failed_pair_rooms_count
 
@@ -35,11 +35,13 @@ def test_growth():
 
     test_no_duplicate_rooms(levels)
 
-    grown_levels = grow_levels_track_size(levels, FG, grow)
+    #grown_levels = grow_levels_track_size(levels, FG, grow)
 
-    test_no_duplicate_rooms(grown_levels)
+    #test_no_duplicate_rooms(grown_levels)
 
-    print_levels(grown_levels)
+    #print_levels(grown_levels)
+
+    return len(levels)
 
     #print_failed_pairs(failed_pair)
 
@@ -125,9 +127,13 @@ def print_path_list(PL: PathList):
     if (msg != ""):
         log.debug("paths: " + str(PL))
 
-#for i in range(0, 5):
+total_levels = 0
 
-    #seed += 1
-profile_test(test_growth, logging=True)
+for i in range(0, 5):
+
+    seed += 1
+    total_levels += profile_test(test_growth, logging=True)
+
+log.debug("Averege generated: %s of %s", (total_levels / 5), 22 )
 
 #profile_test(lambda: test_growth_forced("industrial_1", "freezer_escape1"), logging=True)

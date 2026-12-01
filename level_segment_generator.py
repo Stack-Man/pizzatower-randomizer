@@ -45,6 +45,7 @@ def entrance_or_entrance_branch_segments(SD: SourceDestinationHandler, FG: FlowG
 
             #if all segs were yielded, then this pair failed but is not consumed
             #we should add it to failed_pairs
+            log.debug("Failed E to B %s to %s", E_or_EB, B)
             failed_pairs.add((E_or_EB, B))
 
     raise RuntimeError(f"{WARNING}Failed to generate any E or EB segment after entrances{RESET}")
@@ -52,6 +53,11 @@ def entrance_or_entrance_branch_segments(SD: SourceDestinationHandler, FG: FlowG
 def branch_segments(SD: SourceDestinationHandler, FG: FlowGraphHandler, BS: BranchRoomPath):
     #create a BranchSegment with BS and some BE or JB
     for BA_or_BE in SD.branch_ends():
+
+        if BS.room.name == BA_or_BE.name:
+            log.debug("branch_segment tried to connect two rooms of the same name!")
+            raise NotImplementedError("branch_segment tried to connect two rooms of the same name!")
+        
         for seg in bridge_branch_rp_room(BS, BA_or_BE, FG):
             yield seg
 
@@ -121,6 +127,11 @@ def between_branch_segments(SD: SourceDestinationHandler, FG: FlowGraphHandler, 
     #create TwowaySegment with Be and some BS or BA
 
     for BA_or_BS in SD.branch_starts():
+
+        if BE.room.name == BA_or_BS.name:
+            log.debug("between_branch_segments tried to connect two rooms of the same name!")
+            raise NotImplementedError("between_branch_segments tried to connect two rooms of the same name!")
+        
         for seg in bridge_twoway_rp_room(BE, BA_or_BS, FG):
             yield seg
 
@@ -157,6 +168,7 @@ def ej_or_ejb_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, failed
                         pass
 
                     #didn't make any seg with this pair, add to failed pairs
+                    log.debug("Failed E to J %s to %s", E_or_EB, J_or_JB)
                     failed_pairs.add((E_or_EB, J_or_JB))
 
             except RuntimeError:

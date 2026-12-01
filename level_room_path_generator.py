@@ -7,7 +7,7 @@
 #iterate over potential RoomPath candidates for a room type
 
 from json_objects import Room, Path
-from enums import StartExitType, RoomType, PathTime, DoorType, TraversalType, ExceptionType
+from enums import StartExitType, RoomType, PathTime, DoorType, TraversalType, ExceptionType, BranchType
 from pairs import pairs
 from level_objects import BranchRoomPath, RoomPath
 from colors import ERROR, RESET
@@ -31,6 +31,11 @@ def branch_room_path(room: Room, se_type: StartExitType):
             case RoomType.BRANCH:
                 #log_rp(f"   branch_room_path: gen for BRANCH called")
                 return branch_branch_room_path(room, se_type)
+            case RoomType.NORMAL:
+                if (room.branch_type != BranchType.NONE):
+                    return branch_branch_room_path(room, se_type)
+                else:
+                    raise NotImplementedError(f"branch_room_path: not implemented for {room.room_type}")
             case _:
                 raise NotImplementedError(f"branch_room_path: not implemented for {room.room_type}")
     except RuntimeError as e:
@@ -146,8 +151,13 @@ def room_path_cap_TW(room: Room):
             return branch_room_path(room, StartExitType.START) 
         case RoomType.JOHN:
             return any_room_path(room)
+        case RoomType.NORMAL:
+            if (room.branch_type != BranchType.NONE):
+                return branch_room_path(room, StartExitType.START)
+            else:
+                raise ValueError(f"{ERROR}ERROR: room_path() not implemented for normal room {room} of branch type {room.branch_type}{RESET}")
         case _ :
-            raise ValueError(f"{ERROR}ERROR: room_path() not implemented for room of type {room.room_type}{RESET}")
+            raise ValueError(f"{ERROR}ERROR: room_path() not implemented for room {room} of type {room.room_type}{RESET}")
 
 def entrance_room_path(room: Room):
     for P in room.paths:
