@@ -150,7 +150,7 @@ def room_path_cap_TW(room: Room):
             #so branch type is start
             return branch_room_path(room, StartExitType.START) 
         case RoomType.JOHN:
-            return any_room_path(room)
+            return any_john_room_path(room)
         case RoomType.NORMAL:
             if (room.branch_type != BranchType.NONE):
                 return branch_room_path(room, StartExitType.START)
@@ -164,7 +164,7 @@ def entrance_room_path(room: Room):
         if P.start_door.letter == "A" and P.start_door.door_type == DoorType.LEVELDOOR:
             yield RoomPath(room, P)
 
-def any_room_path(room: Room):
+def any_john_room_path(room: Room):
     for P in room.paths:
         yield RoomPath(room, P)
 

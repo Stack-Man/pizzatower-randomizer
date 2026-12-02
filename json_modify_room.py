@@ -3,8 +3,8 @@
 
 #Modify some rooms with special exceptiosn
 
-from json_objects import Room, Door, Path, SelfLoop
-from enums import RoomType, BranchType, PathTime, DoorDir, DoorType, AccessType
+from json_objects import Room, Door, Path, SelfLoop, Powerup
+from enums import RoomType, BranchType, PathTime, DoorDir, DoorType, AccessType, PowerupType
 
 def modify_room(room: Room, name: str):
     match name:
@@ -25,6 +25,7 @@ def minigolf_8(room: Room):
         False, False, False, False, 
         PathTime.BOTH, 
         AccessType.ANY, 
+        powerup = Powerup(PowerupType.NONE, PathTime.BOTH),
         path_time_if_start=PathTime.NOTPIZZATIME, 
         if_notpizzatime_exit_only=False,
         is_loop=False,
@@ -36,7 +37,8 @@ def minigolf_8(room: Room):
         DoorDir.NONE,
         False, False, False, False,
         PathTime.PIZZATIME,
-        AccessType.EXITONLY,
+        AccessType.EXITONLY, 
+        powerup = Powerup(PowerupType.NONE, PathTime.BOTH),
         path_time_if_start=PathTime.PIZZATIME,
         if_notpizzatime_exit_only=True,
         is_loop=False,
@@ -48,7 +50,8 @@ def minigolf_8(room: Room):
         DoorDir.UP,
         False, False, False, False,
         PathTime.PIZZATIME,
-        AccessType.ANY,
+        AccessType.ANY, 
+        powerup = Powerup(PowerupType.NONE, PathTime.BOTH),
         path_time_if_start=PathTime.PIZZATIME,
         if_notpizzatime_exit_only=False,
         is_loop=False,

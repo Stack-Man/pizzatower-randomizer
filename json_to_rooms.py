@@ -89,6 +89,8 @@ def json_to_room(json_room):
     is_forced_branch_end = JSON_FORCED_BRANCH_END in json_room
     is_extra_branch = JSON_EXTRA_BRANCH in json_room
     needs_self_loop = JSON_NEEDS_SELF_LOOP in json_room
+
+    #log.debug("Parsing %s", room_name)
     
     doors = json_to_doors(json_room)
     
@@ -126,10 +128,14 @@ def json_to_doors(json_room):
     return doors
 
 def json_to_door(json_door):
+
+   
     
     letter = json_door.get(DOOR_LETTER)
     j_door_type = json_door.get(DOOR_TYPE)
     j_door_dir = json_door.get(DOOR_DIR)
+
+    #log.debug("Parsing %s", letter)
 
     door_dir = get_dir(j_door_dir)
     door_type = get_door_type(j_door_type)
@@ -202,7 +208,7 @@ def json_to_powerup(json_door):
         return Powerup(PowerupType.NONE, PathTime.BOTH)
     else:
 
-        powerup_name = json_door.get(JSON_POWERUP_TYPE, "")
+        powerup_name = powerup_block.get(JSON_POWERUP_TYPE, "")
         powerup_type = PowerupType.NONE
 
         if (powerup_name == JSON_SATAN):
@@ -210,15 +216,17 @@ def json_to_powerup(json_door):
         elif (powerup_name == JSON_GUSTAVO):
             powerup_type = PowerupType.GUSTAVO
         elif (powerup_name == JSON_SHOTGUN):
-                    powerup_type = PowerupType.SHOTGUN
+            powerup_type = PowerupType.SHOTGUN
         elif (powerup_name == JSON_ROCKET):
-                    powerup_type = PowerupType.ROCKET
+            powerup_type = PowerupType.ROCKET
         elif (powerup_name == JSON_GHOSTKING):
-                    powerup_type = PowerupType.GHOSTKING
+            powerup_type = PowerupType.GHOSTKING
         elif (powerup_name == JSON_GHOSTKING_BALL):
-                    powerup_type = PowerupType.GHOSTKING_BALL
+            powerup_type = PowerupType.GHOSTKING_BALL
+        elif (powerup_name == JSON_BARREL):
+            powerup_type = PowerupType.BARREL
         else:
-            raise NotImplementedError(f"Powerup not implemented for type {powerup_type}")
+            raise NotImplementedError(f"Powerup not implemented for type {powerup_type} from {powerup_name}")
 
         powerup_time = PathTime.BOTH
 

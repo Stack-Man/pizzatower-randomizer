@@ -215,7 +215,7 @@ def random_room_pair(segment: TwowaySegment | BranchSegment, failed_pairs: set[t
 
 def random_room_pair_twoway(segment: TwowaySegment, failed_pairs: set[tuple[BaseRoomPath, BaseRoomPath]]):
 
-    rooms = [segment.start_room]
+    rooms : list[BaseRoomPath] = [segment.start_room]
     rooms.extend(segment.between_rooms.rooms)
     rooms.append(segment.end_room)
 
@@ -224,12 +224,12 @@ def random_room_pair_twoway(segment: TwowaySegment, failed_pairs: set[tuple[Base
 
 def random_room_pair_branch(segment: BranchSegment, failed_pairs: set[tuple[BaseRoomPath, BaseRoomPath]]):
     #PT is end > between > start
-    rooms_PT = [segment.end_room]
+    rooms_PT : list[BaseRoomPath] = [segment.end_room]
     rooms_PT.extend(segment.pt_between_rooms.rooms)
     rooms_PT.append(segment.start_room)
 
     #NPT is start > between > end
-    rooms_NPT = [segment.start_room]
+    rooms_NPT : list[BaseRoomPath] = [segment.start_room]
     rooms_NPT.extend(segment.npt_between_rooms.rooms)
     rooms_NPT.append(segment.end_room)
 

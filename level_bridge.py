@@ -21,7 +21,7 @@ import logging as log
 #Main Bridge functions that take a Source and Destination 
 #with their selected paths and creates a LevelSegment from it
 
-def bridge_twoway(start_rp: BaseRoomPath, end_rp: BaseRoomPath, FG: FlowGraphHandler):
+def bridge_twoway(start_rp: RoomPath | BranchRoomPath, end_rp: RoomPath | BranchRoomPath, FG: FlowGraphHandler):
     try:
         traversal = get_traversal(start_rp, end_rp, FG, TraversalType.ANY)
         room_selection = select_rooms_non_empty(traversal, TraversalType.ANY)
@@ -133,7 +133,7 @@ def bridge_twoway_from_entrance(start_room: Room, end_room: Room, FG: FlowGraphH
                 pass
 
 #make bridges from start room with already selected paths
-def bridge_twoway_rp_room(start_rp: BaseRoomPath, end_room: Room, FG: FlowGraphHandler):
+def bridge_twoway_rp_room(start_rp: BranchRoomPath, end_room: Room, FG: FlowGraphHandler):
 
     for end_rp in room_path_cap_TW(end_room):
 

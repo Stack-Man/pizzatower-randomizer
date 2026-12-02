@@ -88,3 +88,4 @@ class PowerupType(Enum):
     ROCKET = "ROCKET"
     GHOSTKING = "GHOSTKING"
     GHOSTKING_BALL = "GHOSTKING BALL"
+    BARREL = "BARREL"

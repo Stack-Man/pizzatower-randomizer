@@ -46,7 +46,7 @@ class RoomSelection():
         return len(self.rooms)
 
 class LevelSegment():
-    def __init__(self, start_room: BaseRoomPath, end_room: BaseRoomPath):
+    def __init__(self, start_room: RoomPath | BranchRoomPath, end_room: RoomPath | BranchRoomPath):
         self.start_room = start_room
         self.end_room = end_room
         self.is_john = end_room.room.room_type == RoomType.JOHN
@@ -59,12 +59,39 @@ class LevelSegment():
         return 2
 
 class TwowaySegment(LevelSegment):
-    def __init__(self, start_room: BaseRoomPath, end_room: BaseRoomPath, between_rooms: RoomSelection):
+    def __init__(self, start_room: RoomPath | BranchRoomPath, end_room: RoomPath | BranchRoomPath, between_rooms: RoomSelection):
         super().__init__(start_room, end_room)
         self.between_rooms = between_rooms
         self.has_loop_path : bool = False
-        self.loop_path : Any = None
-        self.loop_room: Any = None
+        self.loop_path : RoomSelection = RoomSelection([])
+        self.loop_room: None | SelfLoopRoomPath = None
+
+    def rooms(self):
+        yield self.yield_room_path(self.start_room)
+
+        for r in self.between_rooms.rooms:
+            yield r.room, r.path
+
+        yield self.yield_room_path(self.end_room)
+
+    def yield_room_path(self, room_path: RoomPath | BranchRoomPath):
+        if (type(room_path) == RoomPath):
+            return room_path.room, room_path.path
+        elif (type(room_path) == BranchRoomPath):
+            return room_path.room, room_path.npt
+
+    def loop_rooms(self):
+
+        if (not self.has_loop_path):
+            return
+
+        if (type(self.loop_room) == SelfLoopRoomPath):
+            yield self.loop_room.room, self.loop_room.start
+
+            for r in self.loop_path.rooms:
+                yield r.room, r.path
+
+            yield self.loop_room.room, self.loop_room.end
 
     def btw_rooms(self):
     
@@ -97,7 +124,7 @@ class TwowaySegment(LevelSegment):
         elif(type(self.end_room) == RoomPath):
             msg += " " + str(self.end_room.path)
 
-        if (self.has_loop_path):
+        if (self.has_loop_path and type(self.loop_room) == SelfLoopRoomPath):
             msg += f"\n     LOOP PATH: {self.loop_room.room} {self.loop_room.start.exit_door} > "
             msg += str(self.loop_path) + f"{self.loop_room.room} {self.loop_room.end.start_door}"
 
@@ -107,10 +134,36 @@ class TwowaySegment(LevelSegment):
         return 2 + len(self.between_rooms)
 
 class BranchSegment(LevelSegment):
-    def __init__(self, start_room: BaseRoomPath, end_room: BaseRoomPath, pt_between_rooms: RoomSelection, npt_between_rooms: RoomSelection):
+    def __init__(self, start_room: BranchRoomPath, end_room: BranchRoomPath, pt_between_rooms: RoomSelection, npt_between_rooms: RoomSelection):
         super().__init__(start_room, end_room)
         self.pt_between_rooms = pt_between_rooms
         self.npt_between_rooms = npt_between_rooms
+
+    def npt_rooms(self):
+
+        yield self.yield_room_path(self.start_room, False)
+
+        for r in self.npt_between_rooms.rooms:
+            yield r.room, r.path
+
+        yield self.yield_room_path(self.end_room, False)
+
+    def pt_rooms(self):
+        yield self.yield_room_path(self.end_room, True) 
+
+        for r in self.pt_between_rooms.rooms:
+            yield r.room, r.path
+
+        yield self.yield_room_path(self.start_room, True)
+
+    def yield_room_path(self, room_path: RoomPath | BranchRoomPath, is_pt):
+        if (type(room_path) == RoomPath):
+            raise NotImplementedError(f"Tried to yield BranchSegment start/end {room_path.room} as RoomPath when it should be BranchRoomPath")
+        elif (type(room_path) == BranchRoomPath):
+            if (is_pt):
+                return room_path.room, room_path.pt
+            else:
+                return room_path.room, room_path.npt
 
     def btw_rooms(self):
 

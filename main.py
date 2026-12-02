@@ -1,6 +1,8 @@
 #Author: Stack Man
 #Date: 11/9/2026
 
+VERSION = "1.0"
+
 #Run the program
 
 #TODO:  sections of badland_5 and industrial_2 are separate rooms, forest_G5, kidsparty_floor4_3
@@ -48,7 +50,7 @@ gmode_EQUAL_LENGTH = "      EQUAL_LENGTH: Shortest level/segment is grown first.
 
 gmode_help = gmode_desc + "\n" + gmode_EQUAL_GROWTH + "\n" + gmode_EQUAL_LENGTH
 
-desc = "Generate a randomizer seed."
+desc = "Generate a randomizer seed." + " V " + VERSION + " " + "Created By Stack Man."
 
 
 def init_parser():
@@ -82,7 +84,7 @@ def main():
 
         print_levels(levels)
 
-        output_levels(levels)
+        output_levels(levels, t_mode, g_mode, seed, VERSION)
 
     except Exception as e:
         log.exception(e)

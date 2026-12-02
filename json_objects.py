@@ -10,6 +10,12 @@ class Powerup():
         self.powerup_type = powerup_type
         self.time = time
 
+    def to_json(self):
+        return {
+            "powerup_type": self.powerup_type.name,
+            "time": self.time.name if hasattr(self.time, "name") else self.time
+        }
+
 """A door is an entrance or exit in a room.
     String  letter              : Game letter associated with this door. ROCKET or TAXI for those doors.
     Enum    door_type           : Transition type of this door (VERTICAL, HORIZONTAL, DOOR, BOX, SECRET, ROCKET, TAXI, NONE)
