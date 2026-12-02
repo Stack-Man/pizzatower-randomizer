@@ -39,14 +39,15 @@ class OutputJSON():
 
     def to_dict(self):
         return {
+            "version": self.version,
+            "seed": self.seed,
+            "t_mode": self.t_mode.name,
+            "g_mode": self.g_mode.name,
             "levels": {
                 name: level.to_dict()
                 for name, level in self.levels.items()
             },
-            "t_mode": self.t_mode.name,
-            "g_mode": self.g_mode.name,
-            "seed": self.seed,
-            "version": self.version
+           
         }
 
 

@@ -5,23 +5,14 @@ VERSION = "1.0"
 
 #Run the program
 
-#TODO:  sections of badland_5 and industrial_2 are separate rooms, forest_G5, kidsparty_floor4_3
-#badland_5 already split into badland_5 badland_5_2 and badland_5_3 
-#industrial 2 split into industrial_2 and industrial_2_2
-#forest_G5 and forest_G5_2
-#kidsparty_floor4_3 and kidsparty_floor4_3_2
-
-#handle this during game logic
-
 #TODO: special handling for using taxi rooms as branches
 
-#TODO: 
 
 #TODO: self loop for freezer_9, forest_G1, need special handling for specifically identifying the one specific TW path that can work
 
 #TODO: Self key loop for ruins_1, crust cove, medieval_6, fast food saloon
 
-#TODO: saloon_5 has a separate path for PT from the same room and a loop door for a topping
+#TODO: saloon_5 has a separate path for PT from the same room and a loop door for a topping/key
 
 #TODO: collect data on most commonly failed path connections during generation
 #to get an idea of what type of edges are most valuable and we should avoid using
@@ -36,17 +27,17 @@ from level_generate import generate_levels
 from json_output import output_levels
 
 tmode_desc = "How rooms connect to each other."
-tmode_PERFECT = "      PERFECT: Exact match only. (Least successful)."
-tmode_DIRECTIONAL = "      DIRECTIONAL: Directions must match."
-tmode_DIRECTIONAL_OR_DOORS = "      DIRECTIONAL_OR_DOORS: Directions must match or be a door."
-tmode_NO_TURNAROUNDS = "      NO_TURNAROUNDS: Directions cannot flip you around. (Default)"
-tmode_NO_RESTRICTIONS = "      NO_RESTRICTIONS: No restrictions. (Most successful)."
+tmode_PERFECT = "      P, PERFECT: Exact match only. (Least successful)."
+tmode_DIRECTIONAL = "      D, DIRECTIONAL: Directions must match."
+tmode_DIRECTIONAL_OR_DOORS = "      DD, DIRECTIONAL_OR_DOORS: Directions must match or be a door."
+tmode_NO_TURNAROUNDS = "      NT, NO_TURNAROUNDS: Directions cannot flip you around. (Default)"
+tmode_NO_RESTRICTIONS = "      NR, NO_RESTRICTIONS: No restrictions. (Most successful)."
 
 tmode_help = tmode_desc + "\n" + tmode_PERFECT + "\n" + tmode_DIRECTIONAL + "\n" + tmode_DIRECTIONAL_OR_DOORS + "\n" + tmode_NO_TURNAROUNDS + "\n" + tmode_NO_RESTRICTIONS
 
 gmode_desc = "How level growth is priotizied."
-gmode_EQUAL_GROWTH = "      EQUAL_GROWTH: Every level/segment is grown once before repeating."
-gmode_EQUAL_LENGTH = "      EQUAL_LENGTH: Shortest level/segment is grown first. (Default)"
+gmode_EQUAL_GROWTH = "      EG, EQUAL_GROWTH: Every level/segment is grown once before repeating."
+gmode_EQUAL_LENGTH = "      EL, EQUAL_LENGTH: Shortest level/segment is grown first. (Default)"
 
 gmode_help = gmode_desc + "\n" + gmode_EQUAL_GROWTH + "\n" + gmode_EQUAL_LENGTH
 
@@ -97,15 +88,15 @@ def clean(arg: str):
 def get_t_mode(arg: str):
 
     match clean(arg):
-        case "perfect":
+        case "perfect" | "p":
             return TraversalMode.PERFECT
-        case "directional":
+        case "directional" | "d":
             return TraversalMode.DIRECTIONAL
-        case "directional_or_doors" | "directionalordoors":
+        case "directional_or_doors" | "directionalordoors" | "dd":
             return TraversalMode.DIRECTIONAL_OR_DOORS
-        case "no_turnarounds" | "noturnarounds":
+        case "no_turnarounds" | "noturnarounds" | "nt":
             return TraversalMode.NO_TURNAROUNDS
-        case "no_restrictions" | "norestrictions":
+        case "no_restrictions" | "norestrictions" | "nr":
             return TraversalMode.NO_RESTRICTIONS
         case _:
             log.warning("Traversal Mode %s is invalid! Defaulting to NO_TURNAROUNDS", arg)
@@ -114,9 +105,9 @@ def get_t_mode(arg: str):
 def get_g_mode(arg: str):
 
     match clean(arg):
-        case "equal_growth" | "equalgrowth" :
+        case "equal_growth" | "equalgrowth" | "eg":
             return GrowthMode.EQUAL_GROWTH
-        case "equal_length" | "equallength" :
+        case "equal_length" | "equallength" | "el":
             return GrowthMode.EQUAL_LENGTH
         case _:
             log.warning("Growth Mode %s is invalid! Defaulting to EQUAL_LENGTH", arg)
