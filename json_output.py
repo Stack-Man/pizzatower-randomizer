@@ -181,13 +181,14 @@ class RoomJSON():
 
         name = room.name
 
-        #sections of badland_5, industrial_2, forest_G5, kidsparty_floor4_3 
+        #sections of badland_5, industrial_2, forest_G5, kidsparty_floor4_3, ruin_11
         #are treated as separate rooms during generation but need to be
         #renamed during output
         #badland_5 badland_5_2 and badland_5_3 
         #industrial_2 and industrial_2_2
         #forest_G5 and forest_G5_2
         #kidsparty_floor4_3 and kidsparty_floor4_3_2
+        #ruin_11 and ruin_11_2
         match name:
             case "badland_5_2" | "badland_5_3":
                 name = "badland_5"
@@ -197,6 +198,9 @@ class RoomJSON():
                 name = "forest_G5"
             case "kidsparty_floor4_3_2":
                 name = "kidsparty_floor4_3"
+            case "ruin_11_2":
+                name = "ruin_11"
+
 
         room.name = name
 

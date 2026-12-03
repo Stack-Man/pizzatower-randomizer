@@ -146,6 +146,18 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
             segments, new_SD = generate_level_recursive_start(SD, FG, failed_pairs)
             SD = new_SD
 
+            #only ever generate 1 tutorial, never both
+            if (segments[0].start_room.room.name == "tower_tutorial1"):
+                for E in SD.EB:
+                    if (E.name == "tower_tutorial1N"):
+                        SD.EB.remove(E)
+                        break
+            elif (segments[0].start_room.room.name == "tower_tutorial1N"):
+                for E in SD.EB:
+                    if (E.name == "tower_tutorial1N"):
+                        SD.EB.remove(E)
+                        break
+
             level = Level(segments=segments)
             log.info("Generated Level %s", segments[0].start_room.room.name)
             levels.append(level)

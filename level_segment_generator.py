@@ -71,7 +71,7 @@ def john_branch_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, BS_o
         
     raise RuntimeError(f"Failed to generate John Branch segment from {BS_or_EB.room} after JBs")
 
-def john_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, BE_or_E: BranchRoomPath):
+def john_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, BE_or_E: RoomPath | BranchRoomPath):
     #create TwowaySegment with BE or E and some J
     for J in SD.just_johns():
         if (J.needs_self_loop): #special case for minigolf_8
@@ -82,7 +82,7 @@ def john_segment(SD: SourceDestinationHandler, FG: FlowGraphHandler, BE_or_E: Br
 
     raise RuntimeError(f"Failed to generate any John segment from {BE_or_E.room}")
 
-def john_segment_with_loop_rp(FG: FlowGraphHandler, BE_or_E: BranchRoomPath, J: Room):
+def john_segment_with_loop_rp(FG: FlowGraphHandler, BE_or_E: RoomPath | BranchRoomPath, J: Room):
     for seg in bridge_twoway_rp_room(BE_or_E, J, FG):
         try:
             return john_segment_with_loop(seg, BE_or_E.room, J, FG)

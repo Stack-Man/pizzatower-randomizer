@@ -133,7 +133,7 @@ def bridge_twoway_from_entrance(start_room: Room, end_room: Room, FG: FlowGraphH
                 pass
 
 #make bridges from start room with already selected paths
-def bridge_twoway_rp_room(start_rp: BranchRoomPath, end_room: Room, FG: FlowGraphHandler):
+def bridge_twoway_rp_room(start_rp: RoomPath | BranchRoomPath, end_room: Room, FG: FlowGraphHandler):
 
     for end_rp in room_path_cap_TW(end_room):
 

@@ -55,9 +55,6 @@ class LevelSegment():
         msg = "Seg = S: " + str(self.start_room) + " > D: " + str(self.end_room)
         return msg
 
-    def __len__(self):
-        return 2
-
 class TwowaySegment(LevelSegment):
     def __init__(self, start_room: RoomPath | BranchRoomPath, end_room: RoomPath | BranchRoomPath, between_rooms: RoomSelection):
         super().__init__(start_room, end_room)
