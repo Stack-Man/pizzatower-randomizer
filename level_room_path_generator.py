@@ -161,7 +161,7 @@ def room_path_cap_TW(room: Room):
 
 def entrance_room_path(room: Room):
     for P in room.paths:
-        if P.start_door.letter == "A" and P.start_door.door_type == DoorType.LEVELDOOR:
+        if P.start_door.letter == "A" and P.start_door.door_type == DoorType.LEVELDOOR and P.start_door.start_path_time == PathTime.BOTH:
             yield RoomPath(room, P)
 
 def any_john_room_path(room: Room):
