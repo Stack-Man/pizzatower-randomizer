@@ -12,8 +12,8 @@ class Powerup():
 
     def to_json(self):
         return {
-            "powerup_type": self.powerup_type.name,
-            "time": self.time.name if hasattr(self.time, "name") else self.time
+            "poweruptype": self.powerup_type.name,
+            "poweruptime": self.time.name if hasattr(self.time, "name") else self.time
         }
 
 """A door is an entrance or exit in a room.

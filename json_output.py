@@ -98,7 +98,7 @@ class LevelJSON():
             elif (is_NPT):
                 R_JSON = RoomJSON(R, None, P.exit_door)
             else: #TW, exit is NPT target and start is PT target
-                R_JSON = RoomJSON(R, P.exit_door, P.start_door)
+                R_JSON = RoomJSON(R, P.start_door, P.exit_door)
 
             self.rooms[R.name]  = R_JSON
 
@@ -118,6 +118,7 @@ class LevelJSON():
             #however, a TW segment may have initialized the NPT version already
             #so just pass if that is the case (R exists and is_NPT)
             elif (is_NPT):
+                R_JSON.target_door_NPT = P.exit_door
                 pass
 
             elif (is_loop):
