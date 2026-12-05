@@ -518,10 +518,16 @@ class BipartiteGraph():
             #assignment and all edges are
             #added to the BG as long as they have
             #at least 1 DB path
+
+            #exclude paths that are exceptions
+            #because those are ONLY for branch paths
+
             for P in PL.DB:
-                names.add(P.room_name)
+                if (P.exception_type == ExceptionType.NONE):
+                    names.add(P.room_name)
             for P in PL.NDB:
-                names.add(P.room_name)
+                if (P.exception_type == ExceptionType.NONE):
+                    names.add(P.room_name)
 
         return names
 

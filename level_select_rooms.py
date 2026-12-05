@@ -6,7 +6,7 @@
 from json_objects import Path
 from graph_objects import EdgeTraversal, PathEdge, TransitionEdge, PathList
 from level_objects import RoomSelection, RoomPath
-from enums import TraversalType, PathTime
+from enums import TraversalType, PathTime, ExceptionType
 
 import logging as log
 
@@ -46,7 +46,9 @@ def select_rooms_non_empty(traversal: EdgeTraversal, traversal_type: TraversalTy
 
             for path in get_path_from_path_lists_non_empty(edge.get_path_lists(traversal_type)):
 
-                if (path.room_name not in used_rooms):
+                #path of unused room
+                #and not an exception path (those are only used for branches)
+                if (path.room_name not in used_rooms and path.exception_type == ExceptionType.NONE):
                     #track used room names since
                     #we don't clean immediately
                     used_rooms.append(path.room_name)
