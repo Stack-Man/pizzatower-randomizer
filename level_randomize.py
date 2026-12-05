@@ -3,6 +3,7 @@
 
 #Re-order SD and Traversal lists in SD and FG
 
+from json_objects import Room
 from json_source_destination import SourceDestinationHandler
 from graph_create import FlowGraphHandler
 from graph_objects import DoorNode, CombinedDoorNode
@@ -15,6 +16,11 @@ def set_seed(seed: int):
     log.debug("Set seed as %s", seed)
     
     random.seed(seed)
+
+def randomize_room_paths(rooms: list[Room]):
+    for room in rooms:
+        random.shuffle(room.paths)
+    
 
 def randomize_SD_FG(SD: SourceDestinationHandler, FG: FlowGraphHandler):
     randomize_SD(SD) #randomize order of SD lists

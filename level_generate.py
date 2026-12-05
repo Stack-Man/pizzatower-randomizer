@@ -8,7 +8,7 @@ from graph_flow import flow
 from level_generate_recursive import generate_levels_recursive_all
 from graph_collapse import collapse_all_nodes_and_edges
 from level_grow import grow_levels
-from level_randomize import randomize_SD_FG, set_seed
+from level_randomize import randomize_SD_FG, set_seed, randomize_room_paths
 
 from settings import TraversalMode, GrowthMode
 
@@ -17,6 +17,9 @@ import logging as log
 def get_SD_FG(fn: list[str], traversal_mode : TraversalMode):
 
     all_rooms = parse_json_to_rooms_all(fn)
+
+    #reoder room paths to eliminate path choice bias in room path generator
+    randomize_room_paths(all_rooms)
 
     log.info("Parsed JSON")
 
