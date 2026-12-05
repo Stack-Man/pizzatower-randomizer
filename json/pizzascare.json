@@ -79,8 +79,7 @@
                     "type": "horizontal",
                     "dir": "left",
                     "powerup": {
-                        "type" : "ghostking ball",
-						"pizzatime" : true
+                        "type" : "ghostking ball"
 				    }
                 },
                 {
