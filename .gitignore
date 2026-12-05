@@ -9,3 +9,6 @@ __pycache__/
 *.json
 
 !json/*.json
+
+*.zip
+*.exe

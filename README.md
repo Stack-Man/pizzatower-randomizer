@@ -4,13 +4,13 @@ Load seeds using https://github.com/Stack-Man/pizzatower-randomizer-loader
 
 Generate a randomizer seed. V 1.0 Created By Stack Man.
 
-You need python 3.1 or later to run.
+You need python 3.1 or later to run if you don't use the onefile exe version
 
 
 1. windows search for command prompt
-2. Copy the directory of main.py, for example, `C:\Users\username\Desktop\pizzatower-randomizer`
+2. Copy the directory of the main.py/RandomizerGenerator.exe, for example, `C:\Users\username\Desktop\pizzatower-randomizer`
 3. use the command `cd` followed by the path, `C:\Users\username\Desktop\pizzatower-randomizer`
-4. run the command `python main.py [flags]`
+4. run the command `python main.py [flags]` or for exe, `.\RandomizerGenerator.exe [flags]` 
 
 example `python main.py -t P -s 22`
 
