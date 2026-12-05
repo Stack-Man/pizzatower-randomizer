@@ -415,7 +415,11 @@
                     "type": "vertical",
                     "dir": "down",
                     "exitonly": true,
-                    "ratblocked": true
+                    "ratblocked": true,
+                    "powerup" :
+					{
+						"type": "shotgun"
+					}
                 }
             ]
         },
