@@ -137,7 +137,8 @@
                             "type" : "horizontal",
                             "dir" : "right",
                             "loop" : true,
-                            "extrabranch": true
+                            "extrabranch": true,
+                            "notpizzatime" : true
                         }
                     ]
                 },

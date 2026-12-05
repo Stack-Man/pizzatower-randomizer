@@ -52,3 +52,4 @@ TODO:
 4. exclude loop doors flag
 5. GEN: trickytreat_? the tall one tries to go down past a oneway (its a branch room)
 6. GEN: badland_? tries to go backwards past a tnt with no firemouth (also an optional branch)
+7. GEN: pizzascape also tries to treat 
