@@ -49,3 +49,4 @@ TODO:
 1. option to treat some E/J as EB/JB
 2. key loop logic
 3. self loop logic
+4. exclude loop doors flag

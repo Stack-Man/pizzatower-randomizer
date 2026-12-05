@@ -470,6 +470,7 @@
 				{
 					"letter" : "D",
 					"type" : "door",
+					"exitonly" : true,
 					"powerup" :
 					{
 						"type" : "gustavo"

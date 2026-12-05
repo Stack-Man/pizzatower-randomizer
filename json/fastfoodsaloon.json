@@ -1,5 +1,5 @@
 {
-	"version" : "0.5",
+	"version" : "0.6",
 	"rooms" :
 	[
 		{
@@ -125,7 +125,9 @@
 					"type" : "door",
 					"gerome" : true,
 					"loop" : true,
-					"branch" : true
+					"branch" : true,
+					"exitonly" : true,
+					"ratblocked" : true
 				}
 			]
 		},
