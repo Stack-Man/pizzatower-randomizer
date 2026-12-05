@@ -4,24 +4,43 @@ Load seeds using https://github.com/Stack-Man/pizzatower-randomizer-loader
 
 Generate a randomizer seed. V 1.0 Created By Stack Man.
 
-usage `python main.py [flags]`
+You need python 3.1 or later to run.
+
+
+1. windows search for command prompt
+2. Copy the directory of main.py, for example, `C:\Users\username\Desktop\pizzatower-randomizer`
+3. use the command `cd` followed by the path, `C:\Users\username\Desktop\pizzatower-randomizer`
+4. run the command `python main.py [flags]`
 
 example `python main.py -t P -s 22`
 
 options:
   -h, --help            show this help message and exit
+  
   -s, --seed SEED       Randomization Seed. Blank is random seed.
+  
   -t, --traverse_mode TRAVERSE_MODE
+  
                         How rooms connect to each other.
+                        
                               P, PERFECT: Exact match only. (Least successful).
+                              
                               D, DIRECTIONAL: Directions must match.
+                              
                               DD, DIRECTIONAL_OR_DOORS: Directions must match or be a door.
+                              
                               NT, NO_TURNAROUNDS: Directions cannot flip you around. (Default)
+                              
                               NR, NO_RESTRICTIONS: No restrictions. (Most successful).
+                              
   -g, --growth_mode GROWTH_MODE
+  
                         How level growth is priotizied.
+                        
                               EG, EQUAL_GROWTH: Every level/segment is grown once before repeating.
+                              
                               EL, EQUAL_LENGTH: Shortest level/segment is grown first. (Default)
+                              
   -v, --verbose         Enable verbose output
 
 
