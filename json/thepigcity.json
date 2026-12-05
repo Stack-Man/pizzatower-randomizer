@@ -341,12 +341,6 @@
             "loop": true,
             "doors": [
                 {
-                    "letter": "F",
-                    "type": "door",
-                    "gerome": true,
-                    "loop": true
-                },
-                {
                     "letter": "B",
                     "type": "door",
                     "powerup": {
