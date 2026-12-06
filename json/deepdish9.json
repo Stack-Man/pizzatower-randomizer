@@ -1,5 +1,5 @@
 {
-	"version" : "0.6",
+	"version" : "0.7",
     "rooms":[
         {
             "title" : "space_1",
@@ -11,6 +11,8 @@
                     "letter" : "E",
                     "type": "horizontal",
                     "dir": "left",
+                    "exitonly": true,
+                    "ratblocked": true,
                     "loop": true
                 },
                 {
