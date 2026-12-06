@@ -180,6 +180,8 @@ def json_to_door(json_door):
         exception_type = ExceptionType.BADLANDS_5A_B
     elif (DOOR_TRICKYTREAT_6_EXCEPTION in json_door):
         exception_type = ExceptionType.TRICKYTREAT_6_A
+    elif (DOOR_CHATEAU_5_EXCEPTION in json_door):
+        exception_type = ExceptionType.CHATEAU_5_C
 
     powerup = json_to_powerup(json_door)
 
@@ -274,7 +276,7 @@ def doors_to_paths(doors, is_john_room):
 def doors_to_path(start_door, exit_door, is_john_room):
 
     #add exception for chateau_5's branch door, must be exit only for NPT but start for PT
-    chateau_5_exception = (start_door.access_type == AccessType.EXITONLY and start_door.initially_blocked and start_door.branch and exit_door.exit_path_time is not PathTime.NOTPIZZATIME)
+    chateau_5_exception = start_door.exception_type == ExceptionType.CHATEAU_5_C and exit_door.exit_path_time is not PathTime.NOTPIZZATIME
 
     #badland_5a B exit is start only but gets used as a PT path for branches
     badland_5a_exception = exit_door.exception_type == ExceptionType.BADLANDS_5A_B
@@ -292,6 +294,7 @@ def doors_to_path(start_door, exit_door, is_john_room):
         return trickytreat_6_path
 
     #start is exitonly or exit is startonly
+    #except chateau_5 which allows exitonly for NPT and startonly for PT
     if not chateau_5_exception and (start_door.access_type == AccessType.EXITONLY or exit_door.access_type == AccessType.STARTONLY):
         return None
 

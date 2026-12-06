@@ -1,5 +1,5 @@
 {
-	"version" : "0.6",
+	"version" : "0.7",
     "rooms":[
         {
             "title": "chateau_1",
@@ -163,6 +163,7 @@
                 {
                     "letter" : "C",
                     "type": "door",
+                    "chateau_5_exception": true,
                     "exitonly" : true,
                     "ratblocked": true,
 					"branch" : true,

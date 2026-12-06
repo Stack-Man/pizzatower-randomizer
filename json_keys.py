@@ -25,6 +25,7 @@ DOOR_LOOP = "loop"
 
 DOOR_BADLANDS_5A_EXCEPTION = "badlands_5a_exception"
 DOOR_TRICKYTREAT_6_EXCEPTION = "trickytreat_6_exception"
+DOOR_CHATEAU_5_EXCEPTION = "chateau_5_exception"
 
 DOOR_DIR = "dir"
 

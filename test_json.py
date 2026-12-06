@@ -23,11 +23,10 @@ def test_parse_all():
     for room in all_rooms:
         room : Room
 
-        if (room.name == "ruin_1"):
+        if (room.name == "chateau_5"):
 
-            for RP in entrance_room_path(room):
-                log.debug("RP: %s", str(RP.path))
+            for path in room.paths:
+                path.print_stats_extended()
 
-                RP.path.print_stats_extended()
             
 profile_test(test_parse_all)

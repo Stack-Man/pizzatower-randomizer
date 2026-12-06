@@ -79,6 +79,7 @@ class ExceptionType(Enum):
     NONE = 0
     BADLANDS_5A_B = 1
     TRICKYTREAT_6_A = 2
+    CHATEAU_5_C = 3
 
 class PowerupType(Enum):
     NONE = "NONE"
