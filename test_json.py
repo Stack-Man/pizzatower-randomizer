@@ -23,7 +23,7 @@ def test_parse_all():
     for room in all_rooms:
         room : Room
 
-        if (room.name == "chateau_5"):
+        if (room.name == "minigolf_4"):
 
             for path in room.paths:
                 path.print_stats_extended()
