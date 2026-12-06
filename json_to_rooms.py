@@ -25,9 +25,9 @@ def json_to_rooms(json):
             continue
         elif (room.name == "forest_G1"):
             log.warning("%sforest_G1 is being skipped! needs self loop handling in select_rooms.py%s", WARNING, RESET)
-        elif (room.name == "industrial_2" or room.name == "industrial_2_2"):
-            log.warning("%sindustrial_2 is being skipped! needs obj_cullsystem logic in rando loader code%s", WARNING, RESET)
-            continue
+        #elif (room.name == "industrial_2" or room.name == "industrial_2_2"):
+            #log.warning("%sindustrial_2 is being skipped! needs obj_cullsystem logic in rando loader code%s", WARNING, RESET)
+            #continue
         elif (room.name == "minigolf_8"):
             minigolf_8 = modify_room(room, "minigolf_8")
             rooms.append(minigolf_8)
