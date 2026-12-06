@@ -1,5 +1,5 @@
 {
-	"version" : "0.5",
+	"version" : "0.6",
 	"rooms" :
 	[
 		{
@@ -35,6 +35,7 @@
 					"type" : "horizontal",
 					"dir" : "left",
 					"loop" : true,
+					"pizzatime" : true,
 					"exitonly" : true,
 					"ratblocked" : true,
 					"powerup" :

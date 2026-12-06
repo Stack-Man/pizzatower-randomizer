@@ -1,7 +1,7 @@
 #Author: Stack Man
 #Date: 11/9/2026
 
-VERSION = "1.0"
+VERSION = "1.3"
 
 #Run the program
 
