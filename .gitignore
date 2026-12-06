@@ -10,5 +10,10 @@ __pycache__/
 
 !json/*.json
 
+#build files
 *.zip
 *.exe
+
+build/*
+dist/*
+*.spec
