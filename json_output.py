@@ -189,17 +189,21 @@ class RoomJSON():
         #forest_G5 and forest_G5_2
         #kidsparty_floor4_3 and kidsparty_floor4_3_2
         #ruin_11 and ruin_11_2
-        match name:
-            case "badland_5_2" | "badland_5_3":
-                name = "badland_5"
-            case "industrial_2_2":
-                name = "industrial_2"
-            case "forest_G5_2":
-                name = "forest_G5"
-            case "kidsparty_floor4_3_2":
-                name = "kidsparty_floor4_3"
-            case "ruin_11_2":
-                name = "ruin_11"
+
+        #DONT override name here. keep unique name to avoid conflict when two rooms
+        #are used in the same level.
+        #logic is handled loader-side
+        #match name:
+            #case "badland_5_2" | "badland_5_3":
+                #name = "badland_5"
+            #case "industrial_2_2":
+                #name = "industrial_2"
+            #case "forest_G5_2":
+                #name = "forest_G5"
+            #case "kidsparty_floor4_3_2":
+                #name = "kidsparty_floor4_3"
+            #case "ruin_11_2":
+                #name = "ruin_11"
 
 
         room.name = name
