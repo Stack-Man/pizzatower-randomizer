@@ -84,11 +84,11 @@ def main():
 
         #Default: 1
         #TODO: Implement
-        target_branches = args.target_branches
+        #target_branches = args.target_branches
 
         #Default: On
         #TODO: Implement
-        allow_loop_doors = args.allow_loop_doors
+        #allow_loop_doors = args.allow_loop_doors
 
         log.info("Generating Levels. %s, %s, %s", t_mode, g_mode, seed)
 
