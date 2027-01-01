@@ -4,6 +4,9 @@
 from enums import RoomType
 from json_objects import Room, Path, Door
 from typing import Any
+from graph_create import FlowGraphHandler
+
+
 
 class BaseRoomPath():
     def __init__(self, room: Room):
@@ -219,9 +222,10 @@ class BranchSegment(LevelSegment):
 
 class Level():
 
-    def __init__(self, segments: list[BranchSegment | TwowaySegment]):
+    def __init__(self, segments: list[BranchSegment | TwowaySegment], personal_FG : FlowGraphHandler):
         self.segments = segments
         self.name = segments[0].start_room.room.name
+        self.personal_FG = personal_FG
 
     def __str__(self):
         msg = ""

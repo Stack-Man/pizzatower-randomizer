@@ -2,7 +2,7 @@ PT Room Randomizer generation logic.
 
 Load seeds using https://github.com/Stack-Man/pizzatower-randomizer-loader
 
-Generate a randomizer seed. V 1.0 Created By Stack Man.
+Generate a randomizer seed. V 1.2 Created By Stack Man.
 
 Use onefile .exe (windows) or install python 3.1 or later (mac/linux)
 
@@ -49,6 +49,5 @@ TODO:
 2. key loop logic
 3. self loop logic
 4. exclude loop doors flag
-5. GEN: trickytreat_? the tall one tries to go down past a oneway (its a branch room)
-6. GEN: badland_? tries to go backwards past a tnt with no firemouth (also an optional branch)
-7. GEN: pizzascape also tries to treat 
+
+`python -m PyInstaller --onefile --name "RandomizerGenerator" main.py`

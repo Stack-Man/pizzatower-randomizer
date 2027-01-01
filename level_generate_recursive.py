@@ -36,6 +36,10 @@ from colors import ERROR, RESET, CONTINUE, FAIL, CAUTION
 
 from settings import JSON_USE_EXTRA_BRANCHES
 
+from level_randomize import randomize_FG_deterministic, randomize_SD
+
+import copy
+
 #TODO: min branch count should be a configurable parameter
 #STARTING min branch count, we increase this if we fail to cap with the current amount
 MIN_BRANCH_COUNT = 1
@@ -50,14 +54,14 @@ def generate_oneway_level(start: Room, stop: Room, traversal_type: TraversalType
     try:
         segments = generate_level_oneway(FG, start, stop, traversal_type)
         log.debug("Generated OW level between %s and %s", start, stop)
-        return [Level(segments)]
+        return [Level(segments, FG)]
     except RuntimeError:
         log.warning("Failed to generate OW between %s and %s", start, stop)
         return []
     
     
 
-def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHandler):
+def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHandler, max_levels: int, repeat_rooms: bool):
     levels = []
     
     level_count = SD.entrance_count()
@@ -68,15 +72,37 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
     #priotizie CTOP since its essential for completing the game
     #and WAR since its harder to generate
 
-    ctop_levels = generate_oneway_level(SD.CTOP_START, SD.CTOP_EXIT, TraversalType.PIZZATIME, FG)
-    log.info("Generated CTOP")
-    war_levels = generate_oneway_level(SD.WAR_START, SD.WAR_EXIT, TraversalType.NOTPIZZATIME, FG)
-    log.info("Generated WAR")
+    
+    
+    
 
-    levels.extend(ctop_levels)
-    levels.extend(war_levels)
+    #Assume that we only care about doing it first if the level count is >= 21
+    if (max_levels >= 21):
 
-    levels_generated += len(ctop_levels) + len(war_levels)
+        copied_FG = FG
+
+        if (repeat_rooms):
+            copied_FG = copy.deepcopy(FG)
+
+        ctop_levels = generate_oneway_level(SD.CTOP_START, SD.CTOP_EXIT, TraversalType.PIZZATIME, FG)
+        log.info("Generated CTOP")
+
+        levels.extend(ctop_levels)
+
+        if (repeat_rooms):
+            FG = copied_FG
+            randomize_FG_deterministic(FG)
+            copied_FG = copy.deepcopy(FG)
+
+        war_levels = generate_oneway_level(SD.WAR_START, SD.WAR_EXIT, TraversalType.NOTPIZZATIME, FG)
+        log.info("Generated WAR")
+        levels.extend(war_levels)
+
+        if (repeat_rooms):
+            copied_FG = copy.deepcopy(FG)
+            randomize_FG_deterministic(FG)
+
+        levels_generated += len(ctop_levels) + len(war_levels)
 
     #stored failed E to BS or EB to BE room pairs
     #so that we never try them again
@@ -85,13 +111,21 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
     #make them possible again
     first_pass_failed_pairs :  set[tuple[Room, Room]] = set()
 
-    first_pass_levels, first_pass_generated, first_pass_SD = level_loop(level_count, 0, current_SD, FG, first_pass_failed_pairs)
+    first_pass_levels, first_pass_generated, first_pass_SD = level_loop(
+        level_count, 0, current_SD, FG, first_pass_failed_pairs, 
+        max_levels, 
+        repeat_rooms)
+    
     levels.extend(first_pass_levels)
     levels_generated += first_pass_generated
 
+    #if (not repeat_rooms):
     current_SD = first_pass_SD
 
-    if (JSON_USE_EXTRA_BRANCHES and first_pass_generated < level_count):
+    #generate more if using that setting
+    #and we didn't generate all available in fisrt pass
+    #and we didn't reach max levels in first pass
+    if (JSON_USE_EXTRA_BRANCHES and first_pass_generated < level_count and levels_generated < max_levels):
         log.debug("Generating levels using extra branches")
         
         #Clean up SD's Extra Branches with rooms consumed by levels
@@ -115,7 +149,11 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         #the extra branches
         second_pass_failed_pairs :  set[tuple[Room, Room]] = set()
 
-        second_pass_levels, second_pass_generated, second_pass_SD = level_loop(level_count, first_pass_generated, extra_filled_SD, FG, second_pass_failed_pairs)
+        second_pass_levels, second_pass_generated, second_pass_SD = level_loop(
+            level_count, first_pass_generated, extra_filled_SD, FG, second_pass_failed_pairs, 
+            max_levels - levels_generated, 
+            repeat_rooms)
+        
         levels.extend(second_pass_levels)
         levels_generated += second_pass_generated
 
@@ -128,23 +166,33 @@ def generate_levels_recursive_all(SD: SourceDestinationHandler, FG: FlowGraphHan
         #need to do this for growth
         replenish_extra_branches_to_FG(remaining_rooms)
 
+        #if (not repeat_rooms):
         current_SD = second_pass_SD
 
     log.debug("Generated %i levels of %i", levels_generated, level_count + 2)
 
     return levels, current_SD, FG
 
-def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler, FG: FlowGraphHandler, failed_pairs):
+#max_levels is the max amount we're allowed to generate in this loop
+def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler, FG: FlowGraphHandler, failed_pairs, max_levels: int, repeat_rooms: bool):
     i = start_count
     gen = 0
     levels = []
 
     try:
-        while i < level_count: 
+        while i < level_count and i < max_levels: 
             start_perf(PerfType.GEN)
 
+            copied_FG = FG
+
+            #If repeat_rooms, copy and replace
+            #The FG between levels so it
+            #is fully replenished but still drains
+            #during generation
+            if (repeat_rooms):
+                copied_FG = copy.deepcopy(FG)
+
             segments, new_SD = generate_level_recursive_start(SD, FG, failed_pairs)
-            SD = new_SD
 
             #only ever generate 1 tutorial, never both
             if (segments[0].start_room.room.name == "tower_tutorial1"):
@@ -158,7 +206,10 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
                         SD.EB.remove(E)
                         break
 
-            level = Level(segments=segments)
+            #Store a ref to the used FG in the level
+            #this is used during growth IF repeat_rooms is true
+            level = Level(segments=segments, personal_FG=FG)
+
             log.info("Generated Level %s", segments[0].start_room.room.name)
             levels.append(level)
             i += 1
@@ -167,6 +218,13 @@ def level_loop(level_count: int, start_count: int, SD: SourceDestinationHandler,
             time = end_perf(PerfType.GEN)
             print_perf_type(PerfType.GEN)
             log.debug(" %i in (%s)\n", i, time)#, level)
+
+            #if (not repeat_rooms):
+            SD = new_SD
+            if ( repeat_rooms):
+                FG = copied_FG
+                randomize_FG_deterministic(FG)
+                randomize_SD(SD)
 
     except RuntimeError as e:
         end_perf(PerfType.GEN)

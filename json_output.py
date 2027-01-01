@@ -25,13 +25,16 @@ from settings import GrowthMode, TraversalMode
 #name, time
 
 class OutputJSON():
-    def __init__(self, levels: list[Level], t_mode: TraversalMode, g_mode: GrowthMode, seed: int, version: str):
+    def __init__(self, levels: list[Level], t_mode: TraversalMode, g_mode: GrowthMode, seed: int, version: str, max_levels: int, repeat_rooms: bool, target_rooms: int):
 
         self.levels : dict[str, LevelJSON] = {}
         self.t_mode = t_mode
         self.g_mode = g_mode
         self.seed = seed
         self.version = version
+        self.max_levels = max_levels
+        self.repeat_rooms = repeat_rooms
+        self.target_rooms = target_rooms
 
         for L in levels:
             log.debug("Output %s", L.name)
@@ -43,6 +46,9 @@ class OutputJSON():
             "seed": self.seed,
             "t_mode": self.t_mode.name,
             "g_mode": self.g_mode.name,
+            "max_levels": self.max_levels,
+            "repeat_rooms": self.repeat_rooms,
+            "target_rooms": self.target_rooms,
             "levels": {
                 name: level.to_dict()
                 for name, level in self.levels.items()
@@ -176,6 +182,21 @@ class LevelJSON():
         cur_R = None
         cur_P = None
 
+def handle_name(name):
+    match name:
+        case "badland_5_2" | "badland_5_3":
+            name = "badland_5"
+        case "industrial_2_2":
+            name = "industrial_2"
+        case "forest_G5_2":
+            name = "forest_G5"
+        case "kidsparty_floor4_3_2":
+            name = "kidsparty_floor4_3"
+        case "ruin_11_2":
+            name = "ruin_11"
+
+    return name
+
 class RoomJSON():
     def __init__(self, room: Room, target_PT: Door | None, target_NPT: Door | None):
 
@@ -193,18 +214,6 @@ class RoomJSON():
         #DONT override name here. keep unique name to avoid conflict when two rooms
         #are used in the same level.
         #logic is handled loader-side
-        #match name:
-            #case "badland_5_2" | "badland_5_3":
-                #name = "badland_5"
-            #case "industrial_2_2":
-                #name = "industrial_2"
-            #case "forest_G5_2":
-                #name = "forest_G5"
-            #case "kidsparty_floor4_3_2":
-                #name = "kidsparty_floor4_3"
-            #case "ruin_11_2":
-                #name = "ruin_11"
-
 
         room.name = name
 
@@ -248,7 +257,9 @@ class RoomJSON():
 class DoorJSON():
     def __init__(self, door: Door, target_door: Door, target_room: Room):
         self.letter = door.letter
+
         self.target_room = target_room.name
+
         self.target_letter = target_door.letter
         self.powerup = door.powerup
 
@@ -266,9 +277,9 @@ class DoorJSON():
         return result
         
 
-def output_levels(levels: list[Level], t_mode: TraversalMode, g_mode: GrowthMode, seed: int, version: str):
+def output_levels(levels: list[Level], t_mode: TraversalMode, g_mode: GrowthMode, seed: int, version: str, max_levels: int, repeat_rooms: bool, target_rooms: int):
 
-    output = OutputJSON(levels, t_mode, g_mode, seed, version)
+    output = OutputJSON(levels, t_mode, g_mode, seed, version, max_levels, repeat_rooms, target_rooms)
 
     # Write directly to a JSON file
     fn = str(seed) + "-" + str(t_mode.value) + "-" + str(g_mode.value) + "-" + version + ".json"

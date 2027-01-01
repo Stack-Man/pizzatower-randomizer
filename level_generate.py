@@ -37,19 +37,20 @@ def get_SD_FG(fn: list[str], traversal_mode : TraversalMode):
 
     return SD, FG
 
-def generate_base_levels(fn: list[str], traversal_mode : TraversalMode, seed: int = 0):
+def generate_base_levels(fn: list[str], traversal_mode : TraversalMode, seed: int, max_levels: int, repeat_rooms: bool):
     set_seed(seed)
     
     SD, FG = get_SD_FG(fn, traversal_mode)
 
-    levels, SD2, FG2 = generate_levels_recursive_all(SD, FG)
+    levels, SD2, FG2 = generate_levels_recursive_all(SD, FG, max_levels, repeat_rooms)
 
     return levels, FG2
 
-def generate_levels(fn: list[str], traversal_mode : TraversalMode, growth_mode: GrowthMode, seed: int = 0):
-    levels, FG = generate_base_levels(fn, traversal_mode, seed)
+def generate_levels(fn: list[str], traversal_mode : TraversalMode, growth_mode: GrowthMode, seed: int, 
+                    max_levels: int, repeat_rooms: bool, target_rooms: int):
+    levels, FG = generate_base_levels(fn, traversal_mode, seed, max_levels, repeat_rooms)
     log.info("Generated Levels")
-    levels = grow_levels(levels, FG, growth_mode)
+    levels = grow_levels(levels, FG, growth_mode, repeat_rooms, target_rooms)
     log.info("Grew Levels")
 
     return levels

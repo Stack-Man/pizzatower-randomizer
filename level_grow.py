@@ -12,49 +12,45 @@ from level_bridge import bridge_rp_rp
 from settings import GrowthMode
 from perf_counter import start_perf, end_perf, PerfType
 
+from level_randomize import randomize_FG_deterministic
+
 import random
 import logging as log
 
-def grow_levels_track_size(levels: list[Level], FG: FlowGraphHandler, mode: GrowthMode):
+import copy
 
-    old_size : dict[Level, int] = {}
-
-    for L in levels:
-        old_size[L] = len(L)
-
-    grown_levels = grow_levels(levels, FG, mode)
-
-    for L in grown_levels:
-        log.debug("%s from %s to %s", L.segments[0].start_room.room, old_size[L], len(L))
-
-    return grown_levels
-
-def grow_levels(levels: list[Level], FG: FlowGraphHandler, mode: GrowthMode):
+def grow_levels(levels: list[Level], FG: FlowGraphHandler, mode: GrowthMode, repeat_rooms: bool, target_rooms: int):
     start_perf(PerfType.GROWTH)
 
-    grown_levels = grow_levels_match(levels, FG, mode)
+    #randomize each personal copy
+    #to avoid repeated bias during growth
+    if (repeat_rooms):
+        for L in levels:
+            randomize_FG_deterministic(L.personal_FG)
+
+    grown_levels = grow_levels_match(levels, FG, mode, repeat_rooms, target_rooms)
 
     end_perf(PerfType.GROWTH)
 
     return grown_levels
 
-def grow_levels_match(levels: list[Level], FG: FlowGraphHandler, mode: GrowthMode):
+def grow_levels_match(levels: list[Level], FG: FlowGraphHandler, mode: GrowthMode, repeat_rooms: bool, target_rooms: int):
 
     match mode:
         case GrowthMode.EQUAL_GROWTH:
-            return grow_levels_equal_growth(levels, FG)
+            return grow_levels_equal_growth(levels, FG, repeat_rooms,  target_rooms)
         case GrowthMode.EQUAL_LENGTH:
-            return grow_levels_equal_length(levels, FG)
+            return grow_levels_equal_length(levels, FG, repeat_rooms, target_rooms)
 
     raise NotImplementedError(f"grow_levels not implemented for {mode}")
 
-def grow_levels_equal_growth(levels: list[Level], FG: FlowGraphHandler):
-    return grow_levels_template(levels, FG, every_level_once, random_unused_segment)
+def grow_levels_equal_growth(levels: list[Level], FG: FlowGraphHandler, repeat_rooms: bool, target_rooms: int):
+    return grow_levels_template(levels, FG, every_level_once, random_unused_segment, repeat_rooms, target_rooms)
 
-def grow_levels_equal_length(levels: list[Level], FG: FlowGraphHandler):
-    return grow_levels_template(levels, FG, shortest_level_next, shortest_segment_next)
+def grow_levels_equal_length(levels: list[Level], FG: FlowGraphHandler, repeat_rooms: bool,  target_rooms: int):
+    return grow_levels_template(levels, FG, shortest_level_next, shortest_segment_next, repeat_rooms, target_rooms)
 
-def grow_levels_template(levels: list[Level], FG: FlowGraphHandler, level_iterator, segment_iterator):
+def grow_levels_template(levels: list[Level], FG: FlowGraphHandler, level_iterator, segment_iterator, repeat_rooms: bool, target_rooms: int):
     #for each level, store which segments have been processed
     #reset once no segments have been unprocessed
     processed_segments : dict[Level, set[TwowaySegment | BranchSegment]] = {}
@@ -74,31 +70,40 @@ def grow_levels_template(levels: list[Level], FG: FlowGraphHandler, level_iterat
         processed = processed_segments.setdefault(L, set())
         filled = filled_segments.setdefault(L, set())
 
-        #until we grow a segment in L
-        for S in segment_iterator(L.segments, processed, filled):
+        #skip growth and add as failed if 
+        #we're at target length
+        if (target_rooms == -1 or len(L) < target_rooms):
 
-            failed = failed_pairs.setdefault(S, set())
+            used_FG = FG
 
-            #until we grow a room pair in S
-            #yield adjacent room pair and index of A
-            #and if they're from the PT segment, unused if TW
-            for A, B, iA, is_PT in random_room_pair(S, failed):
+            if (repeat_rooms):
+                used_FG = L.personal_FG
 
-                grew = grow_between_room_pair(FG, L, S, A, B, iA, is_PT)
-
+            #until we grow a segment in L
+            for S in segment_iterator(L.segments, processed, filled):
+            
+                failed = failed_pairs.setdefault(S, set())
+    
+                #until we grow a room pair in S
+                #yield adjacent room pair and index of A
+                #and if they're from the PT segment, unused if TW
+                for A, B, iA, is_PT in random_room_pair(S, failed):
+    
+                    grew = grow_between_room_pair(used_FG, L, S, A, B, iA, is_PT)
+    
+                    #move to next L if grew
+                    if (grew):
+                        break
+                    else:
+                        #log.debug("Failed to grow between %s to %s", A.room.name, B.room.name)
+                        failed.add((A, B))
+    
                 #move to next L if grew
                 if (grew):
                     break
                 else:
-                    #log.debug("Failed to grow between %s to %s", A.room.name, B.room.name)
-                    failed.add((A, B))
-
-            #move to next L if grew
-            if (grew):
-                break
-            else:
-                #log.debug("Failed to grow segment %s to %s", S.start_room.room.name, S.end_room.room.name)
-                filled.add(S)
+                    #log.debug("Failed to grow segment %s to %s", S.start_room.room.name, S.end_room.room.name)
+                    filled.add(S)
 
         #if not grew, then all S have failed to grow
         if not grew:

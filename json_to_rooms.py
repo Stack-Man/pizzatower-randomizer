@@ -25,12 +25,17 @@ def json_to_rooms(json):
             continue
         elif (room.name == "forest_G1"):
             log.warning("%sforest_G1 is being skipped! needs self loop handling in select_rooms.py%s", WARNING, RESET)
+            continue
         #elif (room.name == "industrial_2" or room.name == "industrial_2_2"):
             #log.warning("%sindustrial_2 is being skipped! needs obj_cullsystem logic in rando loader code%s", WARNING, RESET)
             #continue
         elif (room.name == "minigolf_8"):
             minigolf_8 = modify_room(room, "minigolf_8")
             rooms.append(minigolf_8)
+            continue
+        elif (room.name == "kidsparty_floor4_3_2" or room.name == "badland_5_2" or room.name == "badland_5_3" or room.name == "industrial_2_2"
+               or room.name == "forest_G5_2" or room.name == "ruin_11_2"):
+            log.warning("%s%s is being skipped! needs unique room name handling%s", WARNING, room.name, RESET)
             continue
         elif(room.name == "war_1"):
             room.room_type = RoomType.WAR_START

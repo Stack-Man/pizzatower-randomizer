@@ -1,21 +1,9 @@
 #Author: Stack Man
 #Date: 11/9/2026
 
-VERSION = "1.3"
+VERSION = "1.4"
 
 #Run the program
-
-#TODO: special handling for using taxi rooms as branches
-
-
-#TODO: self loop for freezer_9, forest_G1, need special handling for specifically identifying the one specific TW path that can work
-
-#TODO: Self key loop for ruins_1, crust cove, medieval_6, fast food saloon
-
-#TODO: saloon_5 has a separate path for PT from the same room and a loop door for a topping/key
-
-#TODO: collect data on most commonly failed path connections during generation
-#to get an idea of what type of edges are most valuable and we should avoid using
 
 import argparse
 from settings import TraversalMode, GrowthMode
@@ -51,6 +39,12 @@ def init_parser():
     parser.add_argument("-t", "--traverse_mode",  type = str, default = "NO_TURNAROUNDS", help=tmode_help)
     parser.add_argument( "-g", "--growth_mode", type = str, default= "EQUAL_LENGTH", help=gmode_help)
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose output")
+    
+    parser.add_argument("-ml", "--max_levels", type = int, default = 21, help="Max number of generated levels. Default 21, max 21, min 1.")# No max if repeat_rooms is on")
+    parser.add_argument("-tr", "--target_rooms", type = int, default = -1, help="Max target number of rooms in a generated level. Default -1 == unlimited. 30 if repeat_rooms is on")
+    parser.add_argument("-rr", "--repeat_rooms", action="store_true", help="Allow rooms to repeat across multiple different levels. Default: Off")
+    #parser.add_argument("-tb", "--target_branches", type = int, default = 1, help="Max target number of branches in a generated level. Default: 1")
+    #parser.add_argument("-al", "--allow_loop_doors", action = "store_false", help="Allow transitions that usually don't progress levels to be used. Default: On. Example: Gerome Doors.")
 
     return parser
 
@@ -69,13 +63,40 @@ def main():
         g_mode = get_g_mode(args.growth_mode)
         seed = get_seed(args.seed)
 
+        #Default: 21, range: [1, 22]
+        #TODO: Implement
+        max_levels = args.max_levels
+        max_levels = max(1, min(max_levels, 21))
+
+        #Default: -1 == unlimited
+        #TODO: Implement
+        target_rooms = args.target_rooms
+
+        #Default: Off
+        #TODO: Implement
+        repeat_rooms = args.repeat_rooms
+
+        #no upper limit to levels if repeat rooms is allowed
+        #default of 30 target rooms if not specified and repeat is allowed
+        if (repeat_rooms):
+            #max_levels = max(1, args.max_levels)
+            target_rooms = 30 if target_rooms == -1 else target_rooms
+
+        #Default: 1
+        #TODO: Implement
+        target_branches = args.target_branches
+
+        #Default: On
+        #TODO: Implement
+        allow_loop_doors = args.allow_loop_doors
+
         log.info("Generating Levels. %s, %s, %s", t_mode, g_mode, seed)
 
-        levels = generate_levels(FILENAMES, t_mode, g_mode, seed)
+        levels = generate_levels(FILENAMES, t_mode, g_mode, seed, max_levels, repeat_rooms, target_rooms)
 
         print_levels(levels)
 
-        output_levels(levels, t_mode, g_mode, seed, VERSION)
+        output_levels(levels, t_mode, g_mode, seed, VERSION, max_levels, repeat_rooms, target_rooms)
 
     except Exception as e:
         log.exception(e)

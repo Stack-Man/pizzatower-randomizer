@@ -8,9 +8,14 @@ from json_objects import Path
 
 from colors import ERROR, RESET, WARNING, CONTINUE
 
+import copy
+
 #__eq__ implementations compare cached hashes if possible
 #hashes are already hashes of the otherwise compared attributes
 #so comparison is equivalent
+
+#deepcopy implementations allow copying of FG during generation/growth to reset the state between levels
+#if repeat_rooms is on
 
 class Node():
     def __init__(self, se_type: StartExitType):
@@ -30,6 +35,31 @@ class Node():
         #helpers for graph_collapse.py
         self.parents = []
         self.children = []
+
+    def __deepcopy__(self, memo):
+        # Check whether this object has already been copied
+        if id(self) in memo:
+            return memo[id(self)]
+
+        # Create an uninitialized Node
+        new_node = self.__class__.__new__(self.__class__)
+
+        # Copy attributes needed for hashing FIRST
+        new_node.se_type = copy.deepcopy(self.se_type, memo)
+
+        # Register the new object before recursively copying anything else
+        memo[id(self)] = new_node
+
+        # Now copy the remaining attributes
+        new_node.steps = copy.deepcopy(self.steps, memo)
+        new_node.next_steps = copy.deepcopy(self.next_steps, memo)
+        new_node.last_steps = copy.deepcopy(self.last_steps, memo)
+
+        new_node.combined = copy.deepcopy(self.combined, memo)
+        new_node.parents = copy.deepcopy(self.parents, memo)
+        new_node.children = copy.deepcopy(self.children, memo)
+
+        return new_node
 
 class DoorNode(Node):
     def __init__(self, door_type: DoorType, door_dir: DoorDir, se_type: StartExitType):
@@ -51,6 +81,10 @@ class DoorNode(Node):
         return self._hash == other._hash
 
     def __hash__(self):
+
+        if (not hasattr(self, "_hash")):
+            self._hash = hash((self.door_type, self.door_dir, self.se_type))   
+        
         return self._hash 
 
     def __str__(self):
@@ -58,6 +92,39 @@ class DoorNode(Node):
 
     def __contains__(self, item):
         return item == self
+
+    def __deepcopy__(self, memo):
+        if id(self) in memo:
+            return memo[id(self)]
+
+        new_node = self.__class__.__new__(self.__class__)
+
+        # Initialize attributes required for hashing
+        new_node.door_type = copy.deepcopy(self.door_type, memo)
+        new_node.door_dir = copy.deepcopy(self.door_dir, memo)
+        new_node.se_type = copy.deepcopy(self.se_type, memo)
+
+        new_node._hash = hash((
+            new_node.door_type,
+            new_node.door_dir,
+            new_node.se_type
+        ))
+
+        new_node.unique_id = self.unique_id
+
+        # Register before copying dictionaries
+        memo[id(self)] = new_node
+
+        # Copy Node attributes
+        new_node.steps = copy.deepcopy(self.steps, memo)
+        new_node.next_steps = copy.deepcopy(self.next_steps, memo)
+        new_node.last_steps = copy.deepcopy(self.last_steps, memo)
+
+        new_node.combined = self.combined
+        new_node.parents = copy.deepcopy(self.parents, memo)
+        new_node.children = copy.deepcopy(self.children, memo)
+
+        return new_node
 
 class CombinedDoorNode(Node):
     def __init__(self, nodes: list[DoorNode], se_type: StartExitType):
@@ -83,6 +150,10 @@ class CombinedDoorNode(Node):
 
     #combine the hash results of the list into a single tuple and hash that
     def __hash__(self):
+
+        if (not hasattr(self, "_hash")):
+            self._hash = hash(tuple(hash(node) for node in self.nodes))
+        
         return self._hash
 
     def __str__(self):
@@ -95,6 +166,38 @@ class CombinedDoorNode(Node):
 
     def __contains__(self, item):
         return item in self.nodes
+
+    def __deepcopy__(self, memo):
+        if id(self) in memo:
+            return memo[id(self)]
+
+        new_node = self.__class__.__new__(self.__class__)
+
+        # Initialize se_type
+        new_node.se_type = copy.deepcopy(self.se_type, memo)
+
+        # Register before recursively copying nodes
+        memo[id(self)] = new_node
+
+        # Copy constituent DoorNodes
+        new_node.nodes = copy.deepcopy(self.nodes, memo)
+
+        # Now all constituent nodes should be hashable
+        new_node._hash = hash(tuple(hash(node) for node in new_node.nodes))
+
+        new_node.unique_id = self.unique_id
+
+        # Copy remaining Node attributes
+        new_node.steps = copy.deepcopy(self.steps, memo)
+        new_node.next_steps = copy.deepcopy(self.next_steps, memo)
+        new_node.last_steps = copy.deepcopy(self.last_steps, memo)
+
+        new_node.combined = self.combined
+        new_node.parents = copy.deepcopy(self.parents, memo)
+        new_node.children = copy.deepcopy(self.children, memo)
+
+        return new_node
+
 
 
 class Edge():
